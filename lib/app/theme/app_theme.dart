@@ -1,0 +1,47 @@
+import 'package:drop_volley/app/theme/app_colors.dart';
+import 'package:drop_volley/app/theme/app_text_theme.dart';
+import 'package:flutter/material.dart';
+
+/// Single source of truth for application [ThemeData] configurations.
+///
+/// Bundles design system tokens-including [AppColors] extensions,
+/// [AppTextTheme] typography, and core widget component themes-into
+/// ready-to-use light and dark [ThemeData] instances
+/// ```dart
+/// MaterialApp(
+///   theme: AppTheme.light(),
+///   darkTheme: AppTheme.dark(),
+///   home: const HomeScreen(),
+/// );
+/// ```
+final class AppTheme {
+  AppTheme._();
+
+  static ThemeData light() {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: AppColors.light.background,
+      textTheme: AppTextTheme.light,
+      extensions: const [AppColors.light],
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: AppColors.light.primary,
+        circularTrackColor: Colors.transparent,
+      ),
+    );
+  }
+
+  static ThemeData dark() {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: AppColors.dark.background,
+      textTheme: AppTextTheme.dark,
+      extensions: const [AppColors.dark],
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: AppColors.dark.primary,
+        circularTrackColor: Colors.transparent,
+      ),
+    );
+  }
+}
