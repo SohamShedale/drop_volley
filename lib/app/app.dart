@@ -1,0 +1,28 @@
+import 'package:drop_volley/app/theme/app_theme.dart';
+import 'package:drop_volley/core/di/injection.dart';
+import 'package:drop_volley/core/settings/settings_cubit.dart';
+import 'package:drop_volley/core/settings/settings_state.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [BlocProvider<SettingsCubit>(create: (_) => getIt<SettingsCubit>())],
+      child: BlocBuilder<SettingsCubit, SettingsState>(
+        builder: (context, settingsState) {
+          return MaterialApp(
+            title: 'Flutter Demo',
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            themeMode: settingsState.themeMode,
+            home: const Placeholder(),
+          );
+        },
+      ),
+    );
+  }
+}
