@@ -1,4 +1,5 @@
 import 'package:drop_volley/app/localization/app_locale.dart';
+import 'package:drop_volley/app/router/app_router.dart';
 import 'package:drop_volley/app/theme/app_theme.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
@@ -21,14 +22,14 @@ class App extends StatelessWidget {
         splitScreenMode: true,
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, settingsState) {
-            return MaterialApp(
+            return MaterialApp.router(
               title: 'Flutter Demo',
               theme: AppTheme.light(),
               darkTheme: AppTheme.dark(),
               themeMode: settingsState.themeMode,
+              routerConfig: AppRouter.router,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocale.supportedLocales,
-              home: const Placeholder(),
             );
           },
         ),
