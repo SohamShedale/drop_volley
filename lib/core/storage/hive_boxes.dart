@@ -1,4 +1,4 @@
-/// Centralized local storage boxes name used accross the application
+/// Centralized local storage boxes name used across the application
 class HiveBoxes {
   HiveBoxes._();
 
