@@ -1,3 +1,5 @@
+import 'package:drop_volley/core/logger/app_logger.dart';
+import 'package:drop_volley/core/logger/logger_service.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/storage/app_hive_storage.dart';
 import 'package:drop_volley/core/storage/app_storage.dart';
@@ -19,6 +21,7 @@ Future<void> configureDependencies() async {
   await hiveSerive.init();
 
   getIt
+    ..registerLazySingleton<AppLogger>(LoggerService.new)
     ..registerSingleton<SharedPreferences>(preferences)
     ..registerLazySingleton<AppStorage>(() => SharedPreferencesStorage(getIt<SharedPreferences>()))
     ..registerLazySingleton<SettingsCubit>(() => SettingsCubit(storage: getIt<AppStorage>()))
