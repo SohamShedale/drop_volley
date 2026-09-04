@@ -1,0 +1,1 @@
+enum StartupDestination { login, home }

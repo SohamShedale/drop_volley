@@ -9,6 +9,11 @@ import 'package:drop_volley/core/storage/app_hive_storage.dart';
 import 'package:drop_volley/core/storage/app_storage.dart';
 import 'package:drop_volley/core/storage/hive_storage_service.dart';
 import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
+import 'package:drop_volley/features/splash/data/datasources/startup_local_datasource.dart';
+import 'package:drop_volley/features/splash/data/repositories/startup_repository_impl.dart';
+import 'package:drop_volley/features/splash/domain/repositories/startup_repository.dart';
+import 'package:drop_volley/features/splash/domain/usecases/initialize_app_usecase.dart';
+import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -37,5 +42,9 @@ Future<void> configureDependencies() async {
       dio.interceptors.addAll([LoggingInterceptor(logger: getIt<AppLogger>())]);
       return dio;
     })
-    ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()));
+    ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()))
+    ..registerLazySingleton(StartupLocalDatasource.new)
+    ..registerLazySingleton<StartupRepository>(() => StartupRepositoryImpl(getIt()))
+    ..registerLazySingleton(() => InitializeAppUsecase(getIt()))
+    ..registerFactory(() => SplashBloc(getIt()));
 }
