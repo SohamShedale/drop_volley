@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "411310324092",
+    "project_id": "drop-volley-dev",
+    "storage_bucket": "drop-volley-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:411310324092:android:934232f34c64329b9b0cf9",
+        "android_client_info": {
+          "package_name": "com.example.drop_volley"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrvXIYByLu8mWdYdf_Lu3-F9exGBjiRR8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
