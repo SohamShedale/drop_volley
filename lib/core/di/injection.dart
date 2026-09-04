@@ -1,5 +1,9 @@
+import 'package:dio/dio.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/logger/logger_service.dart';
+import 'package:drop_volley/core/network/api_client.dart';
+import 'package:drop_volley/core/network/dio_client.dart';
+import 'package:drop_volley/core/network/interceptors/logging_interceptor.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/storage/app_hive_storage.dart';
 import 'package:drop_volley/core/storage/app_storage.dart';
@@ -17,13 +21,21 @@ final GetIt getIt = GetIt.instance;
 /// dependencies are available
 Future<void> configureDependencies() async {
   final SharedPreferences preferences = await SharedPreferences.getInstance();
-  final hiveSerive = HiveStorageService();
-  await hiveSerive.init();
 
   getIt
     ..registerLazySingleton<AppLogger>(LoggerService.new)
     ..registerSingleton<SharedPreferences>(preferences)
     ..registerLazySingleton<AppStorage>(() => SharedPreferencesStorage(getIt<SharedPreferences>()))
     ..registerLazySingleton<SettingsCubit>(() => SettingsCubit(storage: getIt<AppStorage>()))
-    ..registerSingleton<AppHiveStorage>(hiveSerive);
+    ..registerLazySingletonAsync<AppHiveStorage>(() async {
+      final hiveService = HiveStorageService(logger: getIt<AppLogger>());
+      await hiveService.init();
+      return hiveService;
+    })
+    ..registerLazySingleton<Dio>(() {
+      final dio = Dio();
+      dio.interceptors.addAll([LoggingInterceptor(logger: getIt<AppLogger>())]);
+      return dio;
+    })
+    ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()));
 }
