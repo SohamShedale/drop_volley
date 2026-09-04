@@ -23,6 +23,7 @@ class App extends StatelessWidget {
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, settingsState) {
             return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
               title: 'Flutter Demo',
               theme: AppTheme.light(),
               darkTheme: AppTheme.dark(),

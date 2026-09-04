@@ -1,0 +1,30 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "drop-volley-dev",
+                    "appId": "1:411310324092:android:934232f34c64329b9b0cf9",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "ios": {
+                "default": {
+                    "projectId": "drop-volley-dev",
+                    "appId": "1:411310324092:ios:bd3d8be34f4b348f9b0cf9",
+                    "uploadDebugSymbols": false,
+                    "fileOutput": "ios/Runner/GoogleService-Info.plist"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "drop-volley-dev",
+                    "configurations": {
+                        "android": "1:411310324092:android:934232f34c64329b9b0cf9",
+                        "ios": "1:411310324092:ios:bd3d8be34f4b348f9b0cf9"
+                    }
+                }
+            }
+        }
+    }
+}
