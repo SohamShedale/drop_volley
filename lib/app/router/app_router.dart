@@ -12,19 +12,30 @@ import 'package:go_router/go_router.dart';
 final class AppRouter {
   AppRouter._();
 
+  static GoRoute _buildRoute({
+    required String path,
+    required String name,
+    required GoRouterWidgetBuilder builder,
+    List<RouteBase> routes = const <RouteBase>[],
+  }) {
+    return GoRoute(
+      path: path,
+      name: name,
+      routes: routes,
+      pageBuilder: (context, state) => AppPage.fade(key: state.pageKey, child: builder(context, state)),
+    );
+  }
+
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash,
     routes: [
-      GoRoute(
+      _buildRoute(
         path: AppRoutes.splash,
         name: RouteNames.splash,
-        pageBuilder: (context, state) => AppPage.fade(
-          key: state.pageKey,
-          child: BlocProvider(create: (_) => getIt<SplashBloc>(), child: SplashScreen()),
-        ),
+        builder: (context, state) => BlocProvider(create: (_) => getIt<SplashBloc>(), child: SplashScreen()),
       ),
-      GoRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => Placeholder()),
-      GoRoute(path: AppRoutes.matches, name: RouteNames.matches, builder: (context, state) => Placeholder()),
+      _buildRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => Placeholder()),
+      _buildRoute(path: AppRoutes.matches, name: RouteNames.matches, builder: (context, state) => Placeholder()),
     ],
   );
 }
