@@ -1,0 +1,28 @@
+import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:flutter/material.dart';
+
+class HeaderWidget extends StatelessWidget {
+  const HeaderWidget({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.titleStyle,
+    required this.subtitleStyle,
+  });
+
+  final String title;
+  final String subtitle;
+  final TextStyle titleStyle;
+  final TextStyle subtitleStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: AppSpacing.s10,
+      children: [
+        Text(title, style: titleStyle, textAlign: TextAlign.center),
+        Text(subtitle, style: subtitleStyle, textAlign: TextAlign.center),
+      ],
+    );
+  }
+}

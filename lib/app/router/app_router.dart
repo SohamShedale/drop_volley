@@ -2,6 +2,7 @@ import 'package:drop_volley/app/router/app_page.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/di/injection.dart';
+import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/features/splash/presentation/screens/splash_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -32,9 +33,9 @@ final class AppRouter {
       _buildRoute(
         path: AppRoutes.splash,
         name: RouteNames.splash,
-        builder: (context, state) => BlocProvider(create: (_) => getIt<SplashBloc>(), child: SplashScreen()),
+        builder: (context, state) => BlocProvider(create: (_) => getIt<SplashBloc>(), child: const SplashScreen()),
       ),
-      _buildRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => Placeholder()),
+      _buildRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => const LoginScreen()),
       _buildRoute(path: AppRoutes.matches, name: RouteNames.matches, builder: (context, state) => Placeholder()),
     ],
   );

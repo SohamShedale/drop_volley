@@ -114,6 +114,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TRACK  ·  LEARN  ·  ACE'**
   String get splashTagline;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to DropVolley'**
+  String get welcome;
+
+  /// No description provided for @signInMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to follow players, track matches, and personalize your tennis experience.'**
+  String get signInMessage;
+
+  /// No description provided for @fastSecureSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'FAST & SECURE SIGN IN'**
+  String get fastSecureSignIn;
+
+  /// No description provided for @acknowledgeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you acknowledge that you have read and agree to'**
+  String get acknowledgeMessage;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @continueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueGoogle;
+
+  /// No description provided for @continueApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueApple;
+
+  /// No description provided for @continueFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Facebbok'**
+  String get continueFacebook;
+
+  /// No description provided for @connectingGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Google'**
+  String get connectingGoogle;
+
+  /// No description provided for @connectingApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Apple'**
+  String get connectingApple;
+
+  /// No description provided for @connectingFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Facebook'**
+  String get connectingFacebook;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

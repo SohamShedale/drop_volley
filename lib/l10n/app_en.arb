@@ -3,5 +3,17 @@
     "following": "Following",
     "appNameDrop": "Drop",
     "appNameVolley": "Volley",
-    "splashTagline": "TRACK  ·  LEARN  ·  ACE"
+    "splashTagline": "TRACK  ·  LEARN  ·  ACE",
+    "welcome": "Welcome to DropVolley",
+    "signInMessage": "Sign in to follow players, track matches, and personalize your tennis experience.",
+    "fastSecureSignIn": "FAST & SECURE SIGN IN",
+    "acknowledgeMessage": "By continuing, you acknowledge that you have read and agree to",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "continueGoogle": "Continue with Google",
+    "continueApple": "Continue with Apple",
+    "continueFacebook": "Continue with Facebbok",
+    "connectingGoogle": "Connecting to Google",
+    "connectingApple": "Connecting to Apple",
+    "connectingFacebook": "Connecting to Facebook"
 }
