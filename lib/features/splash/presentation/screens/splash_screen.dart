@@ -1,10 +1,16 @@
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/features/splash/presentation/animation/splash_animation.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_event.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_state.dart';
+import 'package:drop_volley/features/splash/presentation/painter/aero_ball_painter.dart';
+import 'package:drop_volley/features/splash/presentation/painter/championship_court_painter.dart';
+import 'package:drop_volley/features/splash/presentation/widgets/wordmark.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,55 +22,20 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  late final Animation<double> _verticalLine;
-  late final Animation<double> _horizontalLine;
-  late final Animation<double> _textOpacity;
-  late final Animation<double> _textOffset;
-  late final Animation<double> _textScale;
+  late final SplashAnimation _animation;
 
   @override
   void initState() {
     super.initState();
 
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..forward();
-
-    _verticalLine = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.0, 0.35, curve: Curves.easeOutCubic),
-    );
-
-    _horizontalLine = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.2, 0.65, curve: Curves.easeOutCubic),
-    );
-
-    _textOpacity = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.55, 1.0, curve: Curves.easeOut),
-    );
-
-    _textOffset = Tween<double>(begin: 16, end: 0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.55, 1.0, curve: Curves.easeOutCubic),
-      ),
-    );
-
-    _textScale = Tween<double>(begin: .96, end: 1).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.55, 1.0, curve: Curves.easeOutBack),
-      ),
-    );
+    _animation = SplashAnimation(vsync: this)..start();
 
     context.read<SplashBloc>().add(SplashStarted());
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _animation.dispose();
     super.dispose();
   }
 
@@ -74,84 +45,89 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
-        if (state is SplashNavigate) {
-          switch (state.destination) {
-            case StartupDestination.login:
-              // context.go(AppRoutes.login);
-              break;
+        if (state is! SplashNavigate) return;
 
-            case StartupDestination.home:
-              context.go(AppRoutes.matches);
-              break;
-          }
+        switch (state.destination) {
+          case StartupDestination.login:
+            context.go(AppRoutes.login);
+            break;
+
+          case StartupDestination.home:
+            context.go(AppRoutes.matches);
+            break;
         }
       },
       child: Scaffold(
         backgroundColor: colors.background,
-        body: Center(
-          child: SizedBox(
-            width: 320,
-            height: 220,
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) {
-                return Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // Vertical court line
-                    Positioned(
-                      top: 20,
-                      child: Container(
-                        width: 2,
-                        height: 110 * _verticalLine.value,
-                        decoration: BoxDecoration(
-                          color: colors.primary.withOpacity(.9),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                    ),
+        body: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: _overlayStyle(context, colors.background),
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final size = Size(constraints.maxWidth, constraints.maxHeight);
 
-                    // Horizontal court line
-                    Positioned(
-                      top: 75,
-                      child: Container(
-                        width: 220 * _horizontalLine.value,
-                        height: 2,
-                        decoration: BoxDecoration(
-                          color: colors.primary.withOpacity(.9),
-                          borderRadius: BorderRadius.circular(10),
+                return AnimatedBuilder(
+                  animation: _animation.controller,
+                  builder: (context, _) {
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CustomPaint(
+                          size: size,
+                          painter: ChampionshipCourtPainter(
+                            courtProgress: _animation.courtProgress.value,
+                            netProgress: _animation.netProgress.value,
+                            glowProgress: _animation.ambientGlow.value,
+                            colors: colors,
+                          ),
                         ),
-                      ),
-                    ),
-
-                    Positioned(
-                      bottom: 18,
-                      child: Opacity(
-                        opacity: _textOpacity.value,
-                        child: Transform.translate(
-                          offset: Offset(0, _textOffset.value),
-                          child: Transform.scale(
-                            scale: _textScale.value,
-                            child: Text(
-                              'DropVolley',
-                              style: TextStyle(
-                                fontSize: 34,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1.5,
-                                color: colors.background,
+                        CustomPaint(
+                          size: size,
+                          painter: AeroBallPainter(
+                            reveal: _animation.ballReveal.value,
+                            travel: _animation.ballTravel.value,
+                            spin: _animation.ballSpin.value,
+                            seamProgress: _animation.seamTrim.value,
+                            colors: colors,
+                          ),
+                        ),
+                        Positioned(
+                          left: AppSpacing.lg,
+                          right: AppSpacing.lg,
+                          bottom: AppSpacing.s80,
+                          child: Opacity(
+                            opacity: _animation.textFade.value,
+                            child: Transform.translate(
+                              offset: Offset(0, _animation.textTranslate.value),
+                              child: Transform.scale(
+                                scale: _animation.textScale.value,
+                                child: const Center(child: Wordmark()),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
+                      ],
+                    );
+                  },
                 );
               },
             ),
           ),
         ),
       ),
+    );
+  }
+
+  SystemUiOverlayStyle _overlayStyle(BuildContext context, Color background) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final iconBrightness = isDark ? Brightness.light : Brightness.dark;
+
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: iconBrightness,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: background,
+      systemNavigationBarIconBrightness: iconBrightness,
     );
   }
 }

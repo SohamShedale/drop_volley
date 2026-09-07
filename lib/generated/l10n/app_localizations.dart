@@ -96,6 +96,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Following'**
   String get following;
+
+  /// No description provided for @appNameDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop'**
+  String get appNameDrop;
+
+  /// No description provided for @appNameVolley.
+  ///
+  /// In en, this message translates to:
+  /// **'Volley'**
+  String get appNameVolley;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'TRACK  ·  LEARN  ·  ACE'**
+  String get splashTagline;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

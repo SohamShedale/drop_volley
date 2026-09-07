@@ -1,4 +1,7 @@
 {
     "@@locale": "en",
-    "following": "Following"
+    "following": "Following",
+    "appNameDrop": "Drop",
+    "appNameVolley": "Volley",
+    "splashTagline": "TRACK  ·  LEARN  ·  ACE"
 }

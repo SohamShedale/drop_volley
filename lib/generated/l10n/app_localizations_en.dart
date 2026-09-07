@@ -10,4 +10,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get following => 'Following';
+
+  @override
+  String get appNameDrop => 'Drop';
+
+  @override
+  String get appNameVolley => 'Volley';
+
+  @override
+  String get splashTagline => 'TRACK  ·  LEARN  ·  ACE';
 }

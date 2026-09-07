@@ -1,3 +1,4 @@
+import 'package:drop_volley/app/router/app_page.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/di/injection.dart';
@@ -17,7 +18,10 @@ final class AppRouter {
       GoRoute(
         path: AppRoutes.splash,
         name: RouteNames.splash,
-        builder: (context, state) => BlocProvider(create: (_) => getIt<SplashBloc>(), child: SplashScreen()),
+        pageBuilder: (context, state) => AppPage.fade(
+          key: state.pageKey,
+          child: BlocProvider(create: (_) => getIt<SplashBloc>(), child: SplashScreen()),
+        ),
       ),
       GoRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => Placeholder()),
       GoRoute(path: AppRoutes.matches, name: RouteNames.matches, builder: (context, state) => Placeholder()),
