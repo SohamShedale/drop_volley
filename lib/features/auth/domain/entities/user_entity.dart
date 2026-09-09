@@ -1,13 +1,14 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
 
-class AuthUser {
-  const AuthUser({
+class UserEntity {
+  const UserEntity({
     required this.id,
     required this.email,
     required this.displayName,
     required this.photoUrl,
     required this.isEmailVerified,
     required this.provider,
+    required this.createdAt,
   });
 
   final String id;
@@ -16,4 +17,5 @@ class AuthUser {
   final String? photoUrl;
   final bool isEmailVerified;
   final AuthProvider provider;
+  final DateTime createdAt;
 }

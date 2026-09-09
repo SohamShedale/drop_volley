@@ -1,4 +1,4 @@
-import 'package:drop_volley/features/auth/domain/entities/auth_user.dart';
+import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
 import 'package:drop_volley/features/auth/domain/repositories/auth_repository.dart';
 
 final class AuthStateChangesUsecase {
@@ -6,7 +6,7 @@ final class AuthStateChangesUsecase {
 
   final AuthRepository _repository;
 
-  Stream<AuthUser?> call() {
+  Stream<UserEntity?> call() {
     return _repository.authStateChanges();
   }
 }

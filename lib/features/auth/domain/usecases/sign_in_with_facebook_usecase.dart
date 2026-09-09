@@ -1,7 +1,7 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/failure.dart';
 import 'package:drop_volley/core/network/result.dart';
-import 'package:drop_volley/features/auth/domain/entities/auth_user.dart';
+import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
 import 'package:drop_volley/features/auth/domain/repositories/auth_repository.dart';
 
 final class SignInWithFacebookUsecase {
@@ -9,7 +9,7 @@ final class SignInWithFacebookUsecase {
 
   final AuthRepository _repository;
 
-  Future<Result<AuthUser, Failure>> call() {
+  Future<Result<UserEntity, Failure>> call() {
     return _repository.signIn(AuthProvider.facebook);
   }
 }
