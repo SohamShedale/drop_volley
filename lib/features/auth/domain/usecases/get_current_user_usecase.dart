@@ -1,0 +1,14 @@
+import 'package:drop_volley/core/errors/failure.dart';
+import 'package:drop_volley/core/network/result.dart';
+import 'package:drop_volley/features/auth/domain/entities/auth_user.dart';
+import 'package:drop_volley/features/auth/domain/repositories/auth_repository.dart';
+
+final class GetCurrentUserUsecase {
+  const GetCurrentUserUsecase(this._repository);
+
+  final AuthRepository _repository;
+
+  Future<Result<AuthUser?, Failure>> call() {
+    return _repository.getCurrentUser();
+  }
+}

@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:drop_volley/core/constants/app_assets.dart';
+import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/auth_provider_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_provider_button.dart';
@@ -54,18 +56,19 @@ class LoginScreen extends StatelessWidget {
                 dividerColor: colors.borderSubtle,
                 showApple: Platform.isIOS,
                 appleButton: AuthProviderButton(
-                  defaultLabel: locale.continueApple,
-                  selectedLabel: locale.connectingApple,
+                  defaultLabel: locale.continueSignInMessage(AuthProvider.apple.displayName),
+                  selectedLabel: locale.connectingSignInMessage(AuthProvider.apple.displayName),
                   iconPath: AppAssets.appleIcon,
                   isSelected: false,
                   isLoading: false,
                   onPressed: () {},
                   backgroundColor: colors.surfaceDefault,
                   textColor: colors.contentPrimary,
+                  iconColor: colors.contentPrimary,
                 ),
                 googleButton: AuthProviderButton(
-                  defaultLabel: locale.continueGoogle,
-                  selectedLabel: locale.connectingGoogle,
+                  defaultLabel: locale.continueSignInMessage(AuthProvider.google.displayName),
+                  selectedLabel: locale.connectingSignInMessage(AuthProvider.google.displayName),
                   iconPath: AppAssets.googleIcon,
                   isSelected: false,
                   isLoading: false,
@@ -74,11 +77,11 @@ class LoginScreen extends StatelessWidget {
                   textColor: colors.contentPrimary,
                 ),
                 facebookButton: AuthProviderButton(
-                  defaultLabel: locale.continueFacebook,
-                  selectedLabel: locale.connectingFacebook,
+                  defaultLabel: locale.continueSignInMessage(AuthProvider.facebook.displayName),
+                  selectedLabel: locale.connectingSignInMessage(AuthProvider.facebook.displayName),
                   iconPath: AppAssets.facebookIcon,
-                  isSelected: false,
-                  isLoading: false,
+                  isSelected: true,
+                  isLoading: true,
                   onPressed: () {},
                   backgroundColor: colors.surfaceDefault,
                   textColor: colors.contentPrimary,

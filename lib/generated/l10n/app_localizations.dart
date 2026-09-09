@@ -151,41 +151,83 @@ abstract class AppLocalizations {
   /// **'Privacy Policy'**
   String get privacyPolicy;
 
-  /// No description provided for @continueGoogle.
+  /// No description provided for @continueSignInMessage.
   ///
   /// In en, this message translates to:
-  /// **'Continue with Google'**
-  String get continueGoogle;
+  /// **'Continue with {providerName}'**
+  String continueSignInMessage(String providerName);
 
-  /// No description provided for @continueApple.
+  /// No description provided for @connectingSignInMessage.
   ///
   /// In en, this message translates to:
-  /// **'Continue with Apple'**
-  String get continueApple;
+  /// **'Connecting to {providerName}'**
+  String connectingSignInMessage(String providerName);
 
-  /// No description provided for @continueFacebook.
+  /// No description provided for @serverError.
   ///
   /// In en, this message translates to:
-  /// **'Continue with Facebbok'**
-  String get continueFacebook;
+  /// **'An unexpected server error occurred.'**
+  String get serverError;
 
-  /// No description provided for @connectingGoogle.
+  /// No description provided for @networkError.
   ///
   /// In en, this message translates to:
-  /// **'Connecting to Google'**
-  String get connectingGoogle;
+  /// **'Please check your internet connection.'**
+  String get networkError;
 
-  /// No description provided for @connectingApple.
+  /// No description provided for @rateLimitError.
   ///
   /// In en, this message translates to:
-  /// **'Connecting to Apple'**
-  String get connectingApple;
+  /// **'Request limit reached. Try again shortly.'**
+  String get rateLimitError;
 
-  /// No description provided for @connectingFacebook.
+  /// No description provided for @badRequestError.
   ///
   /// In en, this message translates to:
-  /// **'Connecting to Facebook'**
-  String get connectingFacebook;
+  /// **'Invalid request payload.'**
+  String get badRequestError;
+
+  /// No description provided for @notFoundError.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested resource not found.'**
+  String get notFoundError;
+
+  /// No description provided for @unexpectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get unexpectedError;
+
+  /// No description provided for @authenticationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Please verify your credentials.'**
+  String get authenticationError;
+
+  /// No description provided for @userCancelledError.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation was cancelled by the user.'**
+  String get userCancelledError;
+
+  /// No description provided for @sessionExpiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get sessionExpiredError;
+
+  /// No description provided for @invalidCredentialError.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid credentials.'**
+  String get invalidCredentialError;
+
+  /// No description provided for @accountExistsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Account already exists.'**
+  String get accountExistsError;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

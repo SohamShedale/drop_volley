@@ -17,6 +17,7 @@ class AuthProviderButton extends StatelessWidget {
     required this.backgroundColor,
     required this.textColor,
     this.selectedBorderColor,
+    this.iconColor,
   });
 
   final String defaultLabel;
@@ -28,6 +29,7 @@ class AuthProviderButton extends StatelessWidget {
   final Color backgroundColor;
   final Color textColor;
   final Color? selectedBorderColor;
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,12 @@ class AuthProviderButton extends StatelessWidget {
           spacing: AppSpacing.s12,
 
           children: [
-            SvgPicture.asset(iconPath, height: AppSpacing.xxxl, width: AppSpacing.xxxl),
+            SvgPicture.asset(
+              iconPath,
+              height: AppSpacing.xxxl,
+              width: AppSpacing.xxxl,
+              colorFilter: iconColor != null ? ColorFilter.mode(iconColor!, BlendMode.srcIn) : null,
+            ),
             Text(
               isSelected ? selectedLabel : defaultLabel,
               style: AppFontStyle.labelLarge.copyWith(color: colors.contentPrimary),

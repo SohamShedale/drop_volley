@@ -100,34 +100,20 @@ final class DioClient implements ApiClient {
 
       case DioException.badResponse:
         final statusCode = error.response?.statusCode;
-        final serverMessage = _extractErrorMessage(error.response?.data);
         return switch (statusCode) {
-          400 => BadRequestException(message: serverMessage ?? 'Invalid request', statusCode: statusCode),
+          400 => BadRequestException(statusCode: statusCode),
           401 => const UnauthorizedException(),
-          404 => NotFoundException(message: serverMessage ?? 'Resource not found', statusCode: statusCode),
+          404 => NotFoundException(statusCode: statusCode),
           429 => const RateLimitExceededException(),
-          (>= 500 && <= 599)? => ServerException(
-            message: serverMessage ?? 'Internal server error occurred',
-            statusCode: statusCode,
-          ),
-          _ => ServerException(message: serverMessage ?? 'Unexpected error $statusCode', statusCode: statusCode),
+          (>= 500 && <= 599)? => ServerException(statusCode: statusCode),
+          _ => ServerException(statusCode: statusCode),
         };
 
       case DioException.connectionError:
         return const NoInternetException();
 
       default:
-        return ServerException(
-          message: error.message ?? 'Unexpected error occured',
-          statusCode: error.response?.statusCode,
-        );
+        return ServerException(statusCode: error.response?.statusCode);
     }
-  }
-
-  String? _extractErrorMessage(dynamic data) {
-    if (data is Map<String, dynamic>) {
-      return data['message'] as String? ?? data['error'] as String;
-    }
-    return null;
   }
 }

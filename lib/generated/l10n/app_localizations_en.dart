@@ -39,20 +39,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy Policy';
 
   @override
-  String get continueGoogle => 'Continue with Google';
+  String continueSignInMessage(String providerName) {
+    return 'Continue with $providerName';
+  }
 
   @override
-  String get continueApple => 'Continue with Apple';
+  String connectingSignInMessage(String providerName) {
+    return 'Connecting to $providerName';
+  }
 
   @override
-  String get continueFacebook => 'Continue with Facebbok';
+  String get serverError => 'An unexpected server error occurred.';
 
   @override
-  String get connectingGoogle => 'Connecting to Google';
+  String get networkError => 'Please check your internet connection.';
 
   @override
-  String get connectingApple => 'Connecting to Apple';
+  String get rateLimitError => 'Request limit reached. Try again shortly.';
 
   @override
-  String get connectingFacebook => 'Connecting to Facebook';
+  String get badRequestError => 'Invalid request payload.';
+
+  @override
+  String get notFoundError => 'Requested resource not found.';
+
+  @override
+  String get unexpectedError => 'Something went wrong.';
+
+  @override
+  String get authenticationError => 'Authentication failed. Please verify your credentials.';
+
+  @override
+  String get userCancelledError => 'Operation was cancelled by the user.';
+
+  @override
+  String get sessionExpiredError => 'Your session has expired. Please sign in again.';
+
+  @override
+  String get invalidCredentialError => 'Invalid credentials.';
+
+  @override
+  String get accountExistsError => 'Account already exists.';
 }

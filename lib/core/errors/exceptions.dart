@@ -1,42 +1,58 @@
-/// Base exception class for unexpected network ans server failures.
+/// Base exception class for unexpected network server failures.
 sealed class AppException implements Exception {
-  const AppException(this.message, [this.statusCode]);
-  final String message;
+  const AppException([this.statusCode]);
   final int? statusCode;
 
   @override
   String toString() {
-    return '$runtimeType: $message (Status: $statusCode)';
+    return '$runtimeType: (Status: $statusCode)';
   }
 }
 
 final class ServerException extends AppException {
-  const ServerException({String message = 'Server encountered an error', int? statusCode}) : super(message, statusCode);
+  const ServerException({int? statusCode}) : super(statusCode);
 }
 
 final class UnauthorizedException extends AppException {
-  const UnauthorizedException({String message = 'Session expired'}) : super(message, 401);
+  const UnauthorizedException() : super(401);
 }
 
 final class NetworkTimeoutException extends AppException {
-  const NetworkTimeoutException({String message = 'Connection time out'}) : super(message);
+  const NetworkTimeoutException();
 }
 
 final class NoInternetException extends AppException {
-  const NoInternetException({String messsage = 'No internet connection detected'}) : super(messsage);
+  const NoInternetException();
 }
 
 final class BadRequestException extends AppException {
-  const BadRequestException({String message = 'Invalid request parameters', int? statusCode})
-    : super(message, statusCode ?? 400);
+  const BadRequestException({int? statusCode}) : super(statusCode ?? 400);
 }
 
 final class NotFoundException extends AppException {
-  const NotFoundException({String message = 'Requested resource not found', int? statusCode})
-    : super(message, statusCode ?? 404);
+  const NotFoundException({int? statusCode}) : super(statusCode ?? 404);
 }
 
 final class RateLimitExceededException extends AppException {
-  const RateLimitExceededException({String message = 'Too many requests. Please try again later.'})
-    : super(message, 429);
+  const RateLimitExceededException() : super(429);
+}
+
+final class AuthenticationException extends AppException {
+  const AuthenticationException();
+}
+
+final class UserCancelledException extends AppException {
+  const UserCancelledException();
+}
+
+final class SessionExpiredException extends AppException {
+  const SessionExpiredException();
+}
+
+final class InvalidCredentialException extends AppException {
+  const InvalidCredentialException();
+}
+
+final class AccountExistsException extends AppException {
+  const AccountExistsException();
 }
