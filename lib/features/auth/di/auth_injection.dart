@@ -26,5 +26,5 @@ void registerAuthDependencies(GetIt getIt) {
     ..registerLazySingleton<AuthStateChangesUsecase>(() => AuthStateChangesUsecase(getIt()))
     ..registerLazySingleton<SignOutUsecase>(() => SignOutUsecase(getIt()))
     // Register bloc
-    ..registerFactory<AuthBloc>(() => AuthBloc(getIt(), getIt(), getIt()));
+    ..registerLazySingleton<AuthBloc>(() => AuthBloc(getIt(), getIt(), getIt())..add(const AuthStarted()));
 }

@@ -12,7 +12,12 @@ final class AuthInitial extends AuthState {
 }
 
 final class AuthLoading extends AuthState {
-  const AuthLoading();
+  const AuthLoading(this.provider);
+
+  final AuthProviderType provider;
+
+  @override
+  List<Object> get props => [provider];
 }
 
 final class AuthAuthenticated extends AuthState {

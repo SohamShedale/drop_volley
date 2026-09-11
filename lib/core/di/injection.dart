@@ -11,7 +11,7 @@ import 'package:drop_volley/core/storage/app_storage.dart';
 import 'package:drop_volley/core/storage/hive_storage_service.dart';
 import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
 import 'package:drop_volley/features/auth/di/auth_injection.dart';
-import 'package:drop_volley/features/splash/di/splash_injection.dart';
+import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,7 +25,7 @@ final GetIt getIt = GetIt.instance;
 /// dependencies are available
 Future<void> configureDependencies() async {
   await _registerCore();
-  registerSplashDependencies(getIt);
+  getIt.registerSingleton<SplashBloc>(SplashBloc());
   registerAuthDependencies(getIt);
 }
 

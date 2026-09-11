@@ -44,7 +44,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onSignInRequested(SignInRequested event, Emitter<AuthState> emit) async {
-    emit(const AuthLoading());
+    emit(AuthLoading(event.provider));
 
     final result = await _signInUsecase(event.provider);
 

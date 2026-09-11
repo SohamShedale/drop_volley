@@ -7,11 +7,13 @@ import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/auth_provider_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_provider_button.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_providers.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/header_widget.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/legal_footer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -50,42 +52,56 @@ class LoginScreen extends StatelessWidget {
 
               const Spacer(flex: 2),
 
-              AuthProviders(
-                dividerLabel: locale.fastSecureSignIn,
-                dividerStyle: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted),
-                dividerColor: colors.borderSubtle,
-                showApple: Platform.isIOS,
-                appleButton: AuthProviderButton(
-                  defaultLabel: locale.continueSignInMessage(AuthProviderType.apple.displayName),
-                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.apple.displayName),
-                  iconPath: AppAssets.appleIcon,
-                  isSelected: false,
-                  isLoading: false,
-                  onPressed: () {},
-                  backgroundColor: colors.surfaceDefault,
-                  textColor: colors.contentPrimary,
-                  iconColor: colors.contentPrimary,
-                ),
-                googleButton: AuthProviderButton(
-                  defaultLabel: locale.continueSignInMessage(AuthProviderType.google.displayName),
-                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.google.displayName),
-                  iconPath: AppAssets.googleIcon,
-                  isSelected: false,
-                  isLoading: false,
-                  onPressed: () {},
-                  backgroundColor: colors.surfaceDefault,
-                  textColor: colors.contentPrimary,
-                ),
-                facebookButton: AuthProviderButton(
-                  defaultLabel: locale.continueSignInMessage(AuthProviderType.facebook.displayName),
-                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.facebook.displayName),
-                  iconPath: AppAssets.facebookIcon,
-                  isSelected: true,
-                  isLoading: true,
-                  onPressed: () {},
-                  backgroundColor: colors.surfaceDefault,
-                  textColor: colors.contentPrimary,
-                ),
+              BlocConsumer<AuthBloc, AuthState>(
+                listener: (context, state) {
+                  if (state is AuthFailure) {}
+                },
+                builder: (context, state) {
+                  final loadingProvider = state is AuthLoading ? state.provider : null;
+                  return AuthProviders(
+                    dividerLabel: locale.fastSecureSignIn,
+                    dividerStyle: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted),
+                    dividerColor: colors.borderSubtle,
+                    showApple: Platform.isIOS,
+                    appleButton: AuthProviderButton(
+                      defaultLabel: locale.continueSignInMessage(AuthProviderType.apple.displayName),
+                      selectedLabel: locale.connectingSignInMessage(AuthProviderType.apple.displayName),
+                      iconPath: AppAssets.appleIcon,
+                      isSelected: loadingProvider == AuthProviderType.apple,
+                      isLoading: loadingProvider == AuthProviderType.apple,
+                      onPressed: () {
+                        context.read<AuthBloc>().add(SignInRequested(AuthProviderType.apple));
+                      },
+                      backgroundColor: colors.surfaceDefault,
+                      textColor: colors.contentPrimary,
+                      iconColor: colors.contentPrimary,
+                    ),
+                    googleButton: AuthProviderButton(
+                      defaultLabel: locale.continueSignInMessage(AuthProviderType.google.displayName),
+                      selectedLabel: locale.connectingSignInMessage(AuthProviderType.google.displayName),
+                      iconPath: AppAssets.googleIcon,
+                      isSelected: loadingProvider == AuthProviderType.google,
+                      isLoading: loadingProvider == AuthProviderType.google,
+                      onPressed: () {
+                        context.read<AuthBloc>().add(SignInRequested(AuthProviderType.google));
+                      },
+                      backgroundColor: colors.surfaceDefault,
+                      textColor: colors.contentPrimary,
+                    ),
+                    facebookButton: AuthProviderButton(
+                      defaultLabel: locale.continueSignInMessage(AuthProviderType.facebook.displayName),
+                      selectedLabel: locale.connectingSignInMessage(AuthProviderType.facebook.displayName),
+                      iconPath: AppAssets.facebookIcon,
+                      isSelected: loadingProvider == AuthProviderType.facebook,
+                      isLoading: loadingProvider == AuthProviderType.facebook,
+                      onPressed: () {
+                        context.read<AuthBloc>().add(SignInRequested(AuthProviderType.facebook));
+                      },
+                      backgroundColor: colors.surfaceDefault,
+                      textColor: colors.contentPrimary,
+                    ),
+                  );
+                },
               ),
 
               SizedBox(height: AppSpacing.lg),
