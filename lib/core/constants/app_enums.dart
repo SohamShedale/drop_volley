@@ -1,3 +1,3 @@
 enum StartupDestination { login, home }
 
-enum AuthProvider { google, apple, facebook, unknown }
+enum AuthProviderType { google, apple, facebook }

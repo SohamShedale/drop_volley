@@ -56,8 +56,8 @@ class LoginScreen extends StatelessWidget {
                 dividerColor: colors.borderSubtle,
                 showApple: Platform.isIOS,
                 appleButton: AuthProviderButton(
-                  defaultLabel: locale.continueSignInMessage(AuthProvider.apple.displayName),
-                  selectedLabel: locale.connectingSignInMessage(AuthProvider.apple.displayName),
+                  defaultLabel: locale.continueSignInMessage(AuthProviderType.apple.displayName),
+                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.apple.displayName),
                   iconPath: AppAssets.appleIcon,
                   isSelected: false,
                   isLoading: false,
@@ -67,8 +67,8 @@ class LoginScreen extends StatelessWidget {
                   iconColor: colors.contentPrimary,
                 ),
                 googleButton: AuthProviderButton(
-                  defaultLabel: locale.continueSignInMessage(AuthProvider.google.displayName),
-                  selectedLabel: locale.connectingSignInMessage(AuthProvider.google.displayName),
+                  defaultLabel: locale.continueSignInMessage(AuthProviderType.google.displayName),
+                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.google.displayName),
                   iconPath: AppAssets.googleIcon,
                   isSelected: false,
                   isLoading: false,
@@ -77,8 +77,8 @@ class LoginScreen extends StatelessWidget {
                   textColor: colors.contentPrimary,
                 ),
                 facebookButton: AuthProviderButton(
-                  defaultLabel: locale.continueSignInMessage(AuthProvider.facebook.displayName),
-                  selectedLabel: locale.connectingSignInMessage(AuthProvider.facebook.displayName),
+                  defaultLabel: locale.continueSignInMessage(AuthProviderType.facebook.displayName),
+                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.facebook.displayName),
                   iconPath: AppAssets.facebookIcon,
                   isSelected: true,
                   isLoading: true,

@@ -1,10 +1,7 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
-import 'package:json_annotation/json_annotation.dart';
+import 'package:firebase_auth/firebase_auth.dart' as fb;
 
-part 'user_model.g.dart';
-
-@JsonSerializable()
 class UserModel {
   const UserModel({
     required this.id,
@@ -24,24 +21,85 @@ class UserModel {
   final bool isEmailVerified;
   final int createdAtMillis;
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory UserModel.fromFirebaseUser(fb.User user) {
+    final primaryProvider = user.providerData.isNotEmpty ? user.providerData.first.providerId : 'unknown';
 
-  Map<String, dynamic> toJson() => _$UserModelToJson(this);
+    return UserModel(
+      id: user.uid,
+      email: user.email,
+      displayName: user.displayName,
+      photoUrl: user.photoURL,
+      providerId: primaryProvider,
+      isEmailVerified: user.emailVerified,
+      createdAtMillis: user.metadata.creationTime?.millisecondsSinceEpoch ?? DateTime.now().millisecondsSinceEpoch,
+    );
+  }
+
+  factory UserModel.fromFirestore(Map<String, dynamic> map, String docId) {
+    return UserModel(
+      id: docId,
+      email: map['email'] as String?,
+      displayName: map['displayName'] as String?,
+      photoUrl: map['photoUrl'] as String?,
+      providerId: map['providerId'] as String? ?? '',
+      isEmailVerified: map['isEmailVerified'] as bool? ?? false,
+      createdAtMillis: (map['createdAtMillis'] as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch,
+    );
+  }
+
+  Map<String, dynamic> toFirestore({bool isNewUser = false}) {
+    final data = <String, dynamic>{
+      'id': id,
+      'email': email,
+      'displayName': displayName,
+      'photoUrl': photoUrl,
+      'providerId': providerId,
+      'isEmailVerified': isEmailVerified,
+      'lastLoginAtMillis': DateTime.now().millisecondsSinceEpoch,
+      'updatedAtMillis': DateTime.now().millisecondsSinceEpoch,
+    };
+
+    if (isNewUser) {
+      data['createdAtMillis'] = createdAtMillis;
+    }
+
+    return data;
+  }
 
   UserEntity toEntity() {
     return UserEntity(
       id: id,
       email: email,
-      displayName: displayName,
+      displayName: displayName ?? email?.split('@').first ?? 'Unknown',
       photoUrl: photoUrl,
       isEmailVerified: isEmailVerified,
       provider: switch (providerId) {
-        'google.com' => AuthProvider.google,
-        'apple.com' => AuthProvider.apple,
-        'facebook.com' => AuthProvider.facebook,
-        _ => AuthProvider.unknown,
+        'google.com' => AuthProviderType.google,
+        'apple.com' => AuthProviderType.apple,
+        'facebook.com' => AuthProviderType.facebook,
+        _ => AuthProviderType.google,
       },
       createdAt: DateTime.fromMillisecondsSinceEpoch(createdAtMillis),
+    );
+  }
+
+  UserModel copyWith({
+    String? id,
+    String? email,
+    String? displayName,
+    String? photoUrl,
+    String? providerId,
+    bool? isEmailVerified,
+    int? createdAtMillis,
+  }) {
+    return UserModel(
+      id: id ?? this.id,
+      email: email ?? this.email,
+      displayName: displayName ?? this.displayName,
+      photoUrl: photoUrl ?? this.photoUrl,
+      providerId: providerId ?? this.providerId,
+      isEmailVerified: isEmailVerified ?? this.isEmailVerified,
+      createdAtMillis: createdAtMillis ?? this.createdAtMillis,
     );
   }
 }

@@ -16,6 +16,6 @@ class UserEntity {
   final String? displayName;
   final String? photoUrl;
   final bool isEmailVerified;
-  final AuthProvider provider;
+  final AuthProviderType provider;
   final DateTime createdAt;
 }
