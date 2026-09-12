@@ -1,20 +1,22 @@
-import 'package:drop_volley/features/splash/domain/usecases/initialize_app_usecase.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_event.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SplashBloc extends Bloc<SplashEvent, SplashState> {
-  SplashBloc(this._initializeApp) : super(SplashInitial()) {
+  SplashBloc() : super(SplashInitial()) {
     on<SplashStarted>(_onSplashStarted);
+    on<SplashSuccess>(_onSplashSuccess);
   }
 
-  final InitializeAppUsecase _initializeApp;
-
   Future<void> _onSplashStarted(SplashStarted event, Emitter<SplashState> emit) async {
-    emit(SplashLoading());
+    emit(const SplashLoading());
 
-    final destination = await _initializeApp();
+    emit(SplashNavigate());
+  }
 
-    emit(SplashNavigate(destination));
+  void _onSplashSuccess(SplashSuccess event, Emitter<SplashState> emit) {
+    if (state is! SplashComplete) {
+      emit(const SplashComplete());
+    }
   }
 }

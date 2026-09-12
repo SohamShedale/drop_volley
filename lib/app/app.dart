@@ -4,6 +4,7 @@ import 'package:drop_volley/app/theme/app_theme.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/settings/settings_state.dart';
+import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +16,10 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider<SettingsCubit>(create: (_) => getIt<SettingsCubit>())],
+      providers: [
+        BlocProvider<SettingsCubit>(create: (_) => getIt<SettingsCubit>()),
+        BlocProvider<AuthBloc>(create: (_) => getIt<AuthBloc>()),
+      ],
       child: ScreenUtilInit(
         designSize: Size(393, 852),
         minTextAdapt: true,
@@ -24,7 +28,7 @@ class App extends StatelessWidget {
           builder: (context, settingsState) {
             return MaterialApp.router(
               debugShowCheckedModeBanner: false,
-              title: 'Flutter Demo',
+              title: 'Drop Volley',
               theme: AppTheme.light(),
               darkTheme: AppTheme.dark(),
               themeMode: settingsState.themeMode,

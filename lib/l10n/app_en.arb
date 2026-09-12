@@ -3,5 +3,39 @@
     "following": "Following",
     "appNameDrop": "Drop",
     "appNameVolley": "Volley",
-    "splashTagline": "TRACK  ·  LEARN  ·  ACE"
+    "splashTagline": "TRACK  ·  LEARN  ·  ACE",
+    "welcome": "Welcome to DropVolley",
+    "signInMessage": "Sign in to follow players, track matches, and personalize your tennis experience.",
+    "fastSecureSignIn": "FAST & SECURE SIGN IN",
+    "acknowledgeMessage": "By continuing, you acknowledge that you have read and agree to",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "continueSignInMessage": "Continue with {providerName}",
+    "@continueSignInMessage": {
+        "placeholders": {
+            "providerName":{
+                "type": "String"
+            }
+        }
+    },
+
+    "connectingSignInMessage": "Connecting to {providerName}",
+    "@connectingSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "serverError": "An unexpected server error occurred.",
+    "networkError": "Please check your internet connection.",
+    "rateLimitError": "Request limit reached. Try again shortly.",
+    "badRequestError": "Invalid request payload.",
+    "notFoundError": "Requested resource not found.",
+    "unexpectedError": "Something went wrong.",
+    "authenticationError": "Authentication failed. Please verify your credentials.",
+    "userCancelledError": "Operation was cancelled by the user.",
+    "sessionExpiredError": "Your session has expired. Please sign in again.",
+    "invalidCredentialError": "Invalid credentials.",
+    "accountExistsError": "Account already exists."
 }

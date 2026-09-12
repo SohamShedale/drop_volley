@@ -20,6 +20,7 @@ final class AppTheme {
   static ThemeData light() {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Inter',
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.light.background,
       textTheme: AppTextTheme.light,
@@ -34,6 +35,7 @@ final class AppTheme {
   static ThemeData dark() {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Inter',
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.dark.background,
       textTheme: AppTextTheme.dark,

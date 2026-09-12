@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 60 60" width="56" height="56" fill="none">
+  <!-- Adaptive background pill: responds to context theme -->
+  <circle cx="28" cy="28" r="26" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Outer ball ring (Green motif readable on dark & light) -->
+  <circle cx="28" cy="28" r="18" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Tennis ball curved seams -->
+  <path d="M18 15 C22 19, 22 37, 18 41" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M38 15 C34 19, 34 37, 38 41" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" />
+</svg>

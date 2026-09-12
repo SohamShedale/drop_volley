@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/logger/logger_service.dart';
@@ -9,11 +10,9 @@ import 'package:drop_volley/core/storage/app_hive_storage.dart';
 import 'package:drop_volley/core/storage/app_storage.dart';
 import 'package:drop_volley/core/storage/hive_storage_service.dart';
 import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
-import 'package:drop_volley/features/splash/data/datasources/startup_local_datasource.dart';
-import 'package:drop_volley/features/splash/data/repositories/startup_repository_impl.dart';
-import 'package:drop_volley/features/splash/domain/repositories/startup_repository.dart';
-import 'package:drop_volley/features/splash/domain/usecases/initialize_app_usecase.dart';
+import 'package:drop_volley/features/auth/di/auth_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,10 +24,18 @@ final GetIt getIt = GetIt.instance;
 /// Must be invoked before [runApp] in `main.dart` to ensure all runtime
 /// dependencies are available
 Future<void> configureDependencies() async {
+  await _registerCore();
+  getIt.registerSingleton<SplashBloc>(SplashBloc());
+  registerAuthDependencies(getIt);
+}
+
+Future<void> _registerCore() async {
   final SharedPreferences preferences = await SharedPreferences.getInstance();
 
   getIt
     ..registerLazySingleton<AppLogger>(LoggerService.new)
+    ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
+    ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
     ..registerSingleton<SharedPreferences>(preferences)
     ..registerLazySingleton<AppStorage>(() => SharedPreferencesStorage(getIt<SharedPreferences>()))
     ..registerLazySingleton<SettingsCubit>(() => SettingsCubit(storage: getIt<AppStorage>()))
@@ -42,9 +49,5 @@ Future<void> configureDependencies() async {
       dio.interceptors.addAll([LoggingInterceptor(logger: getIt<AppLogger>())]);
       return dio;
     })
-    ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()))
-    ..registerLazySingleton(StartupLocalDatasource.new)
-    ..registerLazySingleton<StartupRepository>(() => StartupRepositoryImpl(getIt()))
-    ..registerLazySingleton(() => InitializeAppUsecase(getIt()))
-    ..registerFactory(() => SplashBloc(getIt()));
+    ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()));
 }

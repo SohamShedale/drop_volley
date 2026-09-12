@@ -19,4 +19,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashTagline => 'TRACK  ·  LEARN  ·  ACE';
+
+  @override
+  String get welcome => 'Welcome to DropVolley';
+
+  @override
+  String get signInMessage => 'Sign in to follow players, track matches, and personalize your tennis experience.';
+
+  @override
+  String get fastSecureSignIn => 'FAST & SECURE SIGN IN';
+
+  @override
+  String get acknowledgeMessage => 'By continuing, you acknowledge that you have read and agree to';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String continueSignInMessage(String providerName) {
+    return 'Continue with $providerName';
+  }
+
+  @override
+  String connectingSignInMessage(String providerName) {
+    return 'Connecting to $providerName';
+  }
+
+  @override
+  String get serverError => 'An unexpected server error occurred.';
+
+  @override
+  String get networkError => 'Please check your internet connection.';
+
+  @override
+  String get rateLimitError => 'Request limit reached. Try again shortly.';
+
+  @override
+  String get badRequestError => 'Invalid request payload.';
+
+  @override
+  String get notFoundError => 'Requested resource not found.';
+
+  @override
+  String get unexpectedError => 'Something went wrong.';
+
+  @override
+  String get authenticationError => 'Authentication failed. Please verify your credentials.';
+
+  @override
+  String get userCancelledError => 'Operation was cancelled by the user.';
+
+  @override
+  String get sessionExpiredError => 'Your session has expired. Please sign in again.';
+
+  @override
+  String get invalidCredentialError => 'Invalid credentials.';
+
+  @override
+  String get accountExistsError => 'Account already exists.';
 }

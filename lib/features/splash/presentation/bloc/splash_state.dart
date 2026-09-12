@@ -1,13 +1,21 @@
-import 'package:drop_volley/core/constants/app_enums.dart';
+sealed class SplashState {
+  const SplashState();
+}
 
-sealed class SplashState {}
+final class SplashInitial extends SplashState {
+  const SplashInitial();
+}
 
-final class SplashInitial extends SplashState {}
-
-final class SplashLoading extends SplashState {}
+final class SplashLoading extends SplashState {
+  const SplashLoading();
+}
 
 final class SplashNavigate extends SplashState {
-  SplashNavigate(this.destination);
+  // const SplashNavigate(this.destination);
 
-  final StartupDestination destination;
+  // final StartupDestination destination;
+}
+
+final class SplashComplete extends SplashState {
+  const SplashComplete();
 }

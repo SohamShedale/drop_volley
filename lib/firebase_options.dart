@@ -53,13 +53,14 @@ class DefaultFirebaseOptions {
     projectId: 'drop-volley-dev',
     storageBucket: 'drop-volley-dev.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDZhsygYHg52b4UDjfSPqqL2emPbRifmSM',
     appId: '1:411310324092:ios:bd3d8be34f4b348f9b0cf9',
     messagingSenderId: '411310324092',
     projectId: 'drop-volley-dev',
     storageBucket: 'drop-volley-dev.firebasestorage.app',
+    androidClientId: '411310324092-fm5la7f8m53u66uviu932dbrr3l0gnq3.apps.googleusercontent.com',
+    iosClientId: '411310324092-o3d2kl33e7c7ogoghv0pfktj4jlg36ea.apps.googleusercontent.com',
     iosBundleId: 'com.example.dropVolley',
   );
 }

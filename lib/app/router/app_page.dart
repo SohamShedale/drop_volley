@@ -8,16 +8,33 @@ final class AppPage {
     return CustomTransitionPage<T>(
       key: key,
       child: child,
-      transitionDuration: const Duration(milliseconds: 300),
+      transitionDuration: const Duration(milliseconds: 350),
       reverseTransitionDuration: const Duration(milliseconds: 250),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+        // Curve for page entering
+        final enterCurve = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
 
-        final scale = Tween<double>(begin: .985, end: 1).animate(curved);
+        // Curve for page exiting when another page pushes on top
+        final exitCurve = CurvedAnimation(
+          parent: secondaryAnimation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+
+        final scale = Tween<double>(begin: 0.97, end: 1.0).animate(enterCurve);
 
         return FadeTransition(
-          opacity: curved,
-          child: ScaleTransition(scale: scale, child: child),
+          // Fade in entering page
+          opacity: enterCurve,
+          child: FadeTransition(
+            // Fade out exiting page
+            opacity: Tween<double>(begin: 1.0, end: 0.0).animate(exitCurve),
+            child: ScaleTransition(scale: scale, child: child),
+          ),
         );
       },
     );
