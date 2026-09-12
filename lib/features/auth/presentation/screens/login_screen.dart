@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drop_volley/core/constants/app_assets.dart';
@@ -5,8 +6,10 @@ import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/auth_provider_extension.dart';
+import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_provider_button.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_providers.dart';
@@ -54,7 +57,9 @@ class LoginScreen extends StatelessWidget {
 
               BlocConsumer<AuthBloc, AuthState>(
                 listener: (context, state) {
-                  if (state is AuthFailure) {}
+                  if (state is AuthFailure) {
+                    unawaited(AppSnackbar().showError(context, state.failure.localized(locale)));
+                  }
                 },
                 builder: (context, state) {
                   final loadingProvider = state is AuthLoading ? state.provider : null;
