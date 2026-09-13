@@ -1,6 +1,10 @@
 {
     "@@locale": "en",
+    "matches": "Matches",
+    "rankings": "Rankings",
     "following": "Following",
+    "guide": "Guide",
+    "settings": "Settings",
     "appNameDrop": "Drop",
     "appNameVolley": "Volley",
     "splashTagline": "TRACK  ·  LEARN  ·  ACE",

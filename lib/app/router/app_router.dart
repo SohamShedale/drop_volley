@@ -1,3 +1,4 @@
+import 'package:drop_volley/app/app_shell_scaffold.dart';
 import 'package:drop_volley/app/router/app_page.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/go_router_refresh_notifier.dart';
@@ -19,6 +20,14 @@ final class AppRouter {
   static final AuthBloc _authBloc = getIt<AuthBloc>();
   static final SplashBloc _splashBloc = getIt<SplashBloc>();
 
+  // Keys
+  static final _rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final _matchesRootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'matchesTab');
+  static final _rankingsRootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'rankingsTab');
+  static final _followingRootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'followingTab');
+  static final _guideRootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'guideTab');
+  static final _settingsRootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'settingsTab');
+
   static GoRoute _buildRoute({
     required String path,
     required String name,
@@ -35,6 +44,7 @@ final class AppRouter {
 
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash,
+    navigatorKey: _rootNavigatorKey,
     refreshListenable: GoRouterRefreshNotifier([_authBloc.stream, _splashBloc.stream]),
     redirect: (context, state) {
       final authState = _authBloc.state;
@@ -71,10 +81,72 @@ final class AppRouter {
         builder: (context, state) => BlocProvider.value(value: _splashBloc, child: const SplashScreen()),
       ),
       _buildRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => const LoginScreen()),
-      _buildRoute(
-        path: AppRoutes.matches,
-        name: RouteNames.matches,
-        builder: (context, state) => Scaffold(body: Center(child: Text('Testing'))),
+
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return AppShellScaffold(navigationShell: navigationShell);
+        },
+        branches: [
+          /// [Matches] tab
+          StatefulShellBranch(
+            navigatorKey: _matchesRootNavigatorKey,
+            routes: [
+              _buildRoute(
+                path: AppRoutes.matches,
+                name: RouteNames.matches,
+                builder: (context, state) => Center(child: Text('Matches')),
+              ),
+            ],
+          ),
+
+          /// [Rankings] tab
+          StatefulShellBranch(
+            navigatorKey: _rankingsRootNavigatorKey,
+            routes: [
+              _buildRoute(
+                path: AppRoutes.rankings,
+                name: RouteNames.rankings,
+                builder: (context, state) => Scaffold(body: Center(child: Text('Rankings'))),
+              ),
+            ],
+          ),
+
+          /// [Following] tab
+          StatefulShellBranch(
+            navigatorKey: _followingRootNavigatorKey,
+            routes: [
+              _buildRoute(
+                path: AppRoutes.following,
+                name: RouteNames.following,
+                builder: (context, state) => Scaffold(body: Center(child: Text('Following'))),
+              ),
+            ],
+          ),
+
+          /// [Guide] tab
+          StatefulShellBranch(
+            navigatorKey: _guideRootNavigatorKey,
+            routes: [
+              _buildRoute(
+                path: AppRoutes.guide,
+                name: RouteNames.guide,
+                builder: (context, state) => Scaffold(body: Center(child: Text('Guide'))),
+              ),
+            ],
+          ),
+
+          /// [Settings] tab
+          StatefulShellBranch(
+            navigatorKey: _settingsRootNavigatorKey,
+            routes: [
+              _buildRoute(
+                path: AppRoutes.settings,
+                name: RouteNames.settings,
+                builder: (context, state) => Scaffold(body: Center(child: Text('Settings'))),
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   );

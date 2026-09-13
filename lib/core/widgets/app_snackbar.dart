@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
@@ -16,7 +17,7 @@ class AppSnackbar {
       context: context,
       message: message,
       backgroundColor: context.colors.surfaceDefault,
-      icon: Icon(Icons.task_alt, color: context.colors.primary),
+      icon: Icon(AppIcons.task, color: context.colors.primary),
     );
   }
 
@@ -25,7 +26,7 @@ class AppSnackbar {
       context: context,
       message: message,
       backgroundColor: context.colors.surfaceDefault,
-      icon: Icon(Icons.error_outline, color: context.colors.statusError),
+      icon: Icon(AppIcons.errorOutline, color: context.colors.statusError),
     );
   }
 
@@ -135,8 +136,6 @@ class __TopSnackbarState extends State<_TopSnackbar> {
                 child: Row(
                   spacing: AppSpacing.s12,
                   children: [
-                    // Icon(Icons.task_alt, color: context.colors.primary),
-                    // Icon(Icons.error_outline, color: context.colors.statusError),
                     widget.icon,
                     Text(widget.message, style: AppFontStyle.bodySmall.copyWith(color: context.colors.contentPrimary)),
                   ],

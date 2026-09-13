@@ -5,4 +5,8 @@ final class RouteNames {
   static const splash = 'splash';
   static const login = 'login';
   static const matches = 'matches';
+  static const rankings = 'rankings';
+  static const following = 'following';
+  static const guide = 'guide';
+  static const settings = 'settings';
 }
