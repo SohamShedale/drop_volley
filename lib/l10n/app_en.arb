@@ -41,5 +41,17 @@
     "userCancelledError": "Operation was cancelled by the user.",
     "sessionExpiredError": "Your session has expired. Please sign in again.",
     "invalidCredentialError": "Invalid credentials.",
-    "accountExistsError": "Account already exists."
+    "accountExistsError": "Account already exists.",
+    "preferences": "Preferences",
+    "app": "App",
+    "supportAndPrivacy": "Support & Privacy",
+    "account": "Account",
+    "themes": "Themes",
+    "language": "Language",
+    "notification": "Notification",
+    "shareApp": "Share App",
+    "faq": "FAQ",
+    "contactUs": "Contact Us",
+    "logout": "Logout",
+    "deleteAccount": "Delete Account"
 }

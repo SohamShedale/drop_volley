@@ -29,6 +29,13 @@ final class AppTheme {
         color: AppColors.light.primary,
         circularTrackColor: Colors.transparent,
       ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.light.background,
+        scrolledUnderElevation: 0,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: true,
+      ),
     );
   }
 
@@ -43,6 +50,13 @@ final class AppTheme {
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: AppColors.dark.primary,
         circularTrackColor: Colors.transparent,
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.dark.background,
+        scrolledUnderElevation: 0,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: true,
       ),
     );
   }

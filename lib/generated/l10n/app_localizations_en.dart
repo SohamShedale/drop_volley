@@ -92,4 +92,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountExistsError => 'Account already exists.';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get app => 'App';
+
+  @override
+  String get supportAndPrivacy => 'Support & Privacy';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get themes => 'Themes';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get notification => 'Notification';
+
+  @override
+  String get shareApp => 'Share App';
+
+  @override
+  String get faq => 'FAQ';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get deleteAccount => 'Delete Account';
 }

@@ -25,7 +25,6 @@ class AppShellScaffold extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       extendBody: true,
-      backgroundColor: context.colors.background,
       // ignore: use_decorated_box
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
