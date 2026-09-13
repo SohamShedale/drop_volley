@@ -3,6 +3,7 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/features/settings/widgets/preferences_settings.dart';
 import 'package:drop_volley/features/settings/widgets/settings_menu_container.dart';
 import 'package:drop_volley/features/settings/widgets/settings_tile.dart';
 import 'package:flutter/material.dart';
@@ -26,18 +27,7 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               spacing: AppSpacing.lg,
               children: [
-                SettingsMenuContainer(
-                  children: [
-                    Text(
-                      locale.preferences.toUpperCase(),
-                      style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted),
-                    ),
-
-                    SettingsTile(icon: AppIcons.contrast, title: locale.themes, onTap: () {}),
-                    SettingsTile(icon: AppIcons.language, title: locale.language, onTap: () {}),
-                    SettingsTile(icon: AppIcons.notificationsActiveOutlined, title: locale.notification, onTap: () {}),
-                  ],
-                ),
+                const PreferencesSettings(),
 
                 SettingsMenuContainer(
                   children: [

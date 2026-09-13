@@ -17,7 +17,7 @@ final class AppIcons {
   static const IconData privacyTipOutline = Icons.privacy_tip_outlined;
   static const IconData helpOutline = Icons.help_outline;
   static const IconData emailOutline = Icons.email_outlined;
-  static const IconData logout = Icons.logout;
+  static const IconData logout = Icons.logout_rounded;
   static const IconData deleteOutline = Icons.delete_forever_outlined;
   static const IconData chevronRightRounded = Icons.chevron_right_rounded;
 }

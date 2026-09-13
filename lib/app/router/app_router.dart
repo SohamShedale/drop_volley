@@ -7,6 +7,7 @@ import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/settings_screen.dart';
+import 'package:drop_volley/features/settings/presentation/screens/theme_screen.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_state.dart';
 import 'package:drop_volley/features/splash/presentation/screens/splash_screen.dart';
@@ -144,6 +145,7 @@ final class AppRouter {
                 path: AppRoutes.settings,
                 name: RouteNames.settings,
                 builder: (context, state) => const SettingsScreen(),
+                routes: [_buildRoute(path: 'theme', name: RouteNames.theme, builder: (_, _) => const ThemeScreen())],
               ),
             ],
           ),

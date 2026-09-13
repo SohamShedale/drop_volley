@@ -16,7 +16,10 @@ class SettingsMenuContainer extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: AppSpacing.s10, horizontal: AppSpacing.s12),
       decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.md)),
-      child: Column(spacing: AppSpacing.xs, crossAxisAlignment: CrossAxisAlignment.start, children: children),
+      child: Material(
+        color: context.colors.surfaceDefault,
+        child: Column(spacing: AppSpacing.xs, crossAxisAlignment: CrossAxisAlignment.start, children: children),
+      ),
     );
   }
 }

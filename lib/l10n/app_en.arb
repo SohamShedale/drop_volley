@@ -47,11 +47,15 @@
     "supportAndPrivacy": "Support & Privacy",
     "account": "Account",
     "themes": "Themes",
+    "theme": "Theme",
     "language": "Language",
     "notification": "Notification",
     "shareApp": "Share App",
     "faq": "FAQ",
     "contactUs": "Contact Us",
     "logout": "Logout",
-    "deleteAccount": "Delete Account"
+    "deleteAccount": "Delete Account",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
 }
