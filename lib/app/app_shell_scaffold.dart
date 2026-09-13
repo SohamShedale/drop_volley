@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:flutter/material.dart';
@@ -52,28 +53,28 @@ class AppShellScaffold extends StatelessWidget {
             }),
             destinations: [
               NavigationDestination(
-                icon: Icon(Icons.sports_tennis, color: context.colors.contentMuted),
-                selectedIcon: Icon(Icons.sports_tennis, color: context.colors.primary),
+                icon: Icon(AppIcons.sportsTennis, color: context.colors.contentMuted),
+                selectedIcon: Icon(AppIcons.sportsTennis, color: context.colors.primary),
                 label: context.locale.matches,
               ),
               NavigationDestination(
-                icon: Icon(Icons.leaderboard_outlined, color: context.colors.contentMuted),
-                selectedIcon: Icon(Icons.leaderboard_outlined, color: context.colors.primary),
+                icon: Icon(AppIcons.leaderBoardOutline, color: context.colors.contentMuted),
+                selectedIcon: Icon(AppIcons.leaderBoardOutline, color: context.colors.primary),
                 label: context.locale.rankings,
               ),
               NavigationDestination(
-                icon: Icon(Icons.star_outline, color: context.colors.contentMuted),
-                selectedIcon: Icon(Icons.star_outline, color: context.colors.primary),
+                icon: Icon(AppIcons.starOutline, color: context.colors.contentMuted),
+                selectedIcon: Icon(AppIcons.starOutline, color: context.colors.primary),
                 label: context.locale.following,
               ),
               NavigationDestination(
-                icon: Icon(Icons.book_outlined, color: context.colors.contentMuted),
-                selectedIcon: Icon(Icons.book_outlined, color: context.colors.primary),
+                icon: Icon(AppIcons.bookOutline, color: context.colors.contentMuted),
+                selectedIcon: Icon(AppIcons.bookOutline, color: context.colors.primary),
                 label: context.locale.guide,
               ),
               NavigationDestination(
-                icon: Icon(Icons.settings_outlined, color: context.colors.contentMuted),
-                selectedIcon: Icon(Icons.settings_outlined, color: context.colors.primary),
+                icon: Icon(AppIcons.settingsOutline, color: context.colors.contentMuted),
+                selectedIcon: Icon(AppIcons.settingsOutline, color: context.colors.primary),
                 label: context.locale.settings,
               ),
             ],
