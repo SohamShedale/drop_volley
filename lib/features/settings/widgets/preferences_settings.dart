@@ -5,7 +5,6 @@ import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
-import 'package:drop_volley/core/extensions/theme_mode_extension.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/settings/settings_state.dart';
 import 'package:drop_volley/features/settings/widgets/settings_menu_container.dart';

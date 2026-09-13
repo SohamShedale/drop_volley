@@ -31,6 +31,7 @@ final class AppTheme {
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.light.background,
+        titleSpacing: 0,
         scrolledUnderElevation: 0,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
@@ -53,6 +54,7 @@ final class AppTheme {
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.dark.background,
+        titleSpacing: 0,
         scrolledUnderElevation: 0,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
