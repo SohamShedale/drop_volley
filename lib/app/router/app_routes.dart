@@ -11,4 +11,5 @@ final class AppRoutes {
 
   static const settings = '/settings';
   static const theme = '/settings/theme';
+  static const language = '/settings/language';
 }

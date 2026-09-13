@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:drop_volley/app/localization/app_locale.dart';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
@@ -39,7 +40,22 @@ class PreferencesSettings extends StatelessWidget {
           },
         ),
 
-        SettingsTile(icon: AppIcons.language, title: locale.language, onTap: () {}),
+        BlocSelector<SettingsCubit, SettingsState, Locale>(
+          selector: (state) => state.locale,
+          builder: (context, appLocale) {
+            final currentLanguage = AppLocale.getLanguageByCode(appLocale.languageCode);
+
+            return SettingsTile(
+              onTap: () {
+                unawaited(context.pushNamed(RouteNames.language));
+              },
+              icon: AppIcons.language,
+              title: locale.language,
+              value: currentLanguage.nativeName,
+            );
+          },
+        ),
+
         SettingsTile(icon: AppIcons.notificationsActiveOutlined, title: locale.notification, onTap: () {}),
       ],
     );

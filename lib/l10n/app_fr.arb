@@ -1,0 +1,60 @@
+{
+    "@@locale": "fr",
+    "matches": "Matchs",
+    "rankings": "Classements",
+    "following": "Abonnements",
+    "guide": "Guide",
+    "settings": "Paramètres",
+    "appNameDrop": "Drop",
+    "appNameVolley": "Volley",
+    "splashTagline": "SUIVEZ  ·  APPRENEZ  ·  EXCELLEZ",
+    "welcome": "Bienvenue sur DropVolley",
+    "signInMessage": "Connectez-vous pour suivre des joueurs, enregistrer vos matchs et personnaliser votre expérience de tennis.",
+    "fastSecureSignIn": "CONNEXION RAPIDE ET SÉCURISÉE",
+    "acknowledgeMessage": "En continuant, vous reconnaissez avoir lu et accepté les",
+    "termsOfService": "Conditions d'utilisation",
+    "privacyPolicy": "Politique de confidentialité",
+    "continueSignInMessage": "Continuer avec {providerName}",
+    "@continueSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "connectingSignInMessage": "Connexion à {providerName}",
+    "@connectingSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "serverError": "Une erreur de serveur inattendue s'est produite.",
+    "networkError": "Veuillez vérifier votre connexion Internet.",
+    "rateLimitError": "Limite de requêtes atteinte. Réessayez dans un instant.",
+    "badRequestError": "Données de requête non valides.",
+    "notFoundError": "Ressource demandée introuvable.",
+    "unexpectedError": "Un problème est survenu.",
+    "authenticationError": "Échec de l'authentification. Veuillez vérifier vos identifiants.",
+    "userCancelledError": "Opération annulée par l'utilisateur.",
+    "sessionExpiredError": "Votre session a expiré. Veuillez vous reconnecter.",
+    "invalidCredentialError": "Identifiants non valides.",
+    "accountExistsError": "Ce compte existe déjà.",
+    "preferences": "Préférences",
+    "app": "Application",
+    "supportAndPrivacy": "Assistance et confidentialité",
+    "account": "Compte",
+    "themes": "Thèmes",
+    "theme": "Thème",
+    "language": "Langue",
+    "notification": "Notifications",
+    "shareApp": "Partager l'application",
+    "faq": "FAQ",
+    "contactUs": "Contactez-nous",
+    "logout": "Déconnexion",
+    "deleteAccount": "Supprimer le compte",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+}
