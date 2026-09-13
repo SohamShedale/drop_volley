@@ -57,5 +57,7 @@
     "deleteAccount": "Delete Account",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "shareAppMessage": "Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com",
+    "shareAppSubject": "Check out DropVolley!"
 }

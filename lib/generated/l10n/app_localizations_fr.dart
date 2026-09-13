@@ -141,4 +141,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get system => 'Système';
+
+  @override
+  String get shareAppMessage =>
+      'Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com';
+
+  @override
+  String get shareAppSubject => 'Check out DropVolley!';
 }

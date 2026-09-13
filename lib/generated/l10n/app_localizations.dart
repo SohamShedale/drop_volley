@@ -351,6 +351,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get system;
+
+  /// No description provided for @shareAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com'**
+  String get shareAppMessage;
+
+  /// No description provided for @shareAppSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out DropVolley!'**
+  String get shareAppSubject;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

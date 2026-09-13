@@ -39,6 +39,7 @@ dependencies:
   firebase_auth: ^6.6.1
   cloud_firestore: ^6.9.0
   crypto: ^3.0.7
+  share_plus: ^13.3.0
 
 dev_dependencies:
   flutter_test:
