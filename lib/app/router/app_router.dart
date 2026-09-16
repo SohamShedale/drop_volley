@@ -3,9 +3,11 @@ import 'package:drop_volley/app/router/app_page.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/go_router_refresh_notifier.dart';
 import 'package:drop_volley/app/router/route_names.dart';
+import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/language_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/settings_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/theme_screen.dart';
@@ -149,6 +151,11 @@ final class AppRouter {
                 routes: [
                   _buildRoute(path: 'theme', name: RouteNames.theme, builder: (_, _) => const ThemeScreen()),
                   _buildRoute(path: 'language', name: RouteNames.language, builder: (_, _) => const LanguageScreen()),
+                  _buildRoute(
+                    path: 'contact-us',
+                    name: RouteNames.contactUs,
+                    builder: (_, _) => ContactUsScreen(supportEmailAddress: AppConstants.supportEmailAddress),
+                  ),
                 ],
               ),
             ],

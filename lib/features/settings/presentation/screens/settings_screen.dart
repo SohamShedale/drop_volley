@@ -29,11 +29,11 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 const PreferencesSettings(),
 
-                AppSettings(),
+                const AppSettings(),
 
-                SupportAndPrivacySettings(),
+                const SupportAndPrivacySettings(),
 
-                AccountSettings(),
+                const AccountSettings(),
 
                 SizedBox(height: AppSpacing.lg),
               ],

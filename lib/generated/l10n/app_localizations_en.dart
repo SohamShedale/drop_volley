@@ -147,4 +147,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareAppSubject => 'Check out DropVolley!';
+
+  @override
+  String get supportSubject => 'We\'re here to help';
+
+  @override
+  String get supportMessage =>
+      'Have a question, feedback, or need help with your Drop Volley account? Send an email to our dedicated support team.';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Please try again letter';
 }

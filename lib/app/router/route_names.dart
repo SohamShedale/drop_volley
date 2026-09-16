@@ -12,4 +12,5 @@ final class RouteNames {
   static const settings = 'settings';
   static const theme = 'theme';
   static const language = 'language';
+  static const contactUs = 'contact-us';
 }

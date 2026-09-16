@@ -363,6 +363,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check out DropVolley!'**
   String get shareAppSubject;
+
+  /// No description provided for @supportSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re here to help'**
+  String get supportSubject;
+
+  /// No description provided for @supportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a question, feedback, or need help with your Drop Volley account? Send an email to our dedicated support team.'**
+  String get supportMessage;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again letter'**
+  String get somethingWentWrong;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

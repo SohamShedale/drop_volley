@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
@@ -5,6 +8,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/settings/widgets/settings_menu_container.dart';
 import 'package:drop_volley/features/settings/widgets/settings_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SupportAndPrivacySettings extends StatelessWidget {
   const SupportAndPrivacySettings({super.key});
@@ -21,8 +25,16 @@ class SupportAndPrivacySettings extends StatelessWidget {
         ),
 
         SettingsTile(icon: AppIcons.privacyTipOutline, title: locale.privacyPolicy, onTap: () {}),
+
         SettingsTile(icon: AppIcons.helpOutline, title: locale.faq, onTap: () {}),
-        SettingsTile(icon: AppIcons.emailOutline, title: locale.contactUs, onTap: () {}),
+
+        SettingsTile(
+          icon: AppIcons.emailOutline,
+          title: locale.contactUs,
+          onTap: () {
+            unawaited(context.pushNamed(RouteNames.contactUs));
+          },
+        ),
       ],
     );
   }
