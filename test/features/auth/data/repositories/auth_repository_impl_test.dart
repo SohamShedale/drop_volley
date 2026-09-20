@@ -95,4 +95,38 @@ void main() {
       verifyNoMoreInteractions(remoteDatasource);
     });
   });
+
+  group('signOut', () {
+    test('should return Success<void> when datasource signs out successfully', () async {
+      // Arrange
+      when(() => remoteDatasource.signOut()).thenAnswer((_) async => {});
+
+      // Act
+      final result = await repository.signOut();
+
+      // Assert
+      expect(result, const Success<void, Failure>(null));
+
+      verify(() => remoteDatasource.signOut()).called(1);
+
+      verifyNoMoreInteractions(remoteDatasource);
+    });
+  });
+
+  group('deleteAccount', () {
+    test('should return Success<void> when datasource delete account successfully', () async {
+      // Arrange
+      when(() => remoteDatasource.deleteAccount()).thenAnswer((_) async => {});
+
+      // Act
+      final result = await repository.deleteAccount();
+
+      // Assert
+      expect(result, const Success<void, Failure>(null));
+
+      verify(() => remoteDatasource.deleteAccount()).called(1);
+
+      verifyNoMoreInteractions(remoteDatasource);
+    });
+  });
 }
