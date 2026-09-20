@@ -1,9 +1,14 @@
+import 'package:equatable/equatable.dart';
+
 /// Base class for all domain-level failures.
 ///
 /// Unlike [AppException], Failures do not contain stack traces or raw HTTP
 /// details, making them safe to expose to domain logic and UI state.
-sealed class Failure {
+sealed class Failure extends Equatable {
   const Failure();
+
+  @override
+  List<Object?> get props => [];
 }
 
 /// Returned when remote API responds with 5xx or unhandled status codes.

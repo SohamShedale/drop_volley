@@ -1,8 +1,9 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
+import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 
-class UserModel {
+class UserModel extends Equatable {
   const UserModel({
     required this.id,
     required this.email,
@@ -102,4 +103,7 @@ class UserModel {
       createdAtMillis: createdAtMillis ?? this.createdAtMillis,
     );
   }
+
+  @override
+  List<Object?> get props => [id, email, displayName, photoUrl, providerId, isEmailVerified, createdAtMillis];
 }

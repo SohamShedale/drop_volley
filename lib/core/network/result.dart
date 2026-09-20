@@ -1,3 +1,5 @@
+import 'package:equatable/equatable.dart';
+
 ///Representing either a successful [data] output or an error [failure].
 ///
 /// ```dart
@@ -8,7 +10,7 @@
 ///     emit(Error(failure.message));
 /// }
 /// ```
-sealed class Result<T, E> {
+sealed class Result<T, E> extends Equatable {
   const Result();
 
   const factory Result.success(T data) = Success<T, E>;
@@ -24,10 +26,16 @@ sealed class Result<T, E> {
 final class Success<T, E> extends Result<T, E> {
   const Success(this.data);
   final T data;
+
+  @override
+  List<Object?> get props => [data];
 }
 
 /// Represents the failure branch of [Result].
 final class FailureResult<T, E> extends Result<T, E> {
   const FailureResult(this.failure);
   final E failure;
+
+  @override
+  List<Object?> get props => [failure];
 }
