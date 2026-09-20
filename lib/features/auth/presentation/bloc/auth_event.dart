@@ -33,3 +33,7 @@ final class SignInRequested extends AuthEvent {
 final class SignOutRequested extends AuthEvent {
   const SignOutRequested();
 }
+
+final class DeleteAccountRequested extends AuthEvent {
+  const DeleteAccountRequested();
+}

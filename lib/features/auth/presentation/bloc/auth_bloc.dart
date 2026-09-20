@@ -5,6 +5,7 @@ import 'package:drop_volley/core/errors/failure.dart';
 import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
 import 'package:drop_volley/features/auth/domain/usecases/auth_state_changes_usecase.dart';
+import 'package:drop_volley/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_in_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:equatable/equatable.dart';
@@ -14,18 +15,22 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc(this._signInUsecase, this._authStateChangesUsecase, this._signOutUsecase) : super(const AuthInitial()) {
+  AuthBloc(this._signInUsecase, this._authStateChangesUsecase, this._signOutUsecase, this._deleteAccountUsecase)
+    : super(const AuthInitial()) {
     on<AuthStarted>(_onAuthStarted);
     on<AuthUserChanged>(_onAuthUserChanged);
     on<SignInRequested>(_onSignInRequested);
     on<SignOutRequested>(_onSignOutRequested);
+    on<DeleteAccountRequested>(_onDeleteAccountRequested);
   }
 
   final SignInUsecase _signInUsecase;
   final AuthStateChangesUsecase _authStateChangesUsecase;
   final SignOutUsecase _signOutUsecase;
+  final DeleteAccountUsecase _deleteAccountUsecase;
 
   StreamSubscription<UserEntity?>? _subscription;
+  bool _isDeletingAccount = false;
 
   Future<void> _onAuthStarted(AuthStarted event, Emitter<AuthState> emit) async {
     await _subscription?.cancel();
@@ -36,6 +41,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _onAuthUserChanged(AuthUserChanged event, Emitter<AuthState> emit) {
+    if (_isDeletingAccount) return;
+
     if (event.user == null) {
       emit(const AuthUnauthenticated());
     } else {
@@ -58,6 +65,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _onSignOutRequested(SignOutRequested event, Emitter<AuthState> emit) async {
     await _signOutUsecase();
+  }
+
+  Future<void> _onDeleteAccountRequested(DeleteAccountRequested event, Emitter<AuthState> emit) async {
+    _isDeletingAccount = true;
+
+    final result = await _deleteAccountUsecase();
+
+    switch (result) {
+      case Success():
+        _isDeletingAccount = false;
+        emit(const AuthAccountDeleted());
+      case FailureResult(:final failure):
+        _isDeletingAccount = false;
+        emit(AuthFailure(failure));
+    }
   }
 
   @override

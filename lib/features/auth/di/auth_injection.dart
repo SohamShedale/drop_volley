@@ -5,6 +5,7 @@ import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasourc
 import 'package:drop_volley/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:drop_volley/features/auth/domain/repositories/auth_repository.dart';
 import 'package:drop_volley/features/auth/domain/usecases/auth_state_changes_usecase.dart';
+import 'package:drop_volley/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_in_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
@@ -34,6 +35,7 @@ void registerAuthDependencies(GetIt getIt) {
     ..registerLazySingleton<SignInUsecase>(() => SignInUsecase(getIt()))
     ..registerLazySingleton<AuthStateChangesUsecase>(() => AuthStateChangesUsecase(getIt()))
     ..registerLazySingleton<SignOutUsecase>(() => SignOutUsecase(getIt()))
+    ..registerLazySingleton<DeleteAccountUsecase>(() => DeleteAccountUsecase(getIt()))
     // Register bloc
-    ..registerLazySingleton<AuthBloc>(() => AuthBloc(getIt(), getIt(), getIt())..add(const AuthStarted()));
+    ..registerLazySingleton<AuthBloc>(() => AuthBloc(getIt(), getIt(), getIt(), getIt())..add(const AuthStarted()));
 }
