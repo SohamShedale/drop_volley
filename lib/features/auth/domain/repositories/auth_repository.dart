@@ -9,4 +9,6 @@ abstract interface class AuthRepository {
   Stream<UserEntity?> authStateChanges();
 
   Future<Result<void, Failure>> signOut();
+
+  Future<Result<void, Failure>> deleteAccount();
 }

@@ -48,6 +48,29 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     await _firebaseAuth.signOut();
   }
 
+  @override
+  Future<void> deleteAccount() async {
+    final user = _firebaseAuth.currentUser;
+
+    if (user == null) {
+      _logger.error('Firebase returned null user');
+      throw const AuthenticationException();
+    }
+
+    final uid = user.uid;
+
+    try {
+      await _firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).delete();
+      await user.delete();
+    } on FirebaseAuthException catch (e, stackTrace) {
+      _logger.error('${e.message}', stackTrace: stackTrace);
+      throw mapFirebaseAuthException(e);
+    } catch (e, stackTrace) {
+      _logger.error('Unexpected error: $e', stackTrace: stackTrace);
+      throw const ServerException();
+    }
+  }
+
   /// Helper to generate a cryptographically secure random nonce string
   String _generateNonce([int length = 32]) {
     const charset = '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
