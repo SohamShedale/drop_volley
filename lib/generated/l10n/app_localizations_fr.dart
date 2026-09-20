@@ -131,10 +131,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get logout => 'Déconnexion';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Supprimer';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Annuler';
 
   @override
   String get deleteAccount => 'Supprimer le compte';
@@ -150,41 +150,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareAppMessage =>
-      'Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com';
+      'Rejoignez-moi sur DropVolley pour organiser et disputer des matchs ! Téléchargez l\'application ici : https://dropvolley.com';
 
   @override
-  String get shareAppSubject => 'Check out DropVolley!';
+  String get shareAppSubject => 'Découvrez DropVolley !';
 
   @override
-  String get supportSubject => 'We\'re here to help';
+  String get supportSubject => 'Nous sommes là pour vous aider';
 
   @override
   String get supportMessage =>
-      'Have a question, feedback, or need help with your Drop Volley account? Send an email to our dedicated support team.';
+      'Une question, une remarque ou besoin d\'aide avec votre compte DropVolley ? Envoyez un e-mail à notre équipe d\'assistance dédiée.';
 
   @override
-  String get somethingWentWrong => 'Something went wrong. Please try again letter';
+  String get somethingWentWrong => 'Un problème est survenu. Veuillez réessayer plus tard.';
 
   @override
-  String get logoutTitle => 'Log Out?';
+  String get logoutTitle => 'Se déconnecter ?';
 
   @override
   String get logoutMessage =>
-      'Are you sure you want to log out? You can sign back in anytime to access your followed players and tournaments.';
+      'Êtes-vous sûr de vouloir vous déconnecter ? Vous pourrez vous reconnecter à tout moment pour retrouver vos tournois et joueurs favoris.';
 
   @override
-  String get deleteAccountTitle => 'Delete Account?';
+  String get deleteAccountTitle => 'Supprimer le compte ?';
 
   @override
   String get deleteAccountMessage =>
-      'This action is permanent and cannot be undone. All your followed tournaments, players, and personal data will be permanently erased.';
+      'Cette action est irréversible. L\'ensemble de vos tournois, joueurs favoris et données personnelles seront définitivement supprimés.';
 
   @override
-  String get loggedInSuccessfully => 'Logged in successfully';
+  String get loggedInSuccessfully => 'Connexion réussie';
 
   @override
-  String get loggedOutSuccessfully => 'Logged out successfully';
+  String get loggedOutSuccessfully => 'Déconnexion réussie';
 
   @override
-  String get accountDeletedSuccessfully => 'Account deleted successfully';
+  String get accountDeletedSuccessfully => 'Compte supprimé avec succès';
 }

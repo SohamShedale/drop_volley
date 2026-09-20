@@ -53,8 +53,22 @@
     "faq": "FAQ",
     "contactUs": "Contactez-nous",
     "logout": "Déconnexion",
+    "delete": "Supprimer",
+    "cancel": "Annuler",
     "deleteAccount": "Supprimer le compte",
     "light": "Clair",
     "dark": "Sombre",
-    "system": "Système"
+    "system": "Système",
+    "shareAppMessage": "Rejoignez-moi sur DropVolley pour organiser et disputer des matchs ! Téléchargez l'application ici : https://dropvolley.com",
+    "shareAppSubject": "Découvrez DropVolley !",
+    "supportSubject": "Nous sommes là pour vous aider",
+    "supportMessage": "Une question, une remarque ou besoin d'aide avec votre compte DropVolley ? Envoyez un e-mail à notre équipe d'assistance dédiée.",
+    "somethingWentWrong": "Un problème est survenu. Veuillez réessayer plus tard.",
+    "logoutTitle": "Se déconnecter ?",
+    "logoutMessage": "Êtes-vous sûr de vouloir vous déconnecter ? Vous pourrez vous reconnecter à tout moment pour retrouver vos tournois et joueurs favoris.",
+    "deleteAccountTitle": "Supprimer le compte ?",
+    "deleteAccountMessage": "Cette action est irréversible. L'ensemble de vos tournois, joueurs favoris et données personnelles seront définitivement supprimés.",
+    "loggedInSuccessfully": "Connexion réussie",
+    "loggedOutSuccessfully": "Déconnexion réussie",
+    "accountDeletedSuccessfully": "Compte supprimé avec succès"
 }
