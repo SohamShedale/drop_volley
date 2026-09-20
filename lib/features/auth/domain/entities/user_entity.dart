@@ -1,6 +1,7 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
+import 'package:equatable/equatable.dart';
 
-class UserEntity {
+class UserEntity extends Equatable {
   const UserEntity({
     required this.id,
     required this.email,
@@ -18,4 +19,7 @@ class UserEntity {
   final bool isEmailVerified;
   final AuthProviderType provider;
   final DateTime createdAt;
+
+  @override
+  List<Object?> get props => [id, email, displayName, photoUrl, isEmailVerified, provider, createdAt];
 }
