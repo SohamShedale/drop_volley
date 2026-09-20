@@ -7,4 +7,6 @@ abstract interface class AuthRemoteDatasource {
   Stream<UserModel?> authStateChanges();
 
   Future<void> signOut();
+
+  Future<void> deleteAccount();
 }

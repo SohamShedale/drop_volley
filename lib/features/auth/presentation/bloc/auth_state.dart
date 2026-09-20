@@ -33,6 +33,10 @@ final class AuthUnauthenticated extends AuthState {
   const AuthUnauthenticated();
 }
 
+final class AuthAccountDeleted extends AuthState {
+  const AuthAccountDeleted();
+}
+
 final class AuthFailure extends AuthState {
   const AuthFailure(this.failure);
 
