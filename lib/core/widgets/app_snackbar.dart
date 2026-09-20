@@ -137,7 +137,12 @@ class __TopSnackbarState extends State<_TopSnackbar> {
                   spacing: AppSpacing.s12,
                   children: [
                     widget.icon,
-                    Text(widget.message, style: AppFontStyle.bodySmall.copyWith(color: context.colors.contentPrimary)),
+                    Expanded(
+                      child: Text(
+                        widget.message,
+                        style: AppFontStyle.bodySmall.copyWith(color: context.colors.contentPrimary),
+                      ),
+                    ),
                   ],
                 ),
               ),

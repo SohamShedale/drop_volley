@@ -92,4 +92,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountExistsError => 'Account already exists.';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get app => 'App';
+
+  @override
+  String get supportAndPrivacy => 'Support & Privacy';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get themes => 'Themes';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get notification => 'Notification';
+
+  @override
+  String get shareApp => 'Share App';
+
+  @override
+  String get faq => 'FAQ';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get light => 'Light';
+
+  @override
+  String get dark => 'Dark';
+
+  @override
+  String get system => 'System';
+
+  @override
+  String get shareAppMessage =>
+      'Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com';
+
+  @override
+  String get shareAppSubject => 'Check out DropVolley!';
+
+  @override
+  String get supportSubject => 'We\'re here to help';
+
+  @override
+  String get supportMessage =>
+      'Have a question, feedback, or need help with your Drop Volley account? Send an email to our dedicated support team.';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong. Please try again letter';
+
+  @override
+  String get logoutTitle => 'Log Out?';
+
+  @override
+  String get logoutMessage =>
+      'Are you sure you want to log out? You can sign back in anytime to access your followed players and tournaments.';
+
+  @override
+  String get deleteAccountTitle => 'Delete Account?';
+
+  @override
+  String get deleteAccountMessage =>
+      'This action is permanent and cannot be undone. All your followed tournaments, players, and personal data will be permanently erased.';
+
+  @override
+  String get loggedInSuccessfully => 'Logged in successfully';
+
+  @override
+  String get loggedOutSuccessfully => 'Logged out successfully';
+
+  @override
+  String get accountDeletedSuccessfully => 'Account deleted successfully';
 }

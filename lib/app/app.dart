@@ -33,6 +33,7 @@ class App extends StatelessWidget {
               darkTheme: AppTheme.dark(),
               themeMode: settingsState.themeMode,
               routerConfig: AppRouter.router,
+              locale: settingsState.locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocale.supportedLocales,
             );

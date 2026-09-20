@@ -1,0 +1,60 @@
+{
+    "@@locale": "it",
+    "matches": "Partite",
+    "rankings": "Classifiche",
+    "following": "Seguiti",
+    "guide": "Guida",
+    "settings": "Impostazioni",
+    "appNameDrop": "Drop",
+    "appNameVolley": "Volley",
+    "splashTagline": "SEGUI  ·  IMPARA  ·  VINCI",
+    "welcome": "Benvenuto su DropVolley",
+    "signInMessage": "Accedi per seguire i giocatori, monitorare le partite e personalizzare la tua esperienza di tennis.",
+    "fastSecureSignIn": "ACCESSO RAPIDO E SICURO",
+    "acknowledgeMessage": "Continuando, confermi di aver letto e accettato i",
+    "termsOfService": "Termini di servizio",
+    "privacyPolicy": "Informativa sulla privacy",
+    "continueSignInMessage": "Continua con {providerName}",
+    "@continueSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "connectingSignInMessage": "Connessione a {providerName}",
+    "@connectingSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "serverError": "Si è verificato un errore imprevisto del server.",
+    "networkError": "Controlla la tua connessione Internet.",
+    "rateLimitError": "Limite di richieste raggiunto. Riprova a breve.",
+    "badRequestError": "Payload della richiesta non valido.",
+    "notFoundError": "Risorsa richiesta non trovata.",
+    "unexpectedError": "Qualcosa è andato storto.",
+    "authenticationError": "Autenticazione non riuscita. Verifica le tue credenziali.",
+    "userCancelledError": "Operazione annullata dall'utente.",
+    "sessionExpiredError": "La sessione è scaduta. Effettua nuovamente l'accesso.",
+    "invalidCredentialError": "Credenziali non valide.",
+    "accountExistsError": "L'account esiste già.",
+    "preferences": "Preferenze",
+    "app": "App",
+    "supportAndPrivacy": "Supporto e privacy",
+    "account": "Account",
+    "themes": "Temi",
+    "theme": "Tema",
+    "language": "Lingua",
+    "notification": "Notifiche",
+    "shareApp": "Condividi app",
+    "faq": "FAQ",
+    "contactUs": "Contattaci",
+    "logout": "Disconnetti",
+    "deleteAccount": "Elimina account",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema"
+}

@@ -1,0 +1,60 @@
+{
+    "@@locale": "es",
+    "matches": "Partidos",
+    "rankings": "Clasificaciones",
+    "following": "Siguiendo",
+    "guide": "Guía",
+    "settings": "Ajustes",
+    "appNameDrop": "Drop",
+    "appNameVolley": "Volley",
+    "splashTagline": "SIGUE  ·  APRENDE  ·  VENCE",
+    "welcome": "Te damos la bienvenida a DropVolley",
+    "signInMessage": "Inicia sesión para seguir jugadores, registrar partidos y personalizar tu experiencia de tenis.",
+    "fastSecureSignIn": "INICIO DE SESIÓN RÁPIDO Y SEGURO",
+    "acknowledgeMessage": "Al continuar, confirmas que has leído y aceptas los",
+    "termsOfService": "Términos de servicio",
+    "privacyPolicy": "Política de privacidad",
+    "continueSignInMessage": "Continuar con {providerName}",
+    "@continueSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "connectingSignInMessage": "Conectando con {providerName}",
+    "@connectingSignInMessage": {
+        "placeholders": {
+            "providerName": {
+                "type": "String"
+            }
+        }
+    },
+    "serverError": "Se ha producido un error inesperado del servidor.",
+    "networkError": "Comprueba tu conexión a internet.",
+    "rateLimitError": "Límite de solicitudes alcanzado. Vuelve a intentarlo en unos instantes.",
+    "badRequestError": "Carga de solicitud no válida.",
+    "notFoundError": "No se encontró el recurso solicitado.",
+    "unexpectedError": "Algo salió mal.",
+    "authenticationError": "Error de autenticación. Verifica tus credenciales.",
+    "userCancelledError": "Operación cancelada por el usuario.",
+    "sessionExpiredError": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+    "invalidCredentialError": "Credenciales no válidas.",
+    "accountExistsError": "La cuenta ya existe.",
+    "preferences": "Preferencias",
+    "app": "Aplicación",
+    "supportAndPrivacy": "Soporte y privacidad",
+    "account": "Cuenta",
+    "themes": "Temas",
+    "theme": "Tema",
+    "language": "Idioma",
+    "notification": "Notificaciones",
+    "shareApp": "Compartir app",
+    "faq": "Preguntas frecuentes",
+    "contactUs": "Contacto",
+    "logout": "Cerrar sesión",
+    "deleteAccount": "Eliminar cuenta",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+}

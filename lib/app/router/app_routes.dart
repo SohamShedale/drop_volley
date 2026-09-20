@@ -8,5 +8,9 @@ final class AppRoutes {
   static const rankings = '/rankings';
   static const following = '/following';
   static const guide = '/guide';
+
   static const settings = '/settings';
+  static const theme = '/settings/theme';
+  static const language = '/settings/language';
+  static const contactUs = '/settings/contact-us';
 }

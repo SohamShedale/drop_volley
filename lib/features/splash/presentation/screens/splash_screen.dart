@@ -59,9 +59,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    // NO BlocListener here! GoRouter handles the transition.
     return Scaffold(
-      backgroundColor: colors.background,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: _overlayStyle(context, colors.background),
         child: SafeArea(

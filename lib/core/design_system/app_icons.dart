@@ -10,4 +10,14 @@ final class AppIcons {
   static const IconData settingsOutline = Icons.settings_outlined;
   static const IconData task = Icons.task_alt;
   static const IconData errorOutline = Icons.error_outline;
+  static const IconData contrast = Icons.contrast;
+  static const IconData language = Icons.language;
+  static const IconData notificationsActiveOutlined = Icons.notifications_active_outlined;
+  static const IconData share = Icons.share;
+  static const IconData privacyTipOutline = Icons.privacy_tip_outlined;
+  static const IconData helpOutline = Icons.help_outline;
+  static const IconData emailOutline = Icons.email_outlined;
+  static const IconData logout = Icons.logout_rounded;
+  static const IconData deleteOutline = Icons.delete_forever_outlined;
+  static const IconData chevronRightRounded = Icons.chevron_right_rounded;
 }

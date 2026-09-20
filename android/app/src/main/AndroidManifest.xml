@@ -2,6 +2,12 @@
     <queries>
         <provider android:authorities="com.facebook.katana.provider.PlatformProvider" />
     </queries>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+    </queries>
 <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Drop Volley"

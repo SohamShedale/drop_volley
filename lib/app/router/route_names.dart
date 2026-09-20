@@ -8,5 +8,9 @@ final class RouteNames {
   static const rankings = 'rankings';
   static const following = 'following';
   static const guide = 'guide';
+
   static const settings = 'settings';
+  static const theme = 'theme';
+  static const language = 'language';
+  static const contactUs = 'contact-us';
 }
