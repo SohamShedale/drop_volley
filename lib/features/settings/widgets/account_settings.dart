@@ -25,8 +25,10 @@ class AccountSettings extends StatelessWidget {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthUnauthenticated) {
-          // TODO: modify msg for logout delete usecase
-          unawaited(AppSnackbar().showSuccess(context, 'success'));
+          unawaited(AppSnackbar().showSuccess(context, locale.loggedOutSuccessfully));
+          context.go(RouteNames.login);
+        } else if (state is AuthAccountDeleted) {
+          unawaited(AppSnackbar().showSuccess(context, locale.accountDeletedSuccessfully));
           context.go(RouteNames.login);
         } else if (state is AuthFailure) {
           unawaited(AppSnackbar().showError(context, state.failure.localized(locale)));
@@ -65,7 +67,7 @@ class AccountSettings extends StatelessWidget {
                 confirmButtonBackgroundColor: colors.statusError,
               );
               if (confirmed == true && context.mounted) {
-                // TODO: add delete account event
+                context.read<AuthBloc>().add(DeleteAccountRequested());
               }
             },
           ),
