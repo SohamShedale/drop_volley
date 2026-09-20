@@ -57,7 +57,9 @@ class LoginScreen extends StatelessWidget {
 
               BlocConsumer<AuthBloc, AuthState>(
                 listener: (context, state) {
-                  if (state is AuthFailure) {
+                  if (state is AuthAuthenticated) {
+                    unawaited(AppSnackbar().showSuccess(context, locale.loggedInSuccessfully));
+                  } else if (state is AuthFailure) {
                     unawaited(AppSnackbar().showError(context, state.failure.localized(locale)));
                   }
                 },

@@ -131,6 +131,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get logout => 'Cerrar sesión';
 
   @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
   String get deleteAccount => 'Eliminar cuenta';
 
   @override
@@ -158,4 +164,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get somethingWentWrong => 'Something went wrong. Please try again letter';
+
+  @override
+  String get logoutTitle => 'Log Out?';
+
+  @override
+  String get logoutMessage =>
+      'Are you sure you want to log out? You can sign back in anytime to access your followed players and tournaments.';
+
+  @override
+  String get deleteAccountTitle => 'Delete Account?';
+
+  @override
+  String get deleteAccountMessage =>
+      'This action is permanent and cannot be undone. All your followed tournaments, players, and personal data will be permanently erased.';
+
+  @override
+  String get loggedInSuccessfully => 'Logged in successfully';
+
+  @override
+  String get loggedOutSuccessfully => 'Logged out successfully';
+
+  @override
+  String get accountDeletedSuccessfully => 'Account deleted successfully';
 }

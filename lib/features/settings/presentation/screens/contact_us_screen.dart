@@ -8,6 +8,7 @@ import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/services/email_service.dart';
+import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:flutter/material.dart';
 
@@ -59,20 +60,17 @@ class ContactUsScreen extends StatelessWidget {
 
                   SizedBox(
                     width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () async {
+                    child: AppButton(
+                      onTap: () async {
                         final success = await EmailService.sendEmail(recipient: supportEmailAddress);
 
                         if (!success && context.mounted) {
                           unawaited(AppSnackbar().showError(context, locale.somethingWentWrong));
                         }
                       },
-                      style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
-
-                      child: Text(
-                        supportEmailAddress,
-                        style: AppFontStyle.bodyRegular.copyWith(color: colors.onPrimary, fontSize: AppFontSize.md),
-                      ),
+                      text: supportEmailAddress,
+                      backgroundColor: colors.primary,
+                      textStyle: AppFontStyle.bodyRegular.copyWith(color: colors.onPrimary, fontSize: AppFontSize.md),
                     ),
                   ),
                 ],
