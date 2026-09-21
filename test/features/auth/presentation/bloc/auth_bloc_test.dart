@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/failure.dart';
@@ -26,6 +28,10 @@ void main() {
     deleteAccountUsecase = MockDeleteAccountUsecase();
   });
 
+  AuthBloc createBloc() {
+    return AuthBloc(signInUsecase, authStateChangesUsecase, signOutUsecase, deleteAccountUsecase);
+  }
+
   group('SignInRequested', () {
     blocTest<AuthBloc, AuthState>(
       'emits [AuthLoading] when sign in succeeds.',
@@ -35,7 +41,7 @@ void main() {
           () => signInUsecase(AuthProviderType.google),
         ).thenAnswer((_) async => Success<UserEntity, Failure>(TestData.user));
 
-        return AuthBloc(signInUsecase, authStateChangesUsecase, signOutUsecase, deleteAccountUsecase);
+        return createBloc();
       },
 
       act: (bloc) => bloc.add(const SignInRequested(AuthProviderType.google)),
@@ -56,7 +62,7 @@ void main() {
           () => signInUsecase(AuthProviderType.google),
         ).thenAnswer((_) async => Result<UserEntity, Failure>.failure(const AuthenticationFailure()));
 
-        return AuthBloc(signInUsecase, authStateChangesUsecase, signOutUsecase, deleteAccountUsecase);
+        return createBloc();
       },
 
       act: (bloc) => bloc.add(const SignInRequested(AuthProviderType.google)),
@@ -66,6 +72,99 @@ void main() {
       verify: (bloc) {
         verify(() => signInUsecase(AuthProviderType.google)).called(1);
         verifyNoMoreInteractions(signInUsecase);
+      },
+    );
+  });
+
+  group('AuthUserChanged', () {
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthAuthenticated] when user is not null.',
+      build: () {
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(AuthUserChanged(TestData.user)),
+
+      expect: () => <AuthState>[AuthAuthenticated(TestData.user)],
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthUnauthenticated] when user is null',
+
+      build: () {
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(AuthUserChanged(null)),
+
+      expect: () => const <AuthState>[AuthUnauthenticated()],
+    );
+  });
+
+  group('DeleteAccountRequested', () {
+    late Completer<Result<void, Failure>> completer;
+
+    blocTest<AuthBloc, AuthState>(
+      'does not emit authentication states while deleting account.',
+
+      build: () {
+        completer = Completer();
+
+        when(() => deleteAccountUsecase()).thenAnswer((_) => completer.future);
+
+        return createBloc();
+      },
+
+      act: (bloc) async {
+        bloc.add(const DeleteAccountRequested());
+
+        await Future<void>.delayed(Duration.zero);
+
+        bloc.add(AuthUserChanged(TestData.user));
+
+        completer.complete(const Success<void, Failure>(null));
+      },
+
+      expect: () => const <AuthState>[AuthAccountDeleted()],
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthAccountDeleted] when delete account succeeds.',
+
+      build: () {
+        when(() => deleteAccountUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(const DeleteAccountRequested()),
+
+      expect: () => const <AuthState>[AuthAccountDeleted()],
+
+      verify: (_) {
+        verify(() => deleteAccountUsecase()).called(1);
+        verifyNoMoreInteractions(deleteAccountUsecase);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthFailure] when delete account fails.',
+
+      build: () {
+        when(
+          () => deleteAccountUsecase(),
+        ).thenAnswer((_) async => const Result<void, Failure>.failure(AuthenticationFailure()));
+
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(const DeleteAccountRequested()),
+
+      expect: () => const <AuthState>[AuthFailure(AuthenticationFailure())],
+
+      verify: (_) {
+        verify(() => deleteAccountUsecase()).called(1);
+        verifyNoMoreInteractions(deleteAccountUsecase);
       },
     );
   });
