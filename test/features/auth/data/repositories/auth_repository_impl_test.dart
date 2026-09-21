@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/test_data.dart';
-import '../../../../mocks/mock_auth_remote_datasource.dart';
+import '../../../../mocks/auth/mock_auth_remote_datasource.dart';
 
 void main() {
   late MockAuthRemoteDatasource remoteDatasource;

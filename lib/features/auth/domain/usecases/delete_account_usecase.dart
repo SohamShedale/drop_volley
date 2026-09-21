@@ -2,7 +2,7 @@ import 'package:drop_volley/core/errors/failure.dart';
 import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/features/auth/domain/repositories/auth_repository.dart';
 
-final class DeleteAccountUsecase {
+class DeleteAccountUsecase {
   const DeleteAccountUsecase(this._repository);
 
   final AuthRepository _repository;

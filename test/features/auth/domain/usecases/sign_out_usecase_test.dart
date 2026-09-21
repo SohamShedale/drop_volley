@@ -4,7 +4,7 @@ import 'package:drop_volley/features/auth/domain/usecases/sign_out_usecase.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../../../../mocks/mock_auth_repository.dart';
+import '../../../../mocks/auth/mock_auth_repository.dart';
 
 void main() {
   late MockAuthRepository mockAuthRepository;
