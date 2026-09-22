@@ -1,3 +1,4 @@
+import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
@@ -39,6 +40,7 @@ class AuthProviderButton extends StatelessWidget {
     return SizedBox(
       height: AppSpacing.s56,
       child: OutlinedButton(
+        key: key,
         onPressed: isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: backgroundColor,
@@ -48,7 +50,6 @@ class AuthProviderButton extends StatelessWidget {
         ),
         child: Row(
           spacing: AppSpacing.s12,
-
           children: [
             SvgPicture.asset(
               iconPath,
@@ -56,15 +57,18 @@ class AuthProviderButton extends StatelessWidget {
               width: AppSpacing.xxxl,
               colorFilter: iconColor != null ? ColorFilter.mode(iconColor!, BlendMode.srcIn) : null,
             ),
-            Text(
-              isSelected ? selectedLabel : defaultLabel,
-              style: AppFontStyle.labelLarge.copyWith(color: colors.contentPrimary),
+            Expanded(
+              child: Text(
+                isSelected ? selectedLabel : defaultLabel,
+                style: AppFontStyle.labelLarge.copyWith(color: colors.contentPrimary),
+              ),
             ),
             if (isLoading && isSelected)
               SizedBox(
                 height: AppSpacing.s20,
                 width: AppSpacing.s20,
                 child: CircularProgressIndicator(
+                  key: WidgetKeys.authLoadingIndicator,
                   strokeWidth: 2.5,
                   valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
                 ),
