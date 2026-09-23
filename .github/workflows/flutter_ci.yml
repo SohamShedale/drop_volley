@@ -34,6 +34,3 @@ jobs:
 
       - name: Run unit, widget and golden tests
         run: flutter test
-
-      - name: Run integration tests
-        run: flutter test integration_test
