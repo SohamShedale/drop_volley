@@ -4,7 +4,6 @@ import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/go_router_refresh_notifier.dart';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
-import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
@@ -21,9 +20,6 @@ import 'package:go_router/go_router.dart';
 /// Manages entire application's screen routing
 final class AppRouter {
   AppRouter._();
-
-  static final AuthBloc _authBloc = getIt<AuthBloc>();
-  static final SplashBloc _splashBloc = getIt<SplashBloc>();
 
   // Keys
   static final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -47,121 +43,123 @@ final class AppRouter {
     );
   }
 
-  static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
-    navigatorKey: _rootNavigatorKey,
-    refreshListenable: GoRouterRefreshNotifier([_authBloc.stream, _splashBloc.stream]),
-    redirect: (context, state) {
-      final authState = _authBloc.state;
-      final splashState = _splashBloc.state;
+  static GoRouter createRouter({required AuthBloc authBloc, required SplashBloc splashBloc}) {
+    return GoRouter(
+      initialLocation: AppRoutes.splash,
+      navigatorKey: _rootNavigatorKey,
+      refreshListenable: GoRouterRefreshNotifier([authBloc.stream, splashBloc.stream]),
+      redirect: (context, state) {
+        final authState = authBloc.state;
+        final splashState = splashBloc.state;
 
-      final isSplash = state.matchedLocation == AppRoutes.splash;
-      final isLogin = state.matchedLocation == AppRoutes.login;
+        final isSplash = state.matchedLocation == AppRoutes.splash;
+        final isLogin = state.matchedLocation == AppRoutes.login;
 
-      // 1. While splash is still running, keep the user on splash
-      if (splashState is! SplashComplete) {
-        return isSplash ? null : AppRoutes.splash;
-      }
+        // 1. While splash is still running, keep the user on splash
+        if (splashState is! SplashComplete) {
+          return isSplash ? null : AppRoutes.splash;
+        }
 
-      // 2. Splash is done. If user is still on splash route, push them out
-      if (isSplash) {
-        return (authState is AuthAuthenticated) ? AppRoutes.matches : AppRoutes.login;
-      }
+        // 2. Splash is done. If user is still on splash route, push them out
+        if (isSplash) {
+          return (authState is AuthAuthenticated) ? AppRoutes.matches : AppRoutes.login;
+        }
 
-      // 3. Normal auth guard for other pages
-      if (authState is AuthAuthenticated && isLogin) {
-        return AppRoutes.matches;
-      }
+        // 3. Normal auth guard for other pages
+        if (authState is AuthAuthenticated && isLogin) {
+          return AppRoutes.matches;
+        }
 
-      if ((authState is AuthUnauthenticated || authState is AuthFailure) && !isLogin) {
-        return AppRoutes.login;
-      }
+        if ((authState is AuthUnauthenticated || authState is AuthFailure) && !isLogin) {
+          return AppRoutes.login;
+        }
 
-      return null;
-    },
-    routes: [
-      _buildRoute(
-        path: AppRoutes.splash,
-        name: RouteNames.splash,
-        builder: (context, state) => BlocProvider.value(value: _splashBloc, child: const SplashScreen()),
-      ),
-      _buildRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => const LoginScreen()),
+        return null;
+      },
+      routes: [
+        _buildRoute(
+          path: AppRoutes.splash,
+          name: RouteNames.splash,
+          builder: (context, state) => BlocProvider.value(value: splashBloc, child: const SplashScreen()),
+        ),
+        _buildRoute(path: AppRoutes.login, name: RouteNames.login, builder: (context, state) => const LoginScreen()),
 
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return AppShellScaffold(navigationShell: navigationShell);
-        },
-        branches: [
-          /// [Matches] tab
-          StatefulShellBranch(
-            navigatorKey: _matchesRootNavigatorKey,
-            routes: [
-              _buildRoute(
-                path: AppRoutes.matches,
-                name: RouteNames.matches,
-                builder: (context, state) => Center(child: Text('Matches')),
-              ),
-            ],
-          ),
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, navigationShell) {
+            return AppShellScaffold(navigationShell: navigationShell);
+          },
+          branches: [
+            /// [Matches] tab
+            StatefulShellBranch(
+              navigatorKey: _matchesRootNavigatorKey,
+              routes: [
+                _buildRoute(
+                  path: AppRoutes.matches,
+                  name: RouteNames.matches,
+                  builder: (context, state) => Center(child: Text('Matches')),
+                ),
+              ],
+            ),
 
-          /// [Rankings] tab
-          StatefulShellBranch(
-            navigatorKey: _rankingsRootNavigatorKey,
-            routes: [
-              _buildRoute(
-                path: AppRoutes.rankings,
-                name: RouteNames.rankings,
-                builder: (context, state) => Scaffold(body: Center(child: Text('Rankings'))),
-              ),
-            ],
-          ),
+            /// [Rankings] tab
+            StatefulShellBranch(
+              navigatorKey: _rankingsRootNavigatorKey,
+              routes: [
+                _buildRoute(
+                  path: AppRoutes.rankings,
+                  name: RouteNames.rankings,
+                  builder: (context, state) => Scaffold(body: Center(child: Text('Rankings'))),
+                ),
+              ],
+            ),
 
-          /// [Following] tab
-          StatefulShellBranch(
-            navigatorKey: _followingRootNavigatorKey,
-            routes: [
-              _buildRoute(
-                path: AppRoutes.following,
-                name: RouteNames.following,
-                builder: (context, state) => Scaffold(body: Center(child: Text('Following'))),
-              ),
-            ],
-          ),
+            /// [Following] tab
+            StatefulShellBranch(
+              navigatorKey: _followingRootNavigatorKey,
+              routes: [
+                _buildRoute(
+                  path: AppRoutes.following,
+                  name: RouteNames.following,
+                  builder: (context, state) => Scaffold(body: Center(child: Text('Following'))),
+                ),
+              ],
+            ),
 
-          /// [Guide] tab
-          StatefulShellBranch(
-            navigatorKey: _guideRootNavigatorKey,
-            routes: [
-              _buildRoute(
-                path: AppRoutes.guide,
-                name: RouteNames.guide,
-                builder: (context, state) => Scaffold(body: Center(child: Text('Guide'))),
-              ),
-            ],
-          ),
+            /// [Guide] tab
+            StatefulShellBranch(
+              navigatorKey: _guideRootNavigatorKey,
+              routes: [
+                _buildRoute(
+                  path: AppRoutes.guide,
+                  name: RouteNames.guide,
+                  builder: (context, state) => Scaffold(body: Center(child: Text('Guide'))),
+                ),
+              ],
+            ),
 
-          /// [Settings] tab
-          StatefulShellBranch(
-            navigatorKey: _settingsRootNavigatorKey,
-            routes: [
-              _buildRoute(
-                path: AppRoutes.settings,
-                name: RouteNames.settings,
-                builder: (context, state) => const SettingsScreen(),
-                routes: [
-                  _buildRoute(path: 'theme', name: RouteNames.theme, builder: (_, _) => const ThemeScreen()),
-                  _buildRoute(path: 'language', name: RouteNames.language, builder: (_, _) => const LanguageScreen()),
-                  _buildRoute(
-                    path: 'contact-us',
-                    name: RouteNames.contactUs,
-                    builder: (_, _) => ContactUsScreen(supportEmailAddress: AppConstants.supportEmailAddress),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    ],
-  );
+            /// [Settings] tab
+            StatefulShellBranch(
+              navigatorKey: _settingsRootNavigatorKey,
+              routes: [
+                _buildRoute(
+                  path: AppRoutes.settings,
+                  name: RouteNames.settings,
+                  builder: (context, state) => const SettingsScreen(),
+                  routes: [
+                    _buildRoute(path: 'theme', name: RouteNames.theme, builder: (_, _) => const ThemeScreen()),
+                    _buildRoute(path: 'language', name: RouteNames.language, builder: (_, _) => const LanguageScreen()),
+                    _buildRoute(
+                      path: 'contact-us',
+                      name: RouteNames.contactUs,
+                      builder: (_, _) => ContactUsScreen(supportEmailAddress: AppConstants.supportEmailAddress),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
