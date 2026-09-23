@@ -16,4 +16,6 @@ abstract final class FirebaseAuthErrorCodes {
   static const credentialAlreadyInUse = 'credential-already-in-use';
 
   static const operationNotAllowed = 'operation-not-allowed';
+
+  static const requiresRecentLogin = 'requires-recent-login';
 }
