@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../../helpers/pump_app.dart';
 
 void main() {
-  group('AuthProviderButtonWidget', () {
+  group('AuthProviderButton', () {
     testWidgets('shows default state', (tester) async {
       // Arrange
       await tester.pumpWidget(createButton().pumpApp());
