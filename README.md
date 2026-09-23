@@ -214,7 +214,7 @@ flutter test
 ### Format Code
 
 ```bash
-dart format --line-length 120 .
+bash tool/format.sh
 ```
 
 ### Clean Build Files
