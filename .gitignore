@@ -35,9 +35,6 @@ migrate_working_dir/
 /build/
 /coverage/
 
-# Generated code files
-*.g.dart
-
 # Symbolication related
 app.*.symbols
 
@@ -53,4 +50,3 @@ app.*.map.json
 
 # Ignore all Flutter golden test failure outputs and baselines at any depth
 **/failures/
-**/goldens/
