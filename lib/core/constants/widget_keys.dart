@@ -19,4 +19,7 @@ abstract final class WidgetKeys {
 
   // Loading Indicators
   static const authLoadingIndicator = Key('auth_loading_indicator');
+
+  // Matches screen
+  static const matchesScreen = Key('matches');
 }
