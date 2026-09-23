@@ -8,17 +8,26 @@ import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/utils/apple_auth_utils.dart';
 import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:drop_volley/features/auth/data/models/user_model.dart';
+import 'package:drop_volley/features/auth/data/services/apple_sign_in_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
-  AuthRemoteDatasourceImpl(this._firebaseAuth, this._googleSignIn, this._facebookAuth, this._firestore, this._logger);
+  AuthRemoteDatasourceImpl(
+    this._firebaseAuth,
+    this._googleSignIn,
+    this._facebookAuth,
+    this._appleSignInService,
+    this._firestore,
+    this._logger,
+  );
 
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
   final FacebookAuth _facebookAuth;
+  final AppleSignInService _appleSignInService;
   final FirebaseFirestore _firestore;
   final AppLogger _logger;
 
@@ -139,7 +148,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       final rawNonce = generateNonceForApple();
       final hashedNonce = sha256ofString(rawNonce);
 
-      final AuthorizationCredentialAppleID appleCredential = await SignInWithApple.getAppleIDCredential(
+      final appleCredential = await _appleSignInService.getCredential(
         scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
         nonce: hashedNonce,
       );

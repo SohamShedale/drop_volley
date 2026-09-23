@@ -14,6 +14,7 @@ import 'package:mocktail/mocktail.dart';
 import '../../../../helpers/firebase_user_stub.dart';
 import '../../../../helpers/google_sign_in_stub.dart';
 import '../../../../helpers/test_data.dart';
+import '../../../../mocks/auth/mock_apple_sign_in_service.dart';
 import '../../../../mocks/firebase/mock_facebook_auth.dart';
 import '../../../../mocks/firebase/mock_firebase.dart';
 import '../../../../mocks/firebase/mock_firebase_auth.dart';
@@ -24,6 +25,7 @@ void main() {
   late MockFirebaseAuth firebaseAuth;
   late MockGoogleSignIn googleSignIn;
   late MockFacebookAuth facebookAuth;
+  late MockAppleSignInService appleSignInService;
   late FakeFirebaseFirestore firestore;
   late MockLogger logger;
 
@@ -37,10 +39,18 @@ void main() {
     firebaseAuth = MockFirebaseAuth();
     googleSignIn = MockGoogleSignIn();
     facebookAuth = MockFacebookAuth();
+    appleSignInService = MockAppleSignInService();
     firestore = FakeFirebaseFirestore();
     logger = MockLogger();
 
-    datasource = AuthRemoteDatasourceImpl(firebaseAuth, googleSignIn, facebookAuth, firestore, logger);
+    datasource = AuthRemoteDatasourceImpl(
+      firebaseAuth,
+      googleSignIn,
+      facebookAuth,
+      appleSignInService,
+      firestore,
+      logger,
+    );
   });
 
   group('signIn - Google', () {
@@ -302,7 +312,200 @@ void main() {
     });
   });
 
-  group('signin - Apple', () {});
+  group('signIn - Apple', () {
+    test('returns UserModel when apple sign in succeeds', () async {
+      // Arrange
+      final appleCredential = MockAuthorizationCredentialAppleID();
+
+      final user = MockUser();
+      final metadata = MockUserMetadata();
+      final provider = MockUserInfo();
+
+      final userCredential = MockUserCredential();
+      final additionalUserInfo = MockAdditionalUserInfo();
+
+      FirebaseUserStub.stub(user: user, metadata: metadata, provider: provider, model: TestData.userModel);
+
+      when(() => user.displayName).thenReturn(TestData.userModel.displayName);
+
+      when(() => appleCredential.identityToken).thenReturn('token');
+
+      when(() => appleCredential.givenName).thenReturn(null);
+
+      when(() => appleCredential.familyName).thenReturn(null);
+
+      when(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => appleCredential);
+
+      when(() => userCredential.user).thenReturn(user);
+
+      when(() => userCredential.additionalUserInfo).thenReturn(additionalUserInfo);
+
+      when(() => additionalUserInfo.isNewUser).thenReturn(true);
+
+      when(() => firebaseAuth.signInWithCredential(any())).thenAnswer((_) async => userCredential);
+
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+
+      // Act
+      final result = await datasource.signIn(AuthProviderType.apple);
+
+      // Assert
+      expect(result, TestData.userModel);
+
+      verify(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).called(1);
+
+      verify(() => firebaseAuth.signInWithCredential(any())).called(1);
+
+      verifyNever(() => user.updateDisplayName(any()));
+
+      verifyNever(() => user.reload());
+    });
+
+    test('updates display name on first apple sign in', () async {
+      // Arrange
+      final appleCredential = MockAuthorizationCredentialAppleID();
+
+      final user = MockUser();
+      final metadata = MockUserMetadata();
+      final provider = MockUserInfo();
+
+      final userCredential = MockUserCredential();
+      final additionalUserInfo = MockAdditionalUserInfo();
+
+      FirebaseUserStub.stub(user: user, metadata: metadata, provider: provider, model: TestData.userModel);
+
+      when(() => user.displayName).thenReturn(null);
+
+      when(() => user.updateDisplayName(any())).thenAnswer((_) async {});
+
+      when(() => user.reload()).thenAnswer((_) async {});
+
+      when(() => appleCredential.identityToken).thenReturn('token');
+
+      when(() => appleCredential.givenName).thenReturn('Soham');
+
+      when(() => appleCredential.familyName).thenReturn('Shedale');
+
+      when(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => appleCredential);
+
+      when(() => userCredential.user).thenReturn(user);
+
+      when(() => userCredential.additionalUserInfo).thenReturn(additionalUserInfo);
+
+      when(() => additionalUserInfo.isNewUser).thenReturn(true);
+
+      when(() => firebaseAuth.signInWithCredential(any())).thenAnswer((_) async => userCredential);
+
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+
+      // Act
+      await datasource.signIn(AuthProviderType.apple);
+
+      // Assert
+      verify(() => user.updateDisplayName('Soham Shedale')).called(1);
+
+      verify(() => user.reload()).called(1);
+    });
+
+    test('throws UserCancelledException when apple sign in is cancelled', () async {
+      // Arrange
+      when(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenThrow(const UserCancelledException());
+
+      // Act & Assert
+      await expectLater(() => datasource.signIn(AuthProviderType.apple), throwsA(isA<UserCancelledException>()));
+
+      verify(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).called(1);
+
+      verifyNever(() => firebaseAuth.signInWithCredential(any()));
+    });
+
+    test('throws mapped exception when firebase throws during apple sign in', () async {
+      // Arrange
+      final appleCredential = MockAuthorizationCredentialAppleID();
+
+      when(() => appleCredential.identityToken).thenReturn('token');
+
+      when(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => appleCredential);
+
+      when(
+        () => firebaseAuth.signInWithCredential(any()),
+      ).thenThrow(FirebaseAuthException(code: FirebaseAuthErrorCodes.invalidCredential));
+
+      // Act & Assert
+      await expectLater(() => datasource.signIn(AuthProviderType.apple), throwsA(isA<InvalidCredentialException>()));
+
+      verify(() => firebaseAuth.signInWithCredential(any())).called(1);
+    });
+
+    test('throws ServerException when firebase returns null user for apple sign in', () async {
+      // Arrange
+      final appleCredential = MockAuthorizationCredentialAppleID();
+
+      final credential = MockUserCredential();
+      final additionalUserInfo = MockAdditionalUserInfo();
+
+      when(() => appleCredential.identityToken).thenReturn('token');
+
+      when(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => appleCredential);
+
+      when(() => credential.user).thenReturn(null);
+
+      when(() => credential.additionalUserInfo).thenReturn(additionalUserInfo);
+
+      when(() => firebaseAuth.signInWithCredential(any())).thenAnswer((_) async => credential);
+
+      // Act & Assert
+      await expectLater(() => datasource.signIn(AuthProviderType.apple), throwsA(isA<ServerException>()));
+    });
+
+    test('throws ServerException when unexpected exception occurs during apple sign in', () async {
+      // Arrange
+      when(
+        () => appleSignInService.getCredential(
+          scopes: any(named: 'scopes'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenThrow(Exception('Unexpected'));
+
+      // Act & Assert
+      await expectLater(() => datasource.signIn(AuthProviderType.apple), throwsA(isA<ServerException>()));
+    });
+  });
 
   group('authStateChanges', () {
     test('emits UserModel when Firebase emits User', () async {
