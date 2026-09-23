@@ -19,7 +19,7 @@ class AuthProviderButton extends StatelessWidget {
     required this.textColor,
     this.selectedBorderColor,
     this.iconColor,
-  });
+  }) : assert(!isLoading || isSelected, 'Loading button must be selected');
 
   final String defaultLabel;
   final String selectedLabel;
@@ -40,6 +40,7 @@ class AuthProviderButton extends StatelessWidget {
     return SizedBox(
       height: AppSpacing.s56,
       child: OutlinedButton(
+        key: WidgetKeys.authProviderButton,
         onPressed: isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: backgroundColor,
@@ -51,6 +52,7 @@ class AuthProviderButton extends StatelessWidget {
           spacing: AppSpacing.s12,
           children: [
             SvgPicture.asset(
+              key: WidgetKeys.authProviderIcon,
               iconPath,
               height: AppSpacing.xxxl,
               width: AppSpacing.xxxl,
@@ -58,6 +60,7 @@ class AuthProviderButton extends StatelessWidget {
             ),
             Expanded(
               child: Text(
+                key: WidgetKeys.authProviderLabel,
                 isSelected ? selectedLabel : defaultLabel,
                 style: AppFontStyle.labelLarge.copyWith(color: colors.contentPrimary),
               ),

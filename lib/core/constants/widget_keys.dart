@@ -12,6 +12,11 @@ abstract final class WidgetKeys {
   static const facebookSignInButton = Key('facebook_sign_in_button');
   static const appleSignInButton = Key('apple_sign_in_button');
 
+  // Auth Provider Button
+  static const authProviderButton = Key('auth_provider_button');
+  static const authProviderIcon = Key('auth_provider_icon');
+  static const authProviderLabel = Key('auth_provider_label');
+
   // Loading Indicators
   static const authLoadingIndicator = Key('auth_loading_indicator');
 }
