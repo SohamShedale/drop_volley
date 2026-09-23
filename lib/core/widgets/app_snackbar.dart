@@ -5,13 +5,15 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:flutter/material.dart';
 
-class AppSnackbar {
+class AppSnackbar implements SnackbarService {
   const AppSnackbar();
 
   static OverlayEntry? _currentEntry;
 
+  @override
   Future<void> showSuccess(BuildContext context, String message) {
     return _show(
       context: context,
@@ -21,6 +23,7 @@ class AppSnackbar {
     );
   }
 
+  @override
   Future<void> showError(BuildContext context, String message) {
     return _show(
       context: context,

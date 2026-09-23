@@ -40,7 +40,6 @@ class AuthProviderButton extends StatelessWidget {
     return SizedBox(
       height: AppSpacing.s56,
       child: OutlinedButton(
-        key: key,
         onPressed: isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: backgroundColor,

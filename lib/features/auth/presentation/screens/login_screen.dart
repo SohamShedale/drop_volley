@@ -6,11 +6,12 @@ import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/extensions/auth_provider_extension.dart';
 import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
-import 'package:drop_volley/core/widgets/app_snackbar.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_provider_button.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_providers.dart';
@@ -66,10 +67,12 @@ class LoginScreen extends StatelessWidget {
 
                         BlocConsumer<AuthBloc, AuthState>(
                           listener: (context, state) {
+                            final appSnackbar = getIt<SnackbarService>();
+
                             if (state is AuthAuthenticated) {
-                              unawaited(AppSnackbar().showSuccess(context, locale.loggedInSuccessfully));
+                              unawaited(appSnackbar.showSuccess(context, locale.loggedInSuccessfully));
                             } else if (state is AuthFailure) {
-                              unawaited(AppSnackbar().showError(context, state.failure.localized(locale)));
+                              unawaited(appSnackbar.showError(context, state.failure.localized(locale)));
                             }
                           },
                           builder: (context, state) {
