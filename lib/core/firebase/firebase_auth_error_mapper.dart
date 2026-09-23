@@ -16,6 +16,9 @@ AppException mapFirebaseAuthException(FirebaseAuthException e) {
     case FirebaseAuthErrorCodes.userDisabled:
       return const AuthenticationException();
 
+    case FirebaseAuthErrorCodes.requiresRecentLogin:
+      return const SessionExpiredException();
+
     default:
       return const AuthenticationException();
   }

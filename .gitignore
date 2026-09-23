@@ -48,3 +48,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Widget Preview related
+.widget_preview/
+
+# Ignore all Flutter golden test failure outputs and baselines at any depth
+**/failures/
+**/goldens/

@@ -3,11 +3,12 @@ import 'dart:async';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
+import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/widgets/app_dialog.dart';
-import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/settings/widgets/settings_menu_container.dart';
 import 'package:drop_volley/features/settings/widgets/settings_tile.dart';
@@ -24,14 +25,16 @@ class AccountSettings extends StatelessWidget {
     final locale = context.locale;
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
+        final appSnackbar = getIt<SnackbarService>();
+
         if (state is AuthUnauthenticated) {
-          unawaited(AppSnackbar().showSuccess(context, locale.loggedOutSuccessfully));
+          unawaited(appSnackbar.showSuccess(context, locale.loggedOutSuccessfully));
           context.go(RouteNames.login);
         } else if (state is AuthAccountDeleted) {
-          unawaited(AppSnackbar().showSuccess(context, locale.accountDeletedSuccessfully));
+          unawaited(appSnackbar.showSuccess(context, locale.accountDeletedSuccessfully));
           context.go(RouteNames.login);
         } else if (state is AuthFailure) {
-          unawaited(AppSnackbar().showError(context, state.failure.localized(locale)));
+          unawaited(appSnackbar.showError(context, state.failure.localized(locale)));
         }
       },
       child: SettingsMenuContainer(

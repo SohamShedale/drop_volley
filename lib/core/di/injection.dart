@@ -5,11 +5,13 @@ import 'package:drop_volley/core/logger/logger_service.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/dio_client.dart';
 import 'package:drop_volley/core/network/interceptors/logging_interceptor.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/storage/app_hive_storage.dart';
 import 'package:drop_volley/core/storage/app_storage.dart';
 import 'package:drop_volley/core/storage/hive_storage_service.dart';
 import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
+import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:drop_volley/features/auth/di/auth_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -34,6 +36,7 @@ Future<void> _registerCore() async {
 
   getIt
     ..registerLazySingleton<AppLogger>(LoggerService.new)
+    ..registerLazySingleton<SnackbarService>(AppSnackbar.new)
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
     ..registerSingleton<SharedPreferences>(preferences)

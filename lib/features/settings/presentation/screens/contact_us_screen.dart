@@ -5,11 +5,12 @@ import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/services/email_service.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
-import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:flutter/material.dart';
 
 class ContactUsScreen extends StatelessWidget {
@@ -21,6 +22,7 @@ class ContactUsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final appSnackbar = getIt<SnackbarService>();
 
     return Scaffold(
       appBar: AppBar(
@@ -65,7 +67,7 @@ class ContactUsScreen extends StatelessWidget {
                         final success = await EmailService.sendEmail(recipient: supportEmailAddress);
 
                         if (!success && context.mounted) {
-                          unawaited(AppSnackbar().showError(context, locale.somethingWentWrong));
+                          unawaited(appSnackbar.showError(context, locale.somethingWentWrong));
                         }
                       },
                       text: supportEmailAddress,

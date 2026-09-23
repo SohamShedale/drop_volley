@@ -1,26 +1,33 @@
-import 'dart:convert';
-import 'dart:math';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:crypto/crypto.dart';
+import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/firebase/firebase_auth_error_mapper.dart';
 import 'package:drop_volley/core/firebase/firebase_collection_names.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
+import 'package:drop_volley/core/utils/apple_auth_utils.dart';
 import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:drop_volley/features/auth/data/models/user_model.dart';
+import 'package:drop_volley/features/auth/data/services/apple_sign_in_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
-  AuthRemoteDatasourceImpl(this._firebaseAuth, this._googleSignIn, this._facebookAuth, this._firestore, this._logger);
+  AuthRemoteDatasourceImpl(
+    this._firebaseAuth,
+    this._googleSignIn,
+    this._facebookAuth,
+    this._appleSignInService,
+    this._firestore,
+    this._logger,
+  );
 
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
   final FacebookAuth _facebookAuth;
+  final AppleSignInService _appleSignInService;
   final FirebaseFirestore _firestore;
   final AppLogger _logger;
 
@@ -63,7 +70,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       await _firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).delete();
       await user.delete();
     } on FirebaseAuthException catch (e, stackTrace) {
-      _logger.error('${e.message}', stackTrace: stackTrace);
+      _logger.error(e.message ?? e.code, stackTrace: stackTrace);
       throw mapFirebaseAuthException(e);
     } catch (e, stackTrace) {
       _logger.error('Unexpected error: $e', stackTrace: stackTrace);
@@ -71,38 +78,49 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     }
   }
 
-  /// Helper to generate a cryptographically secure random nonce string
-  String _generateNonce([int length = 32]) {
-    const charset = '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
-    final random = Random.secure();
-    return List.generate(length, (_) => charset[random.nextInt(charset.length)]).join();
-  }
-
-  /// Helper to compute the SHA-256 hash of a raw string
-  String _sha256ofString(String input) {
-    final bytes = utf8.encode(input);
-    final digest = sha256.convert(bytes);
-    return digest.toString();
-  }
-
   Future<void> _saveOrUpdateUserInFirestore(UserModel user, {required bool isNewUser}) async {
-    try {
-      final userDocRef = _firestore.collection(FirebaseCollectionNames.usersCollection).doc(user.id);
+    final userDocRef = _firestore.collection(FirebaseCollectionNames.usersCollection).doc(user.id);
 
-      await userDocRef.set(user.toFirestore(isNewUser: isNewUser), SetOptions(merge: true));
+    await userDocRef.set(user.toFirestore(isNewUser: isNewUser), SetOptions(merge: true));
 
-      _logger.info('Firestore user profile synced for UID: ${user.id}');
-    } catch (e, stackTrace) {
-      _logger.error('Failed to sync user to firestore: $e', stackTrace: stackTrace);
+    _logger.info('Firestore user profile synced for UID: ${user.id}');
+  }
+
+  Future<UserModel> _finalizeSignIn(UserCredential userCredential, {User? firebaseUser}) async {
+    final user = firebaseUser ?? userCredential.user;
+
+    if (user == null) {
+      _logger.error('Firebase returned null user');
       throw const ServerException();
+    }
+
+    final userModel = UserModel.fromFirebaseUser(user);
+
+    final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
+
+    await _saveOrUpdateUserInFirestore(userModel, isNewUser: isNewUser);
+
+    return userModel;
+  }
+
+  Never _handleSignInException(Object error, StackTrace stackTrace) {
+    switch (error) {
+      case UserCancelledException():
+        Error.throwWithStackTrace(error, stackTrace);
+
+      case FirebaseAuthException():
+        _logger.error(error.message ?? error.code, stackTrace: stackTrace);
+        throw mapFirebaseAuthException(error);
+
+      default:
+        _logger.error('Unexpected error: $error', stackTrace: stackTrace);
+        throw const ServerException();
     }
   }
 
   Future<UserModel> _signInWithGoogle() async {
     try {
-      await _googleSignIn.initialize(
-        serverClientId: '411310324092-cmuupjd0jtcgf926f1jh2ijdja6q6h0n.apps.googleusercontent.com',
-      );
+      await _googleSignIn.initialize(serverClientId: AppConstants.googleServerClientId);
 
       final GoogleSignInAccount account = await _googleSignIn.authenticate();
 
@@ -112,16 +130,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
       final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
 
-      final User? firebaseUser = userCredential.user;
-      if (firebaseUser == null) {
-        _logger.error('Firebase returned null user');
-        throw const ServerException();
-      }
-
-      final userModel = UserModel.fromFirebaseUser(firebaseUser);
-      final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
-
-      await _saveOrUpdateUserInFirestore(userModel, isNewUser: isNewUser);
+      final userModel = await _finalizeSignIn(userCredential);
 
       _logger.info('Sign-in with google successful. User: ${userModel.id}');
 
@@ -129,21 +138,17 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     } on GoogleSignInException catch (_, stackTrace) {
       _logger.error('User cancelled sign-in', stackTrace: stackTrace);
       throw const UserCancelledException();
-    } on FirebaseAuthException catch (e, stackTrace) {
-      _logger.error('${e.message}', stackTrace: stackTrace);
-      throw mapFirebaseAuthException(e);
     } catch (e, stackTrace) {
-      _logger.error('Unexpected error: $e', stackTrace: stackTrace);
-      throw const ServerException();
+      _handleSignInException(e, stackTrace);
     }
   }
 
   Future<UserModel> _signInWithApple() async {
     try {
-      final rawNonce = _generateNonce();
-      final hashedNonce = _sha256ofString(rawNonce);
+      final rawNonce = generateNonceForApple();
+      final hashedNonce = sha256ofString(rawNonce);
 
-      final AuthorizationCredentialAppleID appleCredential = await SignInWithApple.getAppleIDCredential(
+      final appleCredential = await _appleSignInService.getCredential(
         scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
         nonce: hashedNonce,
       );
@@ -171,23 +176,16 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       }
 
       final updatedUser = _firebaseAuth.currentUser ?? firebaseUser;
-      final userModel = UserModel.fromFirebaseUser(updatedUser);
-      final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
+      final userModel = await _finalizeSignIn(userCredential, firebaseUser: updatedUser);
 
-      await _saveOrUpdateUserInFirestore(userModel, isNewUser: isNewUser);
-
-      _logger.info('Sign-in with apple successful. User: ${firebaseUser.uid}');
+      _logger.info('Sign-in with apple successful. User: ${userModel.id}');
 
       return userModel;
     } on SignInWithAppleException catch (_, stackTrace) {
       _logger.error('User cancelled sign-in', stackTrace: stackTrace);
       throw const UserCancelledException();
-    } on FirebaseAuthException catch (e, stackTrace) {
-      _logger.error('${e.message}', stackTrace: stackTrace);
-      throw mapFirebaseAuthException(e);
     } catch (e, stackTrace) {
-      _logger.error('Unexpected error: $e', stackTrace: stackTrace);
-      throw const ServerException();
+      _handleSignInException(e, stackTrace);
     }
   }
 
@@ -213,25 +211,13 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
       final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
 
-      final User? firebaseUser = userCredential.user;
-      if (firebaseUser == null) {
-        _logger.error('Firebase returned null user');
-        throw const ServerException();
-      }
+      final userModel = await _finalizeSignIn(userCredential);
 
-      final userModel = UserModel.fromFirebaseUser(firebaseUser);
-      final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
+      _logger.info('Sign-in with facebook successful. User: ${userModel.id}');
 
-      await _saveOrUpdateUserInFirestore(userModel, isNewUser: isNewUser);
-
-      _logger.info('Sign-in with facebook successful. User: ${firebaseUser.uid}');
       return userModel;
-    } on FirebaseAuthException catch (e, stackTrace) {
-      _logger.error('${e.message}', stackTrace: stackTrace);
-      throw mapFirebaseAuthException(e);
     } catch (e, stackTrace) {
-      _logger.error('Unexpected error: $e', stackTrace: stackTrace);
-      throw const ServerException();
+      _handleSignInException(e, stackTrace);
     }
   }
 }

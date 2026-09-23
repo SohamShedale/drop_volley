@@ -1,8 +1,11 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
+import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 
-class UserModel {
+const _unset = Object();
+
+class UserModel extends Equatable {
   const UserModel({
     required this.id,
     required this.email,
@@ -48,6 +51,8 @@ class UserModel {
   }
 
   Map<String, dynamic> toFirestore({bool isNewUser = false}) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+
     final data = <String, dynamic>{
       'id': id,
       'email': email,
@@ -55,8 +60,8 @@ class UserModel {
       'photoUrl': photoUrl,
       'providerId': providerId,
       'isEmailVerified': isEmailVerified,
-      'lastLoginAtMillis': DateTime.now().millisecondsSinceEpoch,
-      'updatedAtMillis': DateTime.now().millisecondsSinceEpoch,
+      'lastLoginAtMillis': now,
+      'updatedAtMillis': now,
     };
 
     if (isNewUser) {
@@ -85,8 +90,8 @@ class UserModel {
 
   UserModel copyWith({
     String? id,
-    String? email,
-    String? displayName,
+    Object? email = _unset,
+    Object? displayName = _unset,
     String? photoUrl,
     String? providerId,
     bool? isEmailVerified,
@@ -94,12 +99,15 @@ class UserModel {
   }) {
     return UserModel(
       id: id ?? this.id,
-      email: email ?? this.email,
-      displayName: displayName ?? this.displayName,
+      email: identical(email, _unset) ? this.email : email as String?,
+      displayName: identical(displayName, _unset) ? this.displayName : displayName as String?,
       photoUrl: photoUrl ?? this.photoUrl,
       providerId: providerId ?? this.providerId,
       isEmailVerified: isEmailVerified ?? this.isEmailVerified,
       createdAtMillis: createdAtMillis ?? this.createdAtMillis,
     );
   }
+
+  @override
+  List<Object?> get props => [id, email, displayName, photoUrl, providerId, isEmailVerified, createdAtMillis];
 }
