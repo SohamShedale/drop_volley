@@ -43,7 +43,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get fastSecureSignIn => 'ACCESSO RAPIDO E SICURO';
 
   @override
-  String get acknowledgeMessage => 'Continuando, confermi di aver letto e accettato i';
+  String get acknowledgeMessage =>
+      'Continuando, confermi di aver letto e accettato i';
 
   @override
   String get termsOfService => 'Termini di servizio';
@@ -68,7 +69,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get networkError => 'Controlla la tua connessione Internet.';
 
   @override
-  String get rateLimitError => 'Limite di richieste raggiunto. Riprova a breve.';
+  String get rateLimitError =>
+      'Limite di richieste raggiunto. Riprova a breve.';
 
   @override
   String get badRequestError => 'Payload della richiesta non valido.';
@@ -80,13 +82,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get unexpectedError => 'Qualcosa è andato storto.';
 
   @override
-  String get authenticationError => 'Autenticazione non riuscita. Verifica le tue credenziali.';
+  String get authenticationError =>
+      'Autenticazione non riuscita. Verifica le tue credenziali.';
 
   @override
   String get userCancelledError => 'Operazione annullata dall\'utente.';
 
   @override
-  String get sessionExpiredError => 'La sessione è scaduta. Effettua nuovamente l\'accesso.';
+  String get sessionExpiredError =>
+      'La sessione è scaduta. Effettua nuovamente l\'accesso.';
 
   @override
   String get invalidCredentialError => 'Credenziali non valide.';
@@ -163,7 +167,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Hai una domanda, un feedback o hai bisogno di aiuto con il tuo account DropVolley? Invia un\'email al nostro team di supporto dedicato.';
 
   @override
-  String get somethingWentWrong => 'Qualcosa è andato storto. Riprova più tardi.';
+  String get somethingWentWrong =>
+      'Qualcosa è andato storto. Riprova più tardi.';
 
   @override
   String get logoutTitle => 'Disconnettersi?';
