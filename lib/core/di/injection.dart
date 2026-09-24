@@ -5,6 +5,7 @@ import 'package:drop_volley/core/logger/logger_service.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/dio_client.dart';
 import 'package:drop_volley/core/network/interceptors/logging_interceptor.dart';
+import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/storage/app_hive_storage.dart';
@@ -16,6 +17,7 @@ import 'package:drop_volley/features/auth/di/auth_injection.dart';
 import 'package:drop_volley/features/matches/di/matches_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,6 +43,10 @@ Future<void> _registerCore() async {
     ..registerLazySingleton<SnackbarService>(AppSnackbar.new)
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    ..registerLazySingleton<FirebaseRemoteConfig>(() => FirebaseRemoteConfig.instance)
+    ..registerLazySingleton<RemoteConfigService>(
+      () => RemoteConfigServiceImpl(getIt<FirebaseRemoteConfig>(), getIt<AppLogger>()),
+    )
     ..registerSingleton<SharedPreferences>(preferences)
     ..registerLazySingleton<AppStorage>(() => SharedPreferencesStorage(getIt<SharedPreferences>()))
     ..registerLazySingleton<SettingsCubit>(() => SettingsCubit(storage: getIt<AppStorage>()))
