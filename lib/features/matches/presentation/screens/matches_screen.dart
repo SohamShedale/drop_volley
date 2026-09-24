@@ -6,6 +6,7 @@ import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
+import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:flutter/material.dart';
@@ -84,7 +85,7 @@ class MatchesScreen extends StatelessWidget {
             Expanded(
               child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
                 builder: (context, state) {
-                  return RefreshIndicator(
+                  return AppRefreshIndicator(
                     onRefresh: () async {},
                     child: ListView.builder(
                       itemCount: 1,

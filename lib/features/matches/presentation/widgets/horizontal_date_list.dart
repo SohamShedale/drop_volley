@@ -7,7 +7,6 @@ import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bl
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 class HorizontalDateList extends StatefulWidget {
@@ -114,10 +113,6 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
               final topLabel = _getTopLabel(locale, date, today);
               final isRelativeLabel = date.difference(today).inDays.abs() <= 1;
 
-              final BorderSide borderSide = isSelected
-                  ? BorderSide(color: colors.primary, width: 1.5.w)
-                  : BorderSide.none;
-
               final Color backgroundColor = isSelected ? colors.primary : colors.surfaceDefault;
               final Color textColor = isSelected ? colors.onPrimary : colors.contentMuted;
 
@@ -126,7 +121,7 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
                 child: Material(
                   color: backgroundColor,
                   clipBehavior: Clip.antiAlias,
-                  shape: StadiumBorder(side: borderSide),
+                  shape: StadiumBorder(),
                   child: InkWell(
                     customBorder: const StadiumBorder(),
                     onTap: () => context.read<DateSelectionBloc>().add(DateSelected(date)),
@@ -148,13 +143,13 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      DateFormat.E().format(date).toUpperCase(),
+                                      DateFormat.E().format(date),
                                       style: AppFontStyle.labelMedium.copyWith(
                                         color: isSelected ? colors.onPrimary : colors.contentMuted,
                                       ),
                                     ),
                                     Text(
-                                      DateFormat.d().format(date).toUpperCase(),
+                                      DateFormat.d().format(date),
                                       style: AppFontStyle.labelMedium.copyWith(
                                         color: isSelected ? colors.onPrimary : colors.contentMuted,
                                       ),
