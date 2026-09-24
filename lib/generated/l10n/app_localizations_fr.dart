@@ -201,4 +201,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tomorrow => 'Tomorrow';
+
+  @override
+  String get live => 'Live';
 }

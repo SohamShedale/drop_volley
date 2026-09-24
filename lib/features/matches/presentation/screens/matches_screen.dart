@@ -9,6 +9,7 @@ import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -38,6 +39,12 @@ class MatchesScreen extends StatelessWidget {
     final colors = context.colors;
     final locale = context.locale;
 
+    final iconButtonStyle = IconButton.styleFrom(
+      backgroundColor: colors.surfaceDefault,
+      foregroundColor: colors.contentPrimary,
+      shape: const CircleBorder(),
+    );
+
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight),
@@ -45,32 +52,28 @@ class MatchesScreen extends StatelessWidget {
           padding: EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.s12),
           child: AppBar(
             centerTitle: false,
-            title: Text(
-              'DropVolley',
-              style: AppFontStyle.barndLogo.copyWith(
-                color: colors.contentPrimary,
-                fontWeight: FontWeight.w400,
-                fontSize: AppFontSize.xxl,
-              ),
+            automaticallyImplyLeading: false,
+            titleSpacing: 0,
+            title: Row(
+              spacing: AppSpacing.s12,
+              children: [
+                Text(
+                  'DropVolley',
+                  style: AppFontStyle.barndLogo.copyWith(
+                    color: colors.contentPrimary,
+                    fontWeight: FontWeight.w400,
+                    fontSize: AppFontSize.xxl,
+                  ),
+                ),
+                const LiveIndicator(),
+              ],
             ),
             actions: [
-              IconButton(
-                onPressed: () {},
-                icon: Icon(AppIcons.searchOutline),
-                style: IconButton.styleFrom(
-                  backgroundColor: colors.surfaceDefault,
-                  foregroundColor: colors.contentPrimary,
-                  shape: const CircleBorder(),
-                ),
-              ),
+              IconButton(onPressed: () {}, icon: Icon(AppIcons.searchOutline), style: iconButtonStyle),
               IconButton(
                 onPressed: () => _openCalendarPicker(context),
                 icon: Icon(AppIcons.calendarMonthOutline),
-                style: IconButton.styleFrom(
-                  backgroundColor: colors.surfaceDefault,
-                  foregroundColor: colors.contentPrimary,
-                  shape: const CircleBorder(),
-                ),
+                style: iconButtonStyle,
               ),
             ],
           ),

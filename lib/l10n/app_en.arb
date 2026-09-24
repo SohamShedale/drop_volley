@@ -74,5 +74,6 @@
     "accountDeletedSuccessfully": "Account deleted successfully",
     "today": "Today",
     "yesterday": "Yesterday",
-    "tomorrow": "Tomorrow"
+    "tomorrow": "Tomorrow",
+    "live": "Live"
 }
