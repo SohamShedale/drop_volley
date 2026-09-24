@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
@@ -9,7 +11,6 @@ import 'package:drop_volley/features/matches/domain/entities/match_item_data_ent
 import 'package:drop_volley/features/matches/domain/entities/match_player_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 class MatchAccordion extends StatefulWidget {
   const MatchAccordion({

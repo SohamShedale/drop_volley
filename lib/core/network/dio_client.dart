@@ -1,16 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/network/api_client.dart';
-import 'package:drop_volley/core/network/api_endpoints.dart';
+import 'package:drop_volley/core/network/network_constants.dart';
 
 /// Concrete HTTP client powered by [Dio] implementing [ApiClient].
 final class DioClient implements ApiClient {
   DioClient(this._dio) {
     _dio
-      ..options.baseUrl = ApiEndpoints.baseUrl
-      ..options.connectTimeout = ApiEndpoints.connectionTimeout
-      ..options.receiveTimeout = ApiEndpoints.receiveTimeout
-      ..options.sendTimeout = ApiEndpoints.sendTimeout
+      ..options.baseUrl = NetworkConstants.baseUrl
+      ..options.connectTimeout = NetworkConstants.connectionTimeout
+      ..options.receiveTimeout = NetworkConstants.receiveTimeout
+      ..options.sendTimeout = NetworkConstants.sendTimeout
       ..options.headers = {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
