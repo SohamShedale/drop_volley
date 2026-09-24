@@ -7,9 +7,12 @@ import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_item_data_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_player_entity.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -86,18 +89,51 @@ class MatchesScreen extends StatelessWidget {
             const Divider(height: 1),
 
             Expanded(
-              child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
-                builder: (context, state) {
-                  return AppRefreshIndicator(
-                    onRefresh: () async {},
-                    child: ListView.builder(
-                      itemCount: 1,
-                      itemBuilder: (context, index) {
-                        return ListTile(title: Text(''));
-                      },
-                    ),
-                  );
-                },
+              child: Padding(
+                padding: EdgeInsets.all(AppSpacing.s20),
+                child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
+                  builder: (context, state) {
+                    return AppRefreshIndicator(
+                      onRefresh: () async {},
+                      child: ListView.builder(
+                        itemCount: 1,
+                        itemBuilder: (context, index) {
+                          // TODO: change data and [MatchAccordion] widget for all formats (singles, doubles)
+                          return MatchAccordion(
+                            title: 'title',
+                            subtitle: 'subtitle',
+                            matches: [
+                              MatchItemDataEntity(
+                                isLive: true,
+                                statusText: 'LIVE • SET 3',
+                                stageLocation: 'Quarterfinal • Arthur Ashe',
+                                playerA: MatchPlayerEntity(
+                                  name: 'C. Alcaraz',
+                                  rank: 1,
+                                  isServing: true,
+                                  scores: ['6', '4', '5*'],
+                                ),
+                                playerB: MatchPlayerEntity(name: 'J. Sinner', rank: 2, scores: ['3', '6', '4']),
+                              ),
+                              MatchItemDataEntity(
+                                statusText: 'TODAY, 19:30',
+                                stageLocation: 'Quarterfinal • Louis Armstrong',
+                                playerA: MatchPlayerEntity(name: 'N. Djokovic', rank: 3),
+                                playerB: MatchPlayerEntity(name: 'A. Zverev', rank: 4),
+                              ),
+                              MatchItemDataEntity(
+                                statusText: 'FT (Finished)',
+                                stageLocation: 'Quarterfinal • Grandstand',
+                                playerA: MatchPlayerEntity(name: 'D. Medvedev', rank: 5, scores: ['6', '7⁷', '6']),
+                                playerB: MatchPlayerEntity(name: 'H. Rune', rank: 8, scores: ['4', '6⁵', '3']),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ],
