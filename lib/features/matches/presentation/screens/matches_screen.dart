@@ -1,0 +1,121 @@
+import 'package:drop_volley/core/design_system/app_font_size.dart';
+import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_icons.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
+import 'package:drop_volley/core/extensions/localization_extension.dart';
+import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/widgets/app_button.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MatchesScreen extends StatelessWidget {
+  const MatchesScreen({super.key});
+
+  Future<void> _openCalendarPicker(BuildContext context) async {
+    final bloc = context.read<DateSelectionBloc>();
+    final initialDate = bloc.state.selectedDate;
+
+    // TODO: change claendar view, seprate function from widget
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      // TODO: change this years
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2035),
+    );
+
+    if (picked != null) {
+      bloc.add(CustomDatePicked(picked));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final locale = context.locale;
+
+    return Scaffold(
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: Padding(
+          padding: EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.s12),
+          child: AppBar(
+            centerTitle: false,
+            title: Text(
+              'DropVolley',
+              style: AppFontStyle.barndLogo.copyWith(
+                color: colors.contentPrimary,
+                fontWeight: FontWeight.w400,
+                fontSize: AppFontSize.xxl,
+              ),
+            ),
+            actions: [
+              IconButton(
+                onPressed: () {},
+                icon: Icon(AppIcons.searchOutline),
+                style: IconButton.styleFrom(
+                  backgroundColor: colors.surfaceDefault,
+                  foregroundColor: colors.contentPrimary,
+                  shape: const CircleBorder(),
+                ),
+              ),
+              IconButton(
+                onPressed: () => _openCalendarPicker(context),
+                icon: Icon(AppIcons.calendarMonthOutline),
+                style: IconButton.styleFrom(
+                  backgroundColor: colors.surfaceDefault,
+                  foregroundColor: colors.contentPrimary,
+                  shape: const CircleBorder(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            const Padding(padding: EdgeInsets.symmetric(vertical: 8.0), child: HorizontalDateList()),
+            const Divider(height: 1),
+
+            Expanded(
+              child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
+                builder: (context, state) {
+                  return RefreshIndicator(
+                    onRefresh: () async {},
+                    child: ListView.builder(
+                      itemCount: 1,
+                      itemBuilder: (context, index) {
+                        return ListTile(title: Text(''));
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: BlocBuilder<DateSelectionBloc, DateSelectionState>(
+        builder: (context, state) {
+          final isToday = state.selectedDate == DateTime.now().dateOnly;
+
+          if (isToday) return const SizedBox.shrink();
+
+          return Padding(
+            padding: EdgeInsets.only(bottom: AppSpacing.xxxl),
+            child: AppButton(
+              backgroundColor: colors.primary,
+              textStyle: AppFontStyle.labelMedium.copyWith(color: colors.onPrimary),
+              onTap: () => context.read<DateSelectionBloc>().add(TodayPressed()),
+              text: locale.today,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

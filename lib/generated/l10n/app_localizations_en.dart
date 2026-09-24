@@ -36,13 +36,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcome => 'Welcome to DropVolley';
 
   @override
-  String get signInMessage => 'Sign in to follow players, track matches, and personalize your tennis experience.';
+  String get signInMessage =>
+      'Sign in to follow players, track matches, and personalize your tennis experience.';
 
   @override
   String get fastSecureSignIn => 'FAST & SECURE SIGN IN';
 
   @override
-  String get acknowledgeMessage => 'By continuing, you acknowledge that you have read and agree to';
+  String get acknowledgeMessage =>
+      'By continuing, you acknowledge that you have read and agree to';
 
   @override
   String get termsOfService => 'Terms of Service';
@@ -79,13 +81,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unexpectedError => 'Something went wrong.';
 
   @override
-  String get authenticationError => 'Authentication failed. Please verify your credentials.';
+  String get authenticationError =>
+      'Authentication failed. Please verify your credentials.';
 
   @override
   String get userCancelledError => 'Operation was cancelled by the user.';
 
   @override
-  String get sessionExpiredError => 'Your session has expired. Please sign in again.';
+  String get sessionExpiredError =>
+      'Your session has expired. Please sign in again.';
 
   @override
   String get invalidCredentialError => 'Invalid credentials.';
@@ -162,7 +166,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Have a question, feedback, or need help with your Drop Volley account? Send an email to our dedicated support team.';
 
   @override
-  String get somethingWentWrong => 'Something went wrong. Please try again letter';
+  String get somethingWentWrong =>
+      'Something went wrong. Please try again letter';
 
   @override
   String get logoutTitle => 'Log Out?';
@@ -186,4 +191,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeletedSuccessfully => 'Account deleted successfully';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get tomorrow => 'Tomorrow';
 }

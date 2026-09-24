@@ -43,7 +43,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fastSecureSignIn => 'CONNEXION RAPIDE ET SÉCURISÉE';
 
   @override
-  String get acknowledgeMessage => 'En continuant, vous reconnaissez avoir lu et accepté les';
+  String get acknowledgeMessage =>
+      'En continuant, vous reconnaissez avoir lu et accepté les';
 
   @override
   String get termsOfService => 'Conditions d\'utilisation';
@@ -68,7 +69,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get networkError => 'Veuillez vérifier votre connexion Internet.';
 
   @override
-  String get rateLimitError => 'Limite de requêtes atteinte. Réessayez dans un instant.';
+  String get rateLimitError =>
+      'Limite de requêtes atteinte. Réessayez dans un instant.';
 
   @override
   String get badRequestError => 'Données de requête non valides.';
@@ -80,13 +82,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get unexpectedError => 'Un problème est survenu.';
 
   @override
-  String get authenticationError => 'Échec de l\'authentification. Veuillez vérifier vos identifiants.';
+  String get authenticationError =>
+      'Échec de l\'authentification. Veuillez vérifier vos identifiants.';
 
   @override
   String get userCancelledError => 'Opération annulée par l\'utilisateur.';
 
   @override
-  String get sessionExpiredError => 'Votre session a expiré. Veuillez vous reconnecter.';
+  String get sessionExpiredError =>
+      'Votre session a expiré. Veuillez vous reconnecter.';
 
   @override
   String get invalidCredentialError => 'Identifiants non valides.';
@@ -163,7 +167,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une question, une remarque ou besoin d\'aide avec votre compte DropVolley ? Envoyez un e-mail à notre équipe d\'assistance dédiée.';
 
   @override
-  String get somethingWentWrong => 'Un problème est survenu. Veuillez réessayer plus tard.';
+  String get somethingWentWrong =>
+      'Un problème est survenu. Veuillez réessayer plus tard.';
 
   @override
   String get logoutTitle => 'Se déconnecter ?';
@@ -187,4 +192,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountDeletedSuccessfully => 'Compte supprimé avec succès';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get tomorrow => 'Tomorrow';
 }

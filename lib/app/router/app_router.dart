@@ -7,6 +7,7 @@ import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/language_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/settings_screen.dart';
@@ -97,7 +98,7 @@ final class AppRouter {
                 _buildRoute(
                   path: AppRoutes.matches,
                   name: RouteNames.matches,
-                  builder: (context, state) => Center(key: WidgetKeys.matchesScreen, child: Text('Matches')),
+                  builder: (context, state) => const MatchesScreen(key: WidgetKeys.matchesScreen),
                 ),
               ],
             ),
