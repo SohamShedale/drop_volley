@@ -9,6 +9,11 @@ class AppRefreshIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(color: context.colors.primary, onRefresh: onRefresh, child: child);
+    return RefreshIndicator.adaptive(
+      color: context.colors.primary,
+      backgroundColor: context.colors.surfaceElevated,
+      onRefresh: onRefresh,
+      child: child,
+    );
   }
 }

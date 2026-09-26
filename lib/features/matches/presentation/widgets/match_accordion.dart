@@ -35,16 +35,16 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
   void initState() {
     super.initState();
     _isExpanded = widget.initiallyExpanded;
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 280));
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 280),
+      value: _isExpanded ? 1.0 : 0.0,
+    );
 
     final curve = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
 
     _expandAnimation = curve;
     _rotateAnimation = Tween<double>(begin: 0.0, end: math.pi).animate(curve);
-
-    if (!_isExpanded) {
-      _controller.value = 1.0;
-    }
   }
 
   @override
@@ -79,7 +79,7 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
         children: [
           Material(
             color: colors.surfaceElevated,
-            child: GestureDetector(
+            child: InkWell(
               onTap: _toggleExpansion,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),

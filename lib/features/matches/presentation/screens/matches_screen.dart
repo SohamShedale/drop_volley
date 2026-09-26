@@ -17,6 +17,7 @@ import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/match_accordion_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -39,6 +40,19 @@ class MatchesScreen extends StatelessWidget {
     if (picked != null) {
       bloc.add(CustomDatePicked(picked));
     }
+  }
+
+  Future<void> _handleRefresh(BuildContext context) async {
+    final date = context.read<DateSelectionBloc>().state.selectedDate;
+    final fixtureBloc = context.read<FixturesBloc>();
+
+    final stateFuture = fixtureBloc.stream.firstWhere(
+      (state) => state is FixturesFetched || state is FixturesFetchedError,
+    );
+
+    fixtureBloc.add(FetchFixtures(dateTime: date));
+
+    await stateFuture.timeout(const Duration(seconds: 10), onTimeout: () => fixtureBloc.state);
   }
 
   @override
@@ -112,28 +126,20 @@ class MatchesScreen extends StatelessWidget {
               const Divider(height: 1),
 
               Expanded(
-                child: Padding(
-                  padding: EdgeInsets.all(AppSpacing.s20),
-                  child: AppRefreshIndicator(
-                    onRefresh: () async {
-                      final date = context.read<DateSelectionBloc>().state.selectedDate;
-                      context.read<FixturesBloc>().add(FetchFixtures(dateTime: date));
+                child: AppRefreshIndicator(
+                  onRefresh: () => _handleRefresh(context),
+                  child: BlocBuilder<FixturesBloc, FixturesState>(
+                    builder: (context, state) {
+                      return CustomScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                        slivers: [
+                          SliverPadding(
+                            padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
+                            sliver: _buildSliverContent(context, state),
+                          ),
+                        ],
+                      );
                     },
-                    child: BlocBuilder<FixturesBloc, FixturesState>(
-                      builder: (context, state) {
-                        if (state is FixturesFetched) {
-                          return ListView.separated(
-                            itemCount: state.matches.length,
-                            separatorBuilder: (_, _) => SizedBox(height: AppSpacing.lg),
-                            itemBuilder: (context, index) {
-                              // TODO: change data and [MatchAccordion] widget for all formats (singles, doubles)
-                              return MatchAccordion(matchByTournament: state.matches[index]);
-                            },
-                          );
-                        }
-                        return SizedBox.shrink();
-                      },
-                    ),
                   ),
                 ),
               ),
@@ -160,4 +166,39 @@ class MatchesScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildSliverContent(BuildContext context, FixturesState state) {
+  if (state is FixturesLoading) {
+    return SliverList.separated(
+      itemCount: 4,
+      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+      itemBuilder: (_, _) => const MatchAccordionShimmer(),
+    );
+  }
+
+  if (state is FixturesFetched) {
+    if (state.matches.isEmpty) {
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: Text(
+            // TODO: change the widget
+            '',
+            style: AppFontStyle.bodyMedium.copyWith(color: context.colors.contentMuted),
+          ),
+        ),
+      );
+    }
+
+    return SliverList.separated(
+      itemCount: state.matches.length,
+      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+      itemBuilder: (context, index) {
+        return MatchAccordion(matchByTournament: state.matches[index], initiallyExpanded: true);
+      },
+    );
+  }
+
+  return const SliverToBoxAdapter(child: SizedBox.shrink());
 }
