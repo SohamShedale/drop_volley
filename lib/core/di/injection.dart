@@ -4,6 +4,7 @@ import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/logger/logger_service.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/dio_client.dart';
+import 'package:drop_volley/core/network/interceptors/api_key_interceptor.dart';
 import 'package:drop_volley/core/network/interceptors/logging_interceptor.dart';
 import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
@@ -57,7 +58,10 @@ Future<void> _registerCore() async {
     })
     ..registerLazySingleton<Dio>(() {
       final dio = Dio();
-      dio.interceptors.addAll([LoggingInterceptor(logger: getIt<AppLogger>())]);
+      dio.interceptors.addAll([
+        LoggingInterceptor(logger: getIt<AppLogger>()),
+        ApiKeyInterceptor(getIt<RemoteConfigService>()),
+      ]);
       return dio;
     })
     ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()));

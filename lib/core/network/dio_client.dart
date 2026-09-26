@@ -11,13 +11,7 @@ final class DioClient implements ApiClient {
       ..options.connectTimeout = NetworkConstants.connectionTimeout
       ..options.receiveTimeout = NetworkConstants.receiveTimeout
       ..options.sendTimeout = NetworkConstants.sendTimeout
-      ..options.headers = {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'X-RapidAPI-Host': 'tennis-api-atp-wta-itf.p.rapidapi.com',
-        // TODO: Add real api key
-        'X-RapidAPI-Key': '',
-      };
+      ..options.headers = {'Content-Type': 'application/json', 'Accept': 'application/json'};
   }
 
   final Dio _dio;

@@ -1,7 +1,7 @@
 final class NetworkConstants {
   const NetworkConstants._();
 
-  static const String baseUrl = 'https://tennis-api-atp-wta-itf.p.rapidapi.com';
+  static const String baseUrl = 'https://api.api-tennis.com/tennis';
 
   static const Duration connectionTimeout = Duration(seconds: 5);
   static const Duration receiveTimeout = Duration(seconds: 10);

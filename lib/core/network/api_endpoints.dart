@@ -2,8 +2,8 @@
 final class ApiEndpoints {
   const ApiEndpoints._();
 
-  static const String core = '/tennis/v2';
+  static const String _method = '/?method=';
 
   // Fixtures
-  static const String fixtures = '/fixtures';
+  static const String fixtures = '${_method}get_fixtures';
 }
