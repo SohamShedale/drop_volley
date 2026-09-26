@@ -12,7 +12,7 @@ class PlayerEntity extends Equatable {
     this.isWinner,
   });
 
-  final String playerId;
+  final int playerId;
   final String? photoUrl;
   final String name;
   final int? rank;

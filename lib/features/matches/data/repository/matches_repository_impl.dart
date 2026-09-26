@@ -36,7 +36,7 @@ class MatchesRepositoryImpl implements MatchesRepository {
   }
 
   List<MatchByTournamentEntity> _groupFixtures(MatchResponseModel response) {
-    final Map<String, int> visitedTournaments = {};
+    final Map<int, int> visitedTournaments = {};
     final List<List<MatchModel>> groupedTournaments = [];
 
     for (final match in response.result) {

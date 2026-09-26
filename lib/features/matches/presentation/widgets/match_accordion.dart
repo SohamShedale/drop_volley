@@ -187,7 +187,7 @@ class _PlayerScoreRow extends StatelessWidget {
                 height: AppSpacing.lg,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceElevated),
                 child: ClipOval(
-                  child: CachedNetworkImage(imageUrl: player.photoUrl ?? '', fit: BoxFit.cover),
+                  child: CachedNetworkImage(imageUrl: player.photoUrl!, fit: BoxFit.cover),
                 ),
               ),
               SizedBox(width: AppSpacing.sm),

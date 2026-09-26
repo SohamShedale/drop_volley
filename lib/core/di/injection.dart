@@ -39,8 +39,15 @@ Future<void> configureDependencies() async {
 Future<void> _registerCore() async {
   final SharedPreferences preferences = await SharedPreferences.getInstance();
 
+  final logger = LoggerService();
+  getIt.registerSingleton<AppLogger>(logger);
+
+  // Initialize Hive storage upfront
+  final hiveService = HiveStorageService(logger: logger);
+  await hiveService.init();
+
   getIt
-    ..registerLazySingleton<AppLogger>(LoggerService.new)
+    ..registerSingleton<AppHiveStorage>(hiveService)
     ..registerLazySingleton<SnackbarService>(AppSnackbar.new)
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
@@ -51,11 +58,6 @@ Future<void> _registerCore() async {
     ..registerSingleton<SharedPreferences>(preferences)
     ..registerLazySingleton<AppStorage>(() => SharedPreferencesStorage(getIt<SharedPreferences>()))
     ..registerLazySingleton<SettingsCubit>(() => SettingsCubit(storage: getIt<AppStorage>()))
-    ..registerLazySingletonAsync<AppHiveStorage>(() async {
-      final hiveService = HiveStorageService(logger: getIt<AppLogger>());
-      await hiveService.init();
-      return hiveService;
-    })
     ..registerLazySingleton<Dio>(() {
       final dio = Dio();
       dio.interceptors.addAll([

@@ -9,8 +9,8 @@ extension StatisticModelMapper on StatisticModel {
       type: statType,
       name: statName,
       value: statValue,
-      won: statWon?.toString(),
-      total: statTotal?.toString(),
+      won: statWon,
+      total: statTotal,
     );
   }
 }

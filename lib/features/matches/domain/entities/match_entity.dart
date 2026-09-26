@@ -14,7 +14,7 @@ class MatchEntity extends Equatable {
     this.statistics = const [],
   });
 
-  final String matchId;
+  final int matchId;
   final String matchStatus;
   final String? stageLocation;
   final PlayerEntity playerA;

@@ -16,17 +16,17 @@ class PointByPointModel {
   });
 
   @JsonKey(name: 'set_number')
-  final String setNumber;
+  final String? setNumber;
   @JsonKey(name: 'number_game')
-  final String numberGame;
+  final String? numberGame;
   @JsonKey(name: 'player_served')
-  final String playerServed;
+  final String? playerServed;
   @JsonKey(name: 'serve_winner')
-  final String serveWinner;
+  final String? serveWinner;
   @JsonKey(name: 'serve_lost')
   final String? serveLost;
   @JsonKey(name: 'score')
-  final String score;
+  final String? score;
   @JsonKey(name: 'points')
   final List<PointModel> points;
 

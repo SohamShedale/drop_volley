@@ -3,21 +3,21 @@ import 'package:equatable/equatable.dart';
 
 class PointByPointEntity extends Equatable {
   const PointByPointEntity({
-    required this.setNumber,
-    required this.gameNumber,
-    required this.playerServed,
-    required this.serveWinner,
+    this.setNumber,
+    this.gameNumber,
+    this.playerServed,
+    this.serveWinner,
     this.serveLost,
-    required this.score,
+    this.score,
     required this.points,
   });
 
-  final String setNumber;
-  final String gameNumber;
-  final String playerServed;
-  final String serveWinner;
+  final String? setNumber;
+  final String? gameNumber;
+  final String? playerServed;
+  final String? serveWinner;
   final String? serveLost;
-  final String score;
+  final String? score;
   final List<PointsEntity> points;
 
   @override

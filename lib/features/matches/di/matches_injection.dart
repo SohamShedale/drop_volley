@@ -27,5 +27,7 @@ void registerMatchesDependencies(GetIt getIt) {
     ..registerLazySingleton<FetchFixturesUsecase>(() => FetchFixturesUsecase(getIt<MatchesRepository>()))
     // BLoC
     ..registerFactory<DateSelectionBloc>(() => DateSelectionBloc())
-    ..registerFactory<FixturesBloc>(() => FixturesBloc(getIt<FetchFixturesUsecase>()));
+    ..registerFactory<FixturesBloc>(
+      () => FixturesBloc(getIt<FetchFixturesUsecase>())..add(FetchFixtures(dateTime: DateTime.now())),
+    );
 }

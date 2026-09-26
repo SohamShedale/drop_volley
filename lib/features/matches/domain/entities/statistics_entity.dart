@@ -6,18 +6,18 @@ class StatisticsEntity extends Equatable {
     required this.period,
     required this.type,
     required this.name,
-    required this.value,
+    this.value,
     this.won,
     this.total,
   });
 
-  final String playerId;
+  final int playerId;
   final String period;
   final String type;
   final String name;
-  final String value;
-  final String? won;
-  final String? total;
+  final String? value;
+  final int? won;
+  final int? total;
 
   @override
   List<Object?> get props => [playerId, period, type, name, value, won, total];

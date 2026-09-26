@@ -15,7 +15,7 @@ class StatisticModel {
   });
 
   @JsonKey(name: 'player_key')
-  final String playerKey;
+  final int playerKey;
   @JsonKey(name: 'stat_period')
   final String statPeriod;
   @JsonKey(name: 'stat_type')
@@ -23,7 +23,7 @@ class StatisticModel {
   @JsonKey(name: 'stat_name')
   final String statName;
   @JsonKey(name: 'stat_value')
-  final String statValue;
+  final String? statValue;
   @JsonKey(name: 'stat_won')
   final int? statWon;
   @JsonKey(name: 'stat_total')

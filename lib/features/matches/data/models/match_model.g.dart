@@ -7,13 +7,13 @@ part of 'match_model.dart';
 // **************************************************************************
 
 MatchModel _$MatchModelFromJson(Map<String, dynamic> json) => MatchModel(
-  eventKey: json['event_key'] as String,
+  eventKey: (json['event_key'] as num).toInt(),
   eventDate: DateTime.parse(json['event_date'] as String),
   eventTime: json['event_time'] as String,
   eventFirstPlayer: json['event_first_player'] as String,
-  firstPlayerKey: json['first_player_key'] as String,
+  firstPlayerKey: (json['first_player_key'] as num).toInt(),
   eventSecondPlayer: json['event_second_player'] as String,
-  secondPlayerKey: json['second_player_key'] as String,
+  secondPlayerKey: (json['second_player_key'] as num).toInt(),
   eventFinalResult: json['event_final_result'] as String,
   eventGameResult: json['event_game_result'] as String,
   eventServe: json['event_serve'] as String?,
@@ -21,8 +21,8 @@ MatchModel _$MatchModelFromJson(Map<String, dynamic> json) => MatchModel(
   eventStatus: json['event_status'] as String,
   eventTypeType: json['event_type_type'] as String,
   tournamentName: json['tournament_name'] as String,
-  tournamentKey: json['tournament_key'] as String,
-  tournamentRound: json['tournament_round'] as String,
+  tournamentKey: (json['tournament_key'] as num).toInt(),
+  tournamentRound: json['tournament_round'] as String?,
   tournamentSeason: json['tournament_season'] as String,
   eventLive: json['event_live'] as String,
   eventQualification: json['event_qualification'] as String?,

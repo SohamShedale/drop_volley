@@ -8,11 +8,11 @@ part of 'statistic_model.dart';
 
 StatisticModel _$StatisticModelFromJson(Map<String, dynamic> json) =>
     StatisticModel(
-      playerKey: json['player_key'] as String,
+      playerKey: (json['player_key'] as num).toInt(),
       statPeriod: json['stat_period'] as String,
       statType: json['stat_type'] as String,
       statName: json['stat_name'] as String,
-      statValue: json['stat_value'] as String,
+      statValue: json['stat_value'] as String?,
       statWon: (json['stat_won'] as num?)?.toInt(),
       statTotal: (json['stat_total'] as num?)?.toInt(),
     );

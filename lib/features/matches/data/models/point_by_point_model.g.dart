@@ -8,12 +8,12 @@ part of 'point_by_point_model.dart';
 
 PointByPointModel _$PointByPointModelFromJson(Map<String, dynamic> json) =>
     PointByPointModel(
-      setNumber: json['set_number'] as String,
-      numberGame: json['number_game'] as String,
-      playerServed: json['player_served'] as String,
-      serveWinner: json['serve_winner'] as String,
+      setNumber: json['set_number'] as String?,
+      numberGame: json['number_game'] as String?,
+      playerServed: json['player_served'] as String?,
+      serveWinner: json['serve_winner'] as String?,
       serveLost: json['serve_lost'] as String?,
-      score: json['score'] as String,
+      score: json['score'] as String?,
       points: (json['points'] as List<dynamic>)
           .map((e) => PointModel.fromJson(e as Map<String, dynamic>))
           .toList(),

@@ -9,7 +9,7 @@ class MatchByTournamentEntity extends Equatable {
     required this.matches,
   });
 
-  final String tournamentId;
+  final int tournamentId;
   final String tournamentName;
   final String tournamentType;
   final List<MatchEntity> matches;
