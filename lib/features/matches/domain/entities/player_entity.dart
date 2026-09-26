@@ -3,8 +3,7 @@ import 'package:equatable/equatable.dart';
 class PlayerEntity extends Equatable {
   const PlayerEntity({
     required this.playerId,
-    this.photoUrl =
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX6qTlGh05v5CAcxJGH8DmRcQPpmqjkbcs2rjlRPxJNwPnzUKUbqvP0kI&s=10',
+    this.photoUrl,
     required this.name,
     this.rank,
     this.scores = const [],

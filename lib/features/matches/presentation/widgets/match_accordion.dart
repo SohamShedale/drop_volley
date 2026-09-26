@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
@@ -187,7 +188,10 @@ class _PlayerScoreRow extends StatelessWidget {
                 height: AppSpacing.lg,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceElevated),
                 child: ClipOval(
-                  child: CachedNetworkImage(imageUrl: player.photoUrl!, fit: BoxFit.cover),
+                  child: CachedNetworkImage(
+                    imageUrl: player.photoUrl ?? AppConstants.placeholderImage,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               SizedBox(width: AppSpacing.sm),
