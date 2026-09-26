@@ -1,1 +1,7 @@
-abstract interface class MatchesRepository {}
+import 'package:drop_volley/core/errors/failure.dart';
+import 'package:drop_volley/core/network/result.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
+
+abstract interface class MatchesRepository {
+  Future<Result<List<MatchByTournamentEntity>, Failure>> fetchFixtures(DateTime date);
+}
