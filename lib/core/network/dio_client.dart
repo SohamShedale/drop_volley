@@ -17,69 +17,59 @@ final class DioClient implements ApiClient {
   final Dio _dio;
 
   @override
-  Future<dynamic> get(String path, {Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
+  Future<T> get<T>(String path, {Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.get<dynamic>(
+      final response = await _dio.get<T>(
         path,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }
   }
 
   @override
-  Future<dynamic> post(
-    String path, {
-    data,
-    Map<String, dynamic>? queryParameters,
-    Map<String, dynamic>? headers,
-  }) async {
+  Future<T> post<T>(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.post<dynamic>(
+      final response = await _dio.post<T>(
         path,
         data: data,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }
   }
 
   @override
-  Future<dynamic> put(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
+  Future<T> put<T>(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.put<dynamic>(
+      final response = await _dio.put<T>(
         path,
         data: data,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }
   }
 
   @override
-  Future<dynamic> delete(
-    String path, {
-    data,
-    Map<String, dynamic>? queryParameters,
-    Map<String, dynamic>? headers,
-  }) async {
+  Future<T> delete<T>(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.delete<dynamic>(
+      final response = await _dio.delete<T>(
         path,
         data: data,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }

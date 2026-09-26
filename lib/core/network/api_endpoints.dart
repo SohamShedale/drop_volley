@@ -6,4 +6,9 @@ final class ApiEndpoints {
 
   // Fixtures
   static const String fixtures = '${_method}get_fixtures';
+
+  // Query Parameters
+  static const String dateStart = 'date_start';
+  static const String dateStop = 'date_stop';
+  static const String timezone = 'timezone';
 }
