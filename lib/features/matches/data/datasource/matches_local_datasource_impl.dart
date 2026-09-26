@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/storage/app_hive_storage.dart';
 import 'package:drop_volley/core/storage/hive_boxes.dart';
@@ -11,13 +13,13 @@ class MatchesLocalDatasourceImpl implements MatchesLocalDatasource {
 
   @override
   Future<MatchResponseModel?> getFixturesByDate(DateTime date) async {
-    final json = await _storage.read(boxName: HiveBoxes.fixtures, key: date.yyyyMmDd);
+    final cached = await _storage.read<String>(boxName: HiveBoxes.fixtures, key: date.yyyyMmDd);
 
-    if (json == null) {
+    if (cached == null) {
       return null;
     }
 
-    return MatchResponseModel.fromJson(Map<String, dynamic>.from(json as Map));
+    return MatchResponseModel.fromJson(jsonDecode(cached) as Map<String, dynamic>);
   }
 
   @override

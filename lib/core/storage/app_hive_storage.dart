@@ -4,9 +4,9 @@
 abstract interface class AppHiveStorage {
   Future<void> init();
 
-  Future<void> write({required String boxName, required String key, required Object value});
+  Future<void> write<T>({required String boxName, required String key, required T value});
 
-  Future<Object?> read({required String boxName, required String key});
+  Future<T?> read<T>({required String boxName, required String key});
 
   Future<void> delete({required String boxName, required String key});
 

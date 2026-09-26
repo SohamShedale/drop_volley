@@ -39,7 +39,7 @@ class HiveStorageService implements AppHiveStorage {
   }
 
   @override
-  Future<void> write({required String boxName, required String key, required Object value}) async {
+  Future<void> write<T>({required String boxName, required String key, required T value}) async {
     try {
       final box = await _getOpenBox(boxName);
       await box.put(key, value);
@@ -51,11 +51,11 @@ class HiveStorageService implements AppHiveStorage {
   }
 
   @override
-  Future<Object?> read({required String boxName, required String key}) async {
+  Future<T?> read<T>({required String boxName, required String key}) async {
     try {
       final box = await _getOpenBox(boxName);
       _logger.info('Hive Read Operation Success: [Box: $boxName, Key: $key]');
-      return box.get(key) as Object?;
+      return box.get(key) as T?;
     } catch (e) {
       _logger.error('Hive Read Error: [Box: $boxName, Key: $key]', error: e);
       return null;
