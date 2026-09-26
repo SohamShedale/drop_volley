@@ -7,26 +7,18 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
-import 'package:drop_volley/features/matches/domain/entities/match_item_data_entity.dart';
-import 'package:drop_volley/features/matches/domain/entities/match_player_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class MatchAccordion extends StatefulWidget {
-  const MatchAccordion({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.matches,
-    this.initiallyExpanded = false,
-    this.onMatchTap,
-  });
+  const MatchAccordion({super.key, required this.matchByTournament, this.initiallyExpanded = false, this.onMatchTap});
 
-  final String title;
-  final String subtitle;
-  final List<MatchItemDataEntity> matches;
+  final MatchByTournamentEntity matchByTournament;
   final bool initiallyExpanded;
-  final ValueChanged<MatchItemDataEntity>? onMatchTap;
+  final ValueChanged<MatchEntity>? onMatchTap;
 
   @override
   State<MatchAccordion> createState() => _MatchAccordionState();
@@ -76,6 +68,7 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final matches = widget.matchByTournament.matches;
 
     return Container(
       decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.md)),
@@ -91,17 +84,20 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
                 child: Row(
                   children: [
-                    Text(widget.title, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+                    Text(
+                      widget.matchByTournament.tournamentName,
+                      style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary),
+                    ),
                     SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        widget.subtitle,
+                        widget.matchByTournament.tournamentType,
                         style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary),
                       ),
                     ),
                     if (!_isExpanded)
                       Text(
-                        widget.matches.length.toString(),
+                        matches.length.toString(),
                         style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary),
                       ),
                     AnimatedBuilder(
@@ -119,14 +115,11 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
             sizeFactor: _expandAnimation,
             child: ListView.separated(
               shrinkWrap: true,
-              itemCount: widget.matches.length,
+              itemCount: matches.length,
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: colors.surfaceElevated),
               itemBuilder: (context, index) {
-                return _MatchItemRow(
-                  data: widget.matches[index],
-                  onTap: () => widget.onMatchTap?.call(widget.matches[index]),
-                );
+                return _MatchItemRow(data: matches[index], onTap: () => widget.onMatchTap?.call(matches[index]));
               },
             ),
           ),
@@ -139,13 +132,13 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
 class _MatchItemRow extends StatelessWidget {
   const _MatchItemRow({required this.data, this.onTap});
 
-  final MatchItemDataEntity data;
+  final MatchEntity data;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final statusColor = data.isLive ? (data.highlightColor ?? colors.primary) : colors.contentMuted;
+    final statusColor = colors.primary;
 
     return InkWell(
       onTap: onTap,
@@ -157,15 +150,16 @@ class _MatchItemRow extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(data.statusText, style: AppFontStyle.captionSmall.copyWith(color: statusColor)),
+                  child: Text(data.matchStatus, style: AppFontStyle.captionSmall.copyWith(color: statusColor)),
                 ),
-                Text(data.stageLocation, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+                if (data.stageLocation != null && data.stageLocation!.isNotEmpty)
+                  Text(data.stageLocation!, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
               ],
             ),
             SizedBox(height: AppSpacing.s10),
-            _PlayerScoreRow(player: data.playerA, isLive: data.isLive),
+            _PlayerScoreRow(player: data.playerA),
             SizedBox(height: AppSpacing.sm),
-            _PlayerScoreRow(player: data.playerB, isLive: data.isLive),
+            _PlayerScoreRow(player: data.playerB),
           ],
         ),
       ),
@@ -174,10 +168,9 @@ class _MatchItemRow extends StatelessWidget {
 }
 
 class _PlayerScoreRow extends StatelessWidget {
-  const _PlayerScoreRow({required this.player, required this.isLive});
+  const _PlayerScoreRow({required this.player});
 
-  final MatchPlayerEntity player;
-  final bool isLive;
+  final PlayerEntity player;
 
   @override
   Widget build(BuildContext context) {
@@ -194,7 +187,7 @@ class _PlayerScoreRow extends StatelessWidget {
                 height: AppSpacing.lg,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceElevated),
                 child: ClipOval(
-                  child: CachedNetworkImage(imageUrl: player.photoUrl, fit: BoxFit.cover),
+                  child: CachedNetworkImage(imageUrl: player.photoUrl ?? '', fit: BoxFit.cover),
                 ),
               ),
               SizedBox(width: AppSpacing.sm),
@@ -214,7 +207,7 @@ class _PlayerScoreRow extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: player.scores.map((score) {
-              final isCurrentLiveSet = isLive && score.contains('*');
+              final isCurrentLiveSet = score.contains('*');
 
               return Container(
                 width: AppSpacing.lg,
