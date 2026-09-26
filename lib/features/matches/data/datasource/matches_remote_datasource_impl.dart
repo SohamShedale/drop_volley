@@ -3,10 +3,10 @@ import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/api_endpoints.dart';
-import 'package:drop_volley/features/matches/data/datasource/matches_datasource.dart';
+import 'package:drop_volley/features/matches/data/datasource/matches_remote_datasource.dart';
 import 'package:drop_volley/features/matches/data/models/match_response_model.dart';
 
-class MatchesRemoteDatasourceImpl implements MatchesDatasource {
+class MatchesRemoteDatasourceImpl implements MatchesRemoteDatasource {
   const MatchesRemoteDatasourceImpl({required this._apiClient, required this._logger});
 
   final AppLogger _logger;
