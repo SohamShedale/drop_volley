@@ -10,7 +10,7 @@ import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
-import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';

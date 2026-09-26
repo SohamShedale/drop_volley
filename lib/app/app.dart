@@ -5,7 +5,8 @@ import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/settings/settings_state.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:drop_volley/features/matches/presentation/bloc/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -14,22 +15,24 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class App extends StatefulWidget {
-  const App({super.key, this.authBloc, this.settingsCubit, this.router, this.dateSelectionBloc});
+  const App({super.key, this.authBloc, this.settingsCubit, this.router, this.dateSelectionBloc, this.fixturesBloc});
 
+  final GoRouter? router;
   final AuthBloc? authBloc;
   final SettingsCubit? settingsCubit;
-  final GoRouter? router;
   final DateSelectionBloc? dateSelectionBloc;
+  final FixturesBloc? fixturesBloc;
 
   @override
   State<App> createState() => _AppState();
 }
 
 class _AppState extends State<App> {
+  late final GoRouter _router;
   late final AuthBloc _authBloc;
   late final SettingsCubit _settingsCubit;
   late final DateSelectionBloc _dateSelectionBloc;
-  late final GoRouter _router;
+  late final FixturesBloc _fixturesBloc;
   late final bool _ownsRouter;
 
   @override
@@ -38,6 +41,7 @@ class _AppState extends State<App> {
     _authBloc = widget.authBloc ?? getIt<AuthBloc>();
     _settingsCubit = widget.settingsCubit ?? getIt<SettingsCubit>();
     _dateSelectionBloc = widget.dateSelectionBloc ?? getIt<DateSelectionBloc>();
+    _fixturesBloc = widget.fixturesBloc ?? getIt<FixturesBloc>();
 
     final injectedRouter = widget.router;
     if (injectedRouter != null) {
@@ -64,6 +68,7 @@ class _AppState extends State<App> {
         BlocProvider<SettingsCubit>.value(value: _settingsCubit),
         BlocProvider<AuthBloc>.value(value: _authBloc),
         BlocProvider<DateSelectionBloc>.value(value: _dateSelectionBloc),
+        BlocProvider<FixturesBloc>.value(value: _fixturesBloc),
       ],
       child: ScreenUtilInit(
         designSize: const Size(393, 852),
