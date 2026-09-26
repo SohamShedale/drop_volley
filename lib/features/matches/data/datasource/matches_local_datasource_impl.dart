@@ -24,7 +24,7 @@ class MatchesLocalDatasourceImpl implements MatchesLocalDatasource {
 
   @override
   Future<void> saveFixturesByDate({required DateTime date, required MatchResponseModel response}) async {
-    await _storage.write(boxName: HiveBoxes.fixtures, key: date.yyyyMmDd, value: response.toJson());
+    await _storage.write(boxName: HiveBoxes.fixtures, key: date.yyyyMmDd, value: jsonEncode(response.toJson()));
   }
 
   @override
