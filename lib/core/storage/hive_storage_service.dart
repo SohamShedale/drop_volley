@@ -26,7 +26,8 @@ class HiveStorageService implements AppHiveStorage {
 
   /// Internal central safeguard ensuring a box is safely open before any operations.
   /// This prevents runtime execution race conditions across async threads.
-  Future<Box<dynamic>> _getOpenBox(String boxName) async {
+  @override
+  Future<Box<dynamic>> getOpenBox(String boxName) async {
     try {
       if (!Hive.isBoxOpen(boxName)) {
         return await Hive.openBox<dynamic>(boxName);
@@ -41,7 +42,7 @@ class HiveStorageService implements AppHiveStorage {
   @override
   Future<void> write<T>({required String boxName, required String key, required T value}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       await box.put(key, value);
       _logger.info('Hive Write Operation Success: [Box: $boxName, Key: $key]');
     } catch (e) {
@@ -53,7 +54,7 @@ class HiveStorageService implements AppHiveStorage {
   @override
   Future<T?> read<T>({required String boxName, required String key}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       _logger.info('Hive Read Operation Success: [Box: $boxName, Key: $key]');
       return box.get(key) as T?;
     } catch (e) {
@@ -65,7 +66,7 @@ class HiveStorageService implements AppHiveStorage {
   @override
   Future<void> delete({required String boxName, required String key}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       await box.delete(key);
       _logger.info('Hive Delete Operation Success: [Box: $boxName, Key: $key]');
     } catch (e) {
@@ -77,7 +78,7 @@ class HiveStorageService implements AppHiveStorage {
   @override
   Future<void> clearBox({required String boxName}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       await box.clear();
       _logger.info('Hive Clear Operation Success: [Box: $boxName]');
     } catch (e) {

@@ -1,4 +1,5 @@
 import 'package:drop_volley/core/errors/failure.dart';
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/core/network/safe_call.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_local_datasource.dart';
@@ -19,13 +20,30 @@ class MatchesRepositoryImpl implements MatchesRepository {
   Future<Result<List<MatchByTournamentEntity>, Failure>> fetchFixturesByDate(DateTime date) {
     return safeCall(() async {
       MatchResponseModel response;
+      final now = DateTime.now();
 
-      // Local data
       final cached = await _localDatasource.getFixturesByDate(date);
       if (cached != null) {
-        response = cached;
+        final age = now.difference(cached.cachedAt);
+
+        bool expired = false;
+
+        if (date.dateOnly == now.dateOnly) {
+          expired = age > const Duration(minutes: 5);
+        } else if (date.isBefore(now.dateOnly)) {
+          expired = age > const Duration(days: 1);
+        } else {
+          expired = age > const Duration(hours: 6);
+        }
+
+        if (!expired) {
+          response = cached.response;
+        } else {
+          final remote = await _remoteDatasource.getFixturesByDate(date);
+          await _localDatasource.saveFixturesByDate(date: date, response: remote);
+          response = remote;
+        }
       } else {
-        // Remote data
         final remote = await _remoteDatasource.getFixturesByDate(date);
         await _localDatasource.saveFixturesByDate(date: date, response: remote);
         response = remote;
