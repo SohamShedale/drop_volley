@@ -9,6 +9,6 @@ class FetchFixturesUsecase {
   final MatchesRepository _repository;
 
   Future<Result<List<MatchByTournamentEntity>, Failure>> call(DateTime date) {
-    return _repository.fetchFixtures(date);
+    return _repository.fetchFixturesByDate(date);
   }
 }
