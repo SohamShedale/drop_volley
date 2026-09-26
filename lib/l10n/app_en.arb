@@ -75,5 +75,6 @@
     "today": "Today",
     "yesterday": "Yesterday",
     "tomorrow": "Tomorrow",
-    "live": "Live"
+    "live": "Live",
+    "finished": "Finished"
 }

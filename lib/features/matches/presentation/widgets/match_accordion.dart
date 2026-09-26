@@ -2,15 +2,18 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
+import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -87,13 +90,13 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
                   children: [
                     Text(
                       widget.matchByTournament.tournamentName,
-                      style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary),
+                      style: AppFontStyle.bodyRegular.copyWith(color: colors.contentPrimary),
                     ),
                     SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
                         widget.matchByTournament.tournamentType,
-                        style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary),
+                        style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
                       ),
                     ),
                     if (!_isExpanded)
@@ -136,10 +139,30 @@ class _MatchItemRow extends StatelessWidget {
   final MatchEntity data;
   final VoidCallback? onTap;
 
+  ({String status, Color statusColor}) _resolveStatus(AppLocalizations locale, AppColors colors) {
+    final hasEventStatus = data.eventStatus.isNotEmpty;
+
+    if (data.isLive) {
+      final livePrefix = locale.live.toUpperCase();
+      return (status: hasEventStatus ? '$livePrefix • ${data.eventStatus}' : livePrefix, statusColor: colors.primary);
+    }
+
+    if (hasEventStatus) {
+      return (status: data.eventStatus, statusColor: colors.contentMuted);
+    }
+
+    final scheduled = (data.isScheduled && (data.scheduledTime?.isNotEmpty ?? false)) ? data.scheduledTime! : '';
+
+    return (status: scheduled, statusColor: colors.contentMuted);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final statusColor = colors.primary;
+    final locale = context.locale;
+
+    final (:status, :statusColor) = _resolveStatus(locale, colors);
+    final hasStage = data.stageLocation?.isNotEmpty ?? false;
 
     return InkWell(
       onTap: onTap,
@@ -148,16 +171,24 @@ class _MatchItemRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(data.matchStatus, style: AppFontStyle.captionSmall.copyWith(color: statusColor)),
-                ),
-                if (data.stageLocation != null && data.stageLocation!.isNotEmpty)
-                  Text(data.stageLocation!, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
-              ],
-            ),
-            SizedBox(height: AppSpacing.s10),
+            if (status.isNotEmpty || hasStage) ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      status,
+                      style: AppFontStyle.captionSmall.copyWith(
+                        color: statusColor,
+                        fontWeight: data.isLive ? FontWeight.w700 : FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  if (hasStage)
+                    Text(data.stageLocation!, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+                ],
+              ),
+              SizedBox(height: AppSpacing.s10),
+            ],
             _PlayerScoreRow(player: data.playerA),
             SizedBox(height: AppSpacing.sm),
             _PlayerScoreRow(player: data.playerB),

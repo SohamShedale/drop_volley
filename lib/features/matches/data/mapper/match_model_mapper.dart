@@ -6,9 +6,14 @@ import 'package:drop_volley/features/matches/domain/entities/player_entity.dart'
 
 extension MatchModelMapper on MatchModel {
   MatchEntity toEntity() {
+    final (isScheduled, scheduledTime) = getScheduledStatus;
+
     return MatchEntity(
       matchId: eventKey,
-      matchStatus: _matchStatus,
+      isLive: getLiveStatus,
+      eventStatus: eventStatus,
+      isScheduled: isScheduled,
+      scheduledTime: scheduledTime,
       playerA: PlayerEntity(
         playerId: firstPlayerKey,
         name: eventFirstPlayer,
@@ -30,15 +35,17 @@ extension MatchModelMapper on MatchModel {
     );
   }
 
-  String get _matchStatus {
+  bool get getLiveStatus {
     if (int.tryParse(eventLive) == 1) {
-      // TODO: send locale from context
-      return 'Live'.toUpperCase();
-    } else if (eventStatus.isNotEmpty) {
-      return eventStatus;
-    } else if (eventTime.isNotEmpty) {
-      return eventTime;
+      return true;
     }
-    return '';
+    return false;
+  }
+
+  (bool, String?) get getScheduledStatus {
+    if (eventTime.isNotEmpty) {
+      return (true, eventTime);
+    }
+    return (false, null);
   }
 }

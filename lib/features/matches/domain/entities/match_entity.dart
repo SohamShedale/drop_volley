@@ -6,7 +6,10 @@ import 'package:equatable/equatable.dart';
 class MatchEntity extends Equatable {
   const MatchEntity({
     required this.matchId,
-    required this.matchStatus,
+    this.isLive = false,
+    required this.eventStatus,
+    this.isScheduled = false,
+    this.scheduledTime,
     this.stageLocation,
     required this.playerA,
     required this.playerB,
@@ -15,7 +18,10 @@ class MatchEntity extends Equatable {
   });
 
   final int matchId;
-  final String matchStatus;
+  final bool isLive;
+  final String eventStatus;
+  final bool isScheduled;
+  final String? scheduledTime;
   final String? stageLocation;
   final PlayerEntity playerA;
   final PlayerEntity playerB;
@@ -23,5 +29,16 @@ class MatchEntity extends Equatable {
   final List<StatisticsEntity> statistics;
 
   @override
-  List<Object?> get props => [matchId, matchStatus, stageLocation, playerA, playerB, pointByPoint, statistics];
+  List<Object?> get props => [
+    matchId,
+    isLive,
+    eventStatus,
+    isScheduled,
+    scheduledTime,
+    stageLocation,
+    playerA,
+    playerB,
+    pointByPoint,
+    statistics,
+  ];
 }

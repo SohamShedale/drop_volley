@@ -17,7 +17,11 @@ class MatchesRemoteDatasourceImpl implements MatchesRemoteDatasource {
     try {
       final result = await _apiClient.get<Map<String, dynamic>>(
         ApiEndpoints.fixtures,
-        queryParameters: {ApiEndpoints.dateStart: date.yyyyMmDd, ApiEndpoints.dateStop: date.yyyyMmDd},
+        queryParameters: {
+          ApiEndpoints.dateStart: date.yyyyMmDd,
+          ApiEndpoints.dateStop: date.yyyyMmDd,
+          ApiEndpoints.timezone: 'Asia/Kolkata',
+        },
       );
       final response = MatchResponseModel.fromJson(result);
 
