@@ -176,16 +176,8 @@ class MatchesScreen extends StatelessWidget {
 }
 
 Widget _buildSliverContent(BuildContext context, FixturesState state, bool isLiveEnabled) {
-  if (state is FixturesLoading) {
-    return SliverList.separated(
-      itemCount: 4,
-      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
-      itemBuilder: (_, _) => const MatchAccordionShimmer(),
-    );
-  }
-
-  if (state is FixturesFetched) {
-    final matches = isLiveEnabled
+  List<MatchByTournamentEntity> getList(FixturesFetched state) {
+    return isLiveEnabled
         ? state.matches
               .map((tournament) {
                 final liveMatches = tournament.matches.where((match) => match.isLive).toList();
@@ -201,6 +193,18 @@ Widget _buildSliverContent(BuildContext context, FixturesState state, bool isLiv
               .whereType<MatchByTournamentEntity>()
               .toList()
         : state.matches;
+  }
+
+  if (state is FixturesLoading) {
+    return SliverList.separated(
+      itemCount: 4,
+      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+      itemBuilder: (_, _) => const MatchAccordionShimmer(),
+    );
+  }
+
+  if (state is FixturesFetched) {
+    final matches = getList(state);
 
     if (state.matches.isEmpty) {
       return SliverFillRemaining(hasScrollBody: false, child: NoFixturesWidget());
