@@ -1,3 +1,4 @@
+import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
@@ -13,34 +14,36 @@ class MatchAccordionShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return Shimmer.fromColors(
-      baseColor: colors.surfaceElevated,
-      highlightColor: colors.surfaceDefault,
-      child: Container(
-        decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.md)),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Header Mirror
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
-              color: colors.surfaceElevated,
+    return Container(
+      decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.lg)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
+            color: colors.surfaceElevated,
+            child: Shimmer.fromColors(
+              baseColor: colors.surfaceDefault,
+              highlightColor: colors.surfaceElevated,
               child: Row(
                 children: [
-                  _shimmerBox(width: 110, height: 16),
+                  _shimmerPill(width: 130, height: 16),
                   SizedBox(width: AppSpacing.sm),
-                  _shimmerBox(width: 80, height: 12),
+                  _shimmerPill(width: 76, height: 16),
+                  SizedBox(width: AppSpacing.sm),
+                  _shimmerPill(width: 44, height: 16, radius: 4),
                   const Spacer(),
-                  _shimmerBox(width: 14, height: 12), // Match count placeholder
-                  SizedBox(width: AppSpacing.xs),
-                  _shimmerCircle(18), // Chevron placeholder
+                  Icon(AppIcons.chevronDownRounded, color: Colors.white, size: 20),
                 ],
               ),
             ),
+          ),
 
-            // Item Rows
-            ListView.separated(
+          Shimmer.fromColors(
+            baseColor: colors.surfaceElevated,
+            highlightColor: colors.surfaceDefault,
+            child: ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: EdgeInsets.zero,
@@ -48,17 +51,17 @@ class MatchAccordionShimmer extends StatelessWidget {
               separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: colors.surfaceElevated),
               itemBuilder: (_, _) => const _MatchItemRowShimmer(),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  static Widget _shimmerBox({double? width, required double height, double radius = 4}) {
+  static Widget _shimmerPill({double? width, required double height, double? radius}) {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(radius)),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(radius ?? height / 2)),
     );
   }
 
@@ -81,57 +84,47 @@ class _MatchItemRowShimmer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Match Status & Location Sub-header
           Row(
             children: [
-              MatchAccordionShimmer._shimmerBox(width: 80, height: 11),
+              MatchAccordionShimmer._shimmerPill(width: 72, height: 10),
               const Spacer(),
-              MatchAccordionShimmer._shimmerBox(width: 100, height: 11),
+              MatchAccordionShimmer._shimmerPill(width: 96, height: 10),
             ],
           ),
-          SizedBox(height: AppSpacing.s10),
-
-          // Player A Row
-          const _PlayerRowShimmer(),
+          SizedBox(height: AppSpacing.s12),
+          const _PlayerScoreRowShimmer(nameWidth: 130),
           SizedBox(height: AppSpacing.sm),
-
-          // Player B Row
-          const _PlayerRowShimmer(),
+          const _PlayerScoreRowShimmer(nameWidth: 105),
         ],
       ),
     );
   }
 }
 
-class _PlayerRowShimmer extends StatelessWidget {
-  const _PlayerRowShimmer();
+class _PlayerScoreRowShimmer extends StatelessWidget {
+  const _PlayerScoreRowShimmer({required this.nameWidth});
+
+  final double nameWidth;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // Left Column: Player Avatar + Name/Rank
-        Expanded(
-          child: Row(
-            children: [
-              MatchAccordionShimmer._shimmerCircle(AppSpacing.lg),
-              SizedBox(width: AppSpacing.sm),
-              Expanded(child: MatchAccordionShimmer._shimmerBox(height: 14)),
-            ],
-          ),
-        ),
-
-        SizedBox(width: AppSpacing.md),
-
-        // Right Column: 3 Set Scores matching the AppSpacing.lg width
+        MatchAccordionShimmer._shimmerCircle(24),
+        SizedBox(width: AppSpacing.sm),
+        MatchAccordionShimmer._shimmerPill(width: nameWidth, height: 14),
+        const Spacer(),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: List.generate(
             3,
-            (_) => Container(
-              width: AppSpacing.lg,
-              alignment: Alignment.centerRight,
-              child: MatchAccordionShimmer._shimmerBox(width: 12, height: 14, radius: 2),
+            (_) => Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: Container(
+                width: 22,
+                height: 20,
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(5)),
+              ),
             ),
           ),
         ),
