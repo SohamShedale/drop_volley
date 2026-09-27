@@ -9,6 +9,7 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
+import 'package:drop_volley/core/extensions/tennis_score_superscript_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
@@ -140,7 +141,7 @@ class _MatchItemRow extends StatelessWidget {
   final VoidCallback? onTap;
 
   ({String status, Color statusColor}) _resolveStatus(AppLocalizations locale, AppColors colors) {
-    final hasEventStatus = data.eventStatus.isNotEmpty;
+    final hasEventStatus = data.eventStatus.isNotEmpty && data.eventStatus.length > 1;
 
     if (data.isLive) {
       final livePrefix = locale.live.toUpperCase();
@@ -207,6 +208,12 @@ class _PlayerScoreRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isWinner = player.isWinner;
+    final textColor = (isWinner == null)
+        ? colors.contentPrimary
+        : (!isWinner)
+        ? colors.contentMuted
+        : colors.contentPrimary;
 
     return Row(
       children: [
@@ -230,7 +237,14 @@ class _PlayerScoreRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   '${player.name}${player.rank != null ? ' [${player.rank}]' : ''}',
-                  style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                  style: AppFontStyle.bodyMedium.copyWith(
+                    color: textColor,
+                    decoration: (isWinner == null)
+                        ? TextDecoration.none
+                        : (!isWinner)
+                        ? TextDecoration.lineThrough
+                        : TextDecoration.none,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -242,16 +256,12 @@ class _PlayerScoreRow extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: player.scores.map((score) {
-              final isCurrentLiveSet = score.contains('*');
-
               return Container(
                 width: AppSpacing.lg,
                 alignment: Alignment.centerRight,
                 child: Text(
-                  score,
-                  style: AppFontStyle.scoreNumeric.copyWith(
-                    color: isCurrentLiveSet ? colors.primary : colors.contentMuted,
-                  ),
+                  score.toTieBreakScore(),
+                  style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentMuted),
                 ),
               );
             }).toList(),
