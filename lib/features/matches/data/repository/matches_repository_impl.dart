@@ -49,6 +49,10 @@ class MatchesRepositoryImpl implements MatchesRepository {
         response = remote;
       }
 
+      if (response.result.isEmpty) {
+        return [];
+      }
+
       return _groupFixtures(response);
     });
   }

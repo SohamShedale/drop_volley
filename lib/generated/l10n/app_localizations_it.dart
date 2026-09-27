@@ -207,4 +207,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get finished => 'Finished';
+
+  @override
+  String get noMatchesTitle => 'No Matches Scheduled';
+
+  @override
+  String get noMatchesDescription =>
+      'There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.';
+
+  @override
+  String get followPlayersAndTours => 'Follow Players & Tours';
+
+  @override
+  String get browseRankings => 'Browse ATP/WTA Rankings';
 }

@@ -76,5 +76,9 @@
     "yesterday": "Yesterday",
     "tomorrow": "Tomorrow",
     "live": "Live",
-    "finished": "Finished"
+    "finished": "Finished",
+    "noMatchesTitle": "No Matches Scheduled",
+    "noMatchesDescription": "There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.",
+    "followPlayersAndTours": "Follow Players & Tours",
+    "browseRankings": "Browse ATP/WTA Rankings"
 }

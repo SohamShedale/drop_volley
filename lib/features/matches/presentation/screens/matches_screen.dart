@@ -20,6 +20,7 @@ import 'package:drop_volley/features/matches/presentation/widgets/horizontal_dat
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion_shimmer.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/no_fixtures_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -202,16 +203,7 @@ Widget _buildSliverContent(BuildContext context, FixturesState state, bool isLiv
         : state.matches;
 
     if (state.matches.isEmpty) {
-      return SliverFillRemaining(
-        hasScrollBody: false,
-        child: Center(
-          child: Text(
-            // TODO: change the widget
-            '',
-            style: AppFontStyle.bodyMedium.copyWith(color: context.colors.contentMuted),
-          ),
-        ),
-      );
+      return SliverFillRemaining(hasScrollBody: false, child: NoFixturesWidget());
     }
 
     return SliverList.separated(

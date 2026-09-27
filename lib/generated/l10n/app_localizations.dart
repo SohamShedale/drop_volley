@@ -473,6 +473,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finished'**
   String get finished;
+
+  /// No description provided for @noMatchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Matches Scheduled'**
+  String get noMatchesTitle;
+
+  /// No description provided for @noMatchesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.'**
+  String get noMatchesDescription;
+
+  /// No description provided for @followPlayersAndTours.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Players & Tours'**
+  String get followPlayersAndTours;
+
+  /// No description provided for @browseRankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse ATP/WTA Rankings'**
+  String get browseRankings;
 }
 
 class _AppLocalizationsDelegate

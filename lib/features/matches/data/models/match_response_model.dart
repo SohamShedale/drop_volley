@@ -5,11 +5,11 @@ part 'match_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class MatchResponseModel {
-  const MatchResponseModel({required this.success, required this.result});
+  const MatchResponseModel({required this.success, this.result = const []});
 
   @JsonKey(name: 'success')
   final int success;
-  @JsonKey(name: 'result')
+  @JsonKey(name: 'result', defaultValue: <MatchModel>[])
   final List<MatchModel> result;
 
   factory MatchResponseModel.fromJson(Map<String, dynamic> json) => _$MatchResponseModelFromJson(json);

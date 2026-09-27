@@ -2,6 +2,7 @@ import 'package:drop_volley/app/app_shell_scaffold.dart';
 import 'package:drop_volley/app/router/app_page.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/go_router_refresh_notifier.dart';
+import 'package:drop_volley/app/router/navigation_shell_scope.dart';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
@@ -88,7 +89,10 @@ final class AppRouter {
 
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
-            return AppShellScaffold(navigationShell: navigationShell);
+            return NavigationShellScope(
+              navigationShell: navigationShell,
+              child: AppShellScaffold(navigationShell: navigationShell),
+            );
           },
           branches: [
             /// [Matches] tab

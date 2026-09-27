@@ -9,9 +9,11 @@ part of 'match_response_model.dart';
 MatchResponseModel _$MatchResponseModelFromJson(Map<String, dynamic> json) =>
     MatchResponseModel(
       success: (json['success'] as num).toInt(),
-      result: (json['result'] as List<dynamic>)
-          .map((e) => MatchModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      result:
+          (json['result'] as List<dynamic>?)
+              ?.map((e) => MatchModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
     );
 
 Map<String, dynamic> _$MatchResponseModelToJson(MatchResponseModel instance) =>
