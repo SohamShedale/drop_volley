@@ -10,6 +10,7 @@ import 'package:drop_volley/features/matches/domain/repositories/matches_reposit
 import 'package:drop_volley/features/matches/domain/usecases/fetch_fixtures_usecase.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 void registerMatchesDependencies(GetIt getIt) {
@@ -29,5 +30,6 @@ void registerMatchesDependencies(GetIt getIt) {
     ..registerFactory<DateSelectionBloc>(() => DateSelectionBloc())
     ..registerFactory<FixturesBloc>(
       () => FixturesBloc(getIt<FetchFixturesUsecase>())..add(FetchFixtures(dateTime: DateTime.now())),
-    );
+    )
+    ..registerFactory<LiveCubit>(() => LiveCubit());
 }

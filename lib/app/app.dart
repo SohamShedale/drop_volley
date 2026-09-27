@@ -7,6 +7,7 @@ import 'package:drop_volley/core/settings/settings_state.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -15,13 +16,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class App extends StatefulWidget {
-  const App({super.key, this.authBloc, this.settingsCubit, this.router, this.dateSelectionBloc, this.fixturesBloc});
+  const App({
+    super.key,
+    this.authBloc,
+    this.settingsCubit,
+    this.router,
+    this.dateSelectionBloc,
+    this.fixturesBloc,
+    this.liveCubit,
+  });
 
   final GoRouter? router;
   final AuthBloc? authBloc;
   final SettingsCubit? settingsCubit;
   final DateSelectionBloc? dateSelectionBloc;
   final FixturesBloc? fixturesBloc;
+  final LiveCubit? liveCubit;
 
   @override
   State<App> createState() => _AppState();
@@ -34,6 +44,7 @@ class _AppState extends State<App> {
   late final DateSelectionBloc _dateSelectionBloc;
   late final FixturesBloc _fixturesBloc;
   late final bool _ownsRouter;
+  late final LiveCubit _liveCubit;
 
   @override
   void initState() {
@@ -42,6 +53,7 @@ class _AppState extends State<App> {
     _settingsCubit = widget.settingsCubit ?? getIt<SettingsCubit>();
     _dateSelectionBloc = widget.dateSelectionBloc ?? getIt<DateSelectionBloc>();
     _fixturesBloc = widget.fixturesBloc ?? getIt<FixturesBloc>();
+    _liveCubit = widget.liveCubit ?? getIt<LiveCubit>();
 
     final injectedRouter = widget.router;
     if (injectedRouter != null) {
@@ -69,6 +81,7 @@ class _AppState extends State<App> {
         BlocProvider<AuthBloc>.value(value: _authBloc),
         BlocProvider<DateSelectionBloc>.value(value: _dateSelectionBloc),
         BlocProvider<FixturesBloc>.value(value: _fixturesBloc),
+        BlocProvider<LiveCubit>.value(value: _liveCubit),
       ],
       child: ScreenUtilInit(
         designSize: const Size(393, 852),

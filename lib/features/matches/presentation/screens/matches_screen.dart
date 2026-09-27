@@ -12,8 +12,10 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';
@@ -130,14 +132,18 @@ class MatchesScreen extends StatelessWidget {
                   onRefresh: () => _handleRefresh(context),
                   child: BlocBuilder<FixturesBloc, FixturesState>(
                     builder: (context, state) {
-                      return CustomScrollView(
-                        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-                        slivers: [
-                          SliverPadding(
-                            padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
-                            sliver: _buildSliverContent(context, state),
-                          ),
-                        ],
+                      return BlocBuilder<LiveCubit, LiveState>(
+                        builder: (context, liveState) {
+                          return CustomScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                            slivers: [
+                              SliverPadding(
+                                padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
+                                sliver: _buildSliverContent(context, state, liveState.isLive),
+                              ),
+                            ],
+                          );
+                        },
                       );
                     },
                   ),
@@ -168,7 +174,7 @@ class MatchesScreen extends StatelessWidget {
   }
 }
 
-Widget _buildSliverContent(BuildContext context, FixturesState state) {
+Widget _buildSliverContent(BuildContext context, FixturesState state, bool isLiveEnabled) {
   if (state is FixturesLoading) {
     return SliverList.separated(
       itemCount: 4,
@@ -178,6 +184,23 @@ Widget _buildSliverContent(BuildContext context, FixturesState state) {
   }
 
   if (state is FixturesFetched) {
+    final matches = isLiveEnabled
+        ? state.matches
+              .map((tournament) {
+                final liveMatches = tournament.matches.where((match) => match.isLive).toList();
+                if (liveMatches.isEmpty) return null;
+
+                return MatchByTournamentEntity(
+                  tournamentId: tournament.tournamentId,
+                  tournamentName: tournament.tournamentName,
+                  tournamentType: tournament.tournamentType,
+                  matches: liveMatches,
+                );
+              })
+              .whereType<MatchByTournamentEntity>()
+              .toList()
+        : state.matches;
+
     if (state.matches.isEmpty) {
       return SliverFillRemaining(
         hasScrollBody: false,
@@ -192,10 +215,10 @@ Widget _buildSliverContent(BuildContext context, FixturesState state) {
     }
 
     return SliverList.separated(
-      itemCount: state.matches.length,
+      itemCount: matches.length,
       separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
       itemBuilder: (context, index) {
-        return MatchAccordion(matchByTournament: state.matches[index], initiallyExpanded: true);
+        return MatchAccordion(matchByTournament: matches[index], initiallyExpanded: true);
       },
     );
   }
