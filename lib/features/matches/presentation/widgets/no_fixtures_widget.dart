@@ -1,5 +1,6 @@
 import 'package:drop_volley/app/router/navigation_shell_scope.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
@@ -30,6 +31,7 @@ class NoFixturesWidget extends StatelessWidget {
 
           AppButton(
             onTap: () => NavigationShellScope.of(context).goBranch(2),
+            icon: Icon(AppIcons.personAddOutline, color: colors.onPrimary),
             text: locale.followPlayersAndTours,
             backgroundColor: colors.primary,
             textStyle: AppFontStyle.bodyRegular.copyWith(color: colors.onPrimary),

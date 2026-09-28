@@ -21,6 +21,7 @@ import 'package:drop_volley/features/matches/presentation/widgets/live_indicator
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_accordion_shimmer.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/no_fixtures_widget.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/unable_to_load.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -219,5 +220,5 @@ Widget _buildSliverContent(BuildContext context, FixturesState state, bool isLiv
     );
   }
 
-  return const SliverToBoxAdapter(child: SizedBox.shrink());
+  return const SliverFillRemaining(child: UnableToLoad());
 }

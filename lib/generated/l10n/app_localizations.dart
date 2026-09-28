@@ -497,6 +497,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse ATP/WTA Rankings'**
   String get browseRankings;
+
+  /// No description provided for @unableToLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to Load Matches'**
+  String get unableToLoadTitle;
+
+  /// No description provided for @unableToLoadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t connect to the server to fetch match results. Please check your network connection and try again.'**
+  String get unableToLoadMessage;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get tryAgain;
 }
 
 class _AppLocalizationsDelegate

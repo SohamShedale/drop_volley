@@ -220,4 +220,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get browseRankings => 'Browse ATP/WTA Rankings';
+
+  @override
+  String get unableToLoadTitle => 'Unable to Load Matches';
+
+  @override
+  String get unableToLoadMessage =>
+      'We couldn\'t connect to the server to fetch match results. Please check your network connection and try again.';
+
+  @override
+  String get tryAgain => 'Try Again';
 }
