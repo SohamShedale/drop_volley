@@ -4,4 +4,10 @@ import 'package:drop_volley/features/matches/domain/entities/match_by_tournament
 
 abstract interface class MatchesRepository {
   Future<Result<List<MatchByTournamentEntity>, Failure>> fetchFixturesByDate(DateTime date);
+
+  Stream<List<MatchByTournamentEntity>> watchLiveFixtures();
+
+  Future<void> connectLiveMatches({String? tournamentKey, String? matchKey, String? playerKey});
+
+  Future<void> disconnectLiveMatches();
 }

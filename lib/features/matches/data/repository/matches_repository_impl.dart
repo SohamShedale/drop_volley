@@ -4,17 +4,24 @@ import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/core/network/safe_call.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_local_datasource.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_remote_datasource.dart';
+import 'package:drop_volley/features/matches/data/mapper/match_response_group_mapper.dart';
 import 'package:drop_volley/features/matches/data/mapper/match_response_model_mapper.dart';
 import 'package:drop_volley/features/matches/data/models/match_model.dart';
 import 'package:drop_volley/features/matches/data/models/match_response_model.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
+import 'package:drop_volley/features/matches/domain/repositories/live_matches_repository.dart';
 import 'package:drop_volley/features/matches/domain/repositories/matches_repository.dart';
 
 class MatchesRepositoryImpl implements MatchesRepository {
-  const MatchesRepositoryImpl(this._remoteDatasource, this._localDatasource);
+  const MatchesRepositoryImpl({
+    required this._remoteDatasource,
+    required this._localDatasource,
+    required this._liveMatchesRepository,
+  });
 
   final MatchesRemoteDatasource _remoteDatasource;
   final MatchesLocalDatasource _localDatasource;
+  final LiveMatchesRepository _liveMatchesRepository;
 
   @override
   Future<Result<List<MatchByTournamentEntity>, Failure>> fetchFixturesByDate(DateTime date) {
@@ -53,8 +60,24 @@ class MatchesRepositoryImpl implements MatchesRepository {
         return [];
       }
 
-      return _groupFixtures(response);
+      // return _groupFixtures(response);
+      return response.toTournamentEntities();
     });
+  }
+
+  @override
+  Stream<List<MatchByTournamentEntity>> watchLiveFixtures() {
+    return _liveMatchesRepository.stream;
+  }
+
+  @override
+  Future<void> connectLiveMatches({String? tournamentKey, String? matchKey, String? playerKey}) {
+    return _liveMatchesRepository.connect(tournamentKey: tournamentKey, matchKey: matchKey, playerKey: playerKey);
+  }
+
+  @override
+  Future<void> disconnectLiveMatches() {
+    return _liveMatchesRepository.disconnect();
   }
 
   List<MatchByTournamentEntity> _groupFixtures(MatchResponseModel response) {

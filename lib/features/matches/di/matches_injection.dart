@@ -1,11 +1,16 @@
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/network/api_client.dart';
+import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/storage/app_hive_storage.dart';
+import 'package:drop_volley/features/matches/data/datasource/live_matches_datasource.dart';
+import 'package:drop_volley/features/matches/data/datasource/live_matches_datasource_impl.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_local_datasource.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_local_datasource_impl.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_remote_datasource.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_remote_datasource_impl.dart';
+import 'package:drop_volley/features/matches/data/repository/live_matches_repository_impl.dart';
 import 'package:drop_volley/features/matches/data/repository/matches_repository_impl.dart';
+import 'package:drop_volley/features/matches/domain/repositories/live_matches_repository.dart';
 import 'package:drop_volley/features/matches/domain/repositories/matches_repository.dart';
 import 'package:drop_volley/features/matches/domain/usecases/fetch_fixtures_usecase.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
@@ -20,9 +25,19 @@ void registerMatchesDependencies(GetIt getIt) {
       () => MatchesRemoteDatasourceImpl(apiClient: getIt<ApiClient>(), logger: getIt<AppLogger>()),
     )
     ..registerLazySingleton<MatchesLocalDatasource>(() => MatchesLocalDatasourceImpl(getIt<AppHiveStorage>()))
+    ..registerLazySingleton<LiveMatchesDatasource>(
+      () => LiveMatchesDatasourceImpl(logger: getIt<AppLogger>(), remoteConfigService: getIt<RemoteConfigService>()),
+    )
     // Repositories
+    ..registerLazySingleton<LiveMatchesRepository>(
+      () => LiveMatchesRepositoryImpl(datasource: getIt<LiveMatchesDatasource>()),
+    )
     ..registerLazySingleton<MatchesRepository>(
-      () => MatchesRepositoryImpl(getIt<MatchesRemoteDatasource>(), getIt<MatchesLocalDatasource>()),
+      () => MatchesRepositoryImpl(
+        remoteDatasource: getIt<MatchesRemoteDatasource>(),
+        localDatasource: getIt<MatchesLocalDatasource>(),
+        liveMatchesRepository: getIt<LiveMatchesRepository>(),
+      ),
     )
     // Usecase
     ..registerLazySingleton<FetchFixturesUsecase>(() => FetchFixturesUsecase(getIt<MatchesRepository>()))
