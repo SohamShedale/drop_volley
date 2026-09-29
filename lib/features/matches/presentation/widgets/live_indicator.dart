@@ -1,8 +1,10 @@
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,6 +16,12 @@ class LiveIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
+        final dateSelectionBloc = context.read<DateSelectionBloc>();
+        final isToday = dateSelectionBloc.state.selectedDate == DateTime.now().dateOnly;
+        if (!isToday) {
+          dateSelectionBloc.add(TodayPressed());
+        }
+
         final liveStatus = context.read<LiveCubit>().state.isLive;
         context.read<LiveCubit>().setLiveStatus(!liveStatus);
       },

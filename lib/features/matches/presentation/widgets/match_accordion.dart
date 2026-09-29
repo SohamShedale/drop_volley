@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
+import 'package:drop_volley/core/design_system/app_font_size.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
@@ -207,6 +208,9 @@ class _PlayerScoreRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final setScoreWidth = AppSpacing.s20;
+    final gameScoreWidth = AppSpacing.s36;
+
     final colors = context.colors;
     final isWinner = player.isWinner;
     final textColor = (isWinner == null)
@@ -220,7 +224,6 @@ class _PlayerScoreRow extends StatelessWidget {
         Expanded(
           child: Row(
             children: [
-              // TODO: change this as per playe photo or placeholder image
               Container(
                 width: AppSpacing.lg,
                 height: AppSpacing.lg,
@@ -233,6 +236,12 @@ class _PlayerScoreRow extends StatelessWidget {
                 ),
               ),
               SizedBox(width: AppSpacing.sm),
+
+              if (player.isServing)
+                Text(
+                  '*',
+                  style: AppFontStyle.scoreNumeric.copyWith(color: colors.primary, fontSize: AppFontSize.xl),
+                ),
 
               Expanded(
                 child: Text(
@@ -255,16 +264,30 @@ class _PlayerScoreRow extends StatelessWidget {
         if (player.scores.isNotEmpty)
           Row(
             mainAxisSize: MainAxisSize.min,
-            children: player.scores.map((score) {
-              return Container(
-                width: AppSpacing.lg,
-                alignment: Alignment.centerRight,
-                child: Text(
-                  score.toTieBreakScore(),
-                  style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentMuted),
+            children: [
+              ...player.scores.map((score) {
+                return Container(
+                  width: setScoreWidth,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    score.toTieBreakScore(),
+                    style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentMuted),
+                  ),
+                );
+              }),
+
+              if (player.currentGameScore != null)
+                SizedBox(
+                  width: gameScoreWidth,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      '(${player.currentGameScore})',
+                      style: AppFontStyle.timerNumeric.copyWith(color: colors.primary),
+                    ),
+                  ),
                 ),
-              );
-            }).toList(),
+            ],
           ),
       ],
     );

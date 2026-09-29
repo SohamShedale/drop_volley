@@ -7,6 +7,7 @@ import 'package:drop_volley/features/matches/domain/entities/player_entity.dart'
 extension MatchModelMapper on MatchModel {
   MatchEntity toEntity() {
     final (isScheduled, scheduledTime) = getScheduledStatus;
+    final (gameScoreA, gameScoreB) = currentGameScores;
 
     return MatchEntity(
       tournamentId: tournamentKey,
@@ -21,6 +22,7 @@ extension MatchModelMapper on MatchModel {
         name: eventFirstPlayer,
         photoUrl: eventFirstPlayerLogo,
         scores: scores.map((e) => e.scoreFirst).toList(),
+        currentGameScore: getLiveStatus ? gameScoreA : null,
         isServing: eventServe == 'First Player',
         isWinner: (eventWinner == null) ? null : (eventWinner == 'First Player'),
       ),
@@ -29,6 +31,7 @@ extension MatchModelMapper on MatchModel {
         name: eventSecondPlayer,
         photoUrl: eventSecondPlayerLogo,
         scores: scores.map((e) => e.scoreSecond).toList(),
+        currentGameScore: getLiveStatus ? gameScoreB : null,
         isServing: eventServe == 'Second Player',
         isWinner: (eventWinner == null) ? null : (eventWinner == 'Second Player'),
       ),
@@ -49,5 +52,19 @@ extension MatchModelMapper on MatchModel {
       return (true, eventTime);
     }
     return (false, null);
+  }
+
+  (String?, String?) get currentGameScores {
+    if (eventGameResult.isEmpty) {
+      return (null, null);
+    }
+
+    final values = eventGameResult.split(' - ');
+
+    if (values.length != 2) {
+      return (null, null);
+    }
+
+    return (values[0], values[1]);
   }
 }

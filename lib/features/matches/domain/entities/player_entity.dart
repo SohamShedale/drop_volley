@@ -7,6 +7,7 @@ class PlayerEntity extends Equatable {
     required this.name,
     this.rank,
     this.scores = const [],
+    this.currentGameScore,
     this.isServing = false,
     this.isWinner,
   });
@@ -16,6 +17,7 @@ class PlayerEntity extends Equatable {
   final String name;
   final int? rank;
   final List<String> scores;
+  final String? currentGameScore;
   final bool isServing;
   final bool? isWinner;
 

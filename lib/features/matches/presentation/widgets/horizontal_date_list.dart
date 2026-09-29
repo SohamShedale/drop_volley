@@ -4,6 +4,7 @@ import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -124,7 +125,12 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
                   shape: StadiumBorder(),
                   child: InkWell(
                     customBorder: const StadiumBorder(),
-                    onTap: () => context.read<DateSelectionBloc>().add(DateSelected(date)),
+                    onTap: () {
+                      final liveStatus = context.read<LiveCubit>().state.isLive;
+                      if (liveStatus) context.read<LiveCubit>().setLiveStatus(false);
+
+                      context.read<DateSelectionBloc>().add(DateSelected(date));
+                    },
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                       child: Center(
