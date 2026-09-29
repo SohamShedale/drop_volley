@@ -15,3 +15,20 @@ final class FetchFixtures extends FixturesEvent {
   @override
   List<Object> get props => [dateTime];
 }
+
+final class _LiveFixturesUpdated extends FixturesEvent {
+  const _LiveFixturesUpdated(this.matches);
+
+  final List<MatchByTournamentEntity> matches;
+
+  @override
+  List<Object> get props => [matches];
+}
+
+final class ResumeLiveUpdates extends FixturesEvent {
+  const ResumeLiveUpdates();
+}
+
+final class PauseLiveUpdates extends FixturesEvent {
+  const PauseLiveUpdates();
+}

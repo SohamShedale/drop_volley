@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 
 class MatchEntity extends Equatable {
   const MatchEntity({
+    required this.tournamentId,
     required this.matchId,
     this.isLive = false,
     required this.eventStatus,
@@ -17,6 +18,7 @@ class MatchEntity extends Equatable {
     this.statistics = const [],
   });
 
+  final int tournamentId;
   final int matchId;
   final bool isLive;
   final String eventStatus;

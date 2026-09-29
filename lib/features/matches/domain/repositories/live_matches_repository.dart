@@ -9,5 +9,7 @@ abstract interface class LiveMatchesRepository {
 
   Future<void> disconnect();
 
+  void seedFixtures(List<MatchByTournamentEntity> fixtures);
+
   Future<void> dispose();
 }

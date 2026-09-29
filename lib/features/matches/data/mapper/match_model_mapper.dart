@@ -9,6 +9,7 @@ extension MatchModelMapper on MatchModel {
     final (isScheduled, scheduledTime) = getScheduledStatus;
 
     return MatchEntity(
+      tournamentId: tournamentKey,
       matchId: eventKey,
       isLive: getLiveStatus,
       eventStatus: eventStatus,

@@ -10,7 +10,7 @@ extension PointByPointModelMapper on PointByPointModel {
       playerServed: playerServed,
       serveWinner: serveWinner,
       score: score,
-      points: points.map((point) => point.toEntity()).toList(),
+      points: points?.map((point) => point.toEntity()).toList() ?? [],
     );
   }
 }

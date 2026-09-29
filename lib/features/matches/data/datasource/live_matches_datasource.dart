@@ -1,7 +1,7 @@
-import 'package:drop_volley/features/matches/data/models/match_response_model.dart';
+import 'package:drop_volley/features/matches/data/models/match_model.dart';
 
 abstract interface class LiveMatchesDatasource {
-  Stream<MatchResponseModel> get stream;
+  Stream<MatchModel> get stream;
 
   Future<void> connect({String? tournamentKey, String? matchKey, String? playerKey});
 

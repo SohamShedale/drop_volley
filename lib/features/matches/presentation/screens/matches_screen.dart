@@ -25,8 +25,47 @@ import 'package:drop_volley/features/matches/presentation/widgets/unable_to_load
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class MatchesScreen extends StatelessWidget {
+class MatchesScreen extends StatefulWidget {
   const MatchesScreen({super.key});
+
+  @override
+  State<MatchesScreen> createState() => _MatchesScreenState();
+}
+
+class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final bloc = context.read<FixturesBloc>();
+
+    switch (state) {
+      case AppLifecycleState.resumed:
+        bloc.add(const ResumeLiveUpdates());
+        break;
+
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        bloc.add(const PauseLiveUpdates());
+        break;
+
+      case AppLifecycleState.inactive:
+        break;
+    }
+
+    super.didChangeAppLifecycleState(state);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   Future<void> _openCalendarPicker(BuildContext context) async {
     final bloc = context.read<DateSelectionBloc>();

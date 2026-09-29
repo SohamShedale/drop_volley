@@ -5,7 +5,7 @@ import 'package:drop_volley/core/constants/remote_config_keys.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/features/matches/data/datasource/live_matches_datasource.dart';
-import 'package:drop_volley/features/matches/data/models/match_response_model.dart';
+import 'package:drop_volley/features/matches/data/models/match_model.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
@@ -16,18 +16,27 @@ class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
 
   WebSocketChannel? _channel;
   bool _isConnected = false;
-  final StreamController<MatchResponseModel> _controller = .broadcast();
+  final StreamController<MatchModel> _controller = .broadcast();
   StreamSubscription<Object?>? _subscription;
 
+  Timer? _reconnectTimer;
+  bool _manualDisconnect = false;
+
+  static const _reconnectDelay = Duration(seconds: 5);
+
   @override
-  Stream<MatchResponseModel> get stream => _controller.stream;
+  Stream<MatchModel> get stream => _controller.stream;
 
   @override
   bool get isConnected => _isConnected;
 
   @override
   Future<void> connect({String? tournamentKey, String? matchKey, String? playerKey}) async {
-    if (isConnected) return;
+    if (_isConnected || _channel != null) {
+      return;
+    }
+
+    _manualDisconnect = false;
 
     final uri = Uri(
       scheme: 'wss',
@@ -44,14 +53,20 @@ class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
 
     try {
       _channel = WebSocketChannel.connect(uri);
-      _isConnected = true;
 
       _subscription = _channel!.stream.listen(
         (event) {
           try {
-            final json = jsonDecode(event as String) as Map<String, dynamic>;
-            final response = MatchResponseModel.fromJson(json);
-            _controller.add(response);
+            final List<dynamic> json = jsonDecode(event as String) as List<dynamic>;
+
+            if (json.isEmpty) {
+              return;
+            }
+
+            for (final item in json) {
+              final match = MatchModel.fromJson(item as Map<String, dynamic>);
+              _controller.add(match);
+            }
           } catch (e, s) {
             _logger.error('Failed to parse websocket message', error: e, stackTrace: s);
           }
@@ -62,12 +77,27 @@ class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
           _subscription = null;
           _channel = null;
           _isConnected = false;
+
+          if (_manualDisconnect) {
+            _scheduleReconnect(tournamentKey: tournamentKey, matchKey: matchKey, playerKey: playerKey);
+          }
         },
         onError: (Object error, StackTrace stackTrace) {
           _logger.error('WebSocket error.', error: error, stackTrace: stackTrace);
+
+          _subscription = null;
+          _channel = null;
+          _isConnected = false;
+
+          if (!_manualDisconnect) {
+            _scheduleReconnect(tournamentKey: tournamentKey, matchKey: matchKey, playerKey: playerKey);
+          }
         },
         cancelOnError: false,
       );
+
+      _isConnected = true;
+
       _logger.info('Live websocket connected.');
     } catch (e, s) {
       _logger.error('Failed to connect websocket', error: e, stackTrace: s);
@@ -77,6 +107,10 @@ class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
 
   @override
   Future<void> disconnect() async {
+    _manualDisconnect = true;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+
     await _subscription?.cancel();
     _subscription = null;
 
@@ -89,5 +123,14 @@ class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
   Future<void> dispose() async {
     await disconnect();
     await _controller.close();
+    _reconnectTimer?.cancel();
+  }
+
+  void _scheduleReconnect({String? tournamentKey, String? matchKey, String? playerKey}) {
+    _reconnectTimer?.cancel();
+
+    _reconnectTimer = Timer(_reconnectDelay, () async {
+      await connect(tournamentKey: tournamentKey, matchKey: matchKey, playerKey: playerKey);
+    });
   }
 }

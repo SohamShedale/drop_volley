@@ -14,8 +14,8 @@ PointByPointModel _$PointByPointModelFromJson(Map<String, dynamic> json) =>
       serveWinner: json['serve_winner'] as String?,
       serveLost: json['serve_lost'] as String?,
       score: json['score'] as String?,
-      points: (json['points'] as List<dynamic>)
-          .map((e) => PointModel.fromJson(e as Map<String, dynamic>))
+      points: (json['points'] as List<dynamic>?)
+          ?.map((e) => PointModel.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
@@ -27,5 +27,5 @@ Map<String, dynamic> _$PointByPointModelToJson(PointByPointModel instance) =>
       'serve_winner': instance.serveWinner,
       'serve_lost': instance.serveLost,
       'score': instance.score,
-      'points': instance.points.map((e) => e.toJson()).toList(),
+      'points': instance.points?.map((e) => e.toJson()).toList(),
     };

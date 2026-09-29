@@ -9,5 +9,7 @@ abstract interface class MatchesRepository {
 
   Future<void> connectLiveMatches({String? tournamentKey, String? matchKey, String? playerKey});
 
+  void seedLiveFixtures(List<MatchByTournamentEntity> fixtures);
+
   Future<void> disconnectLiveMatches();
 }

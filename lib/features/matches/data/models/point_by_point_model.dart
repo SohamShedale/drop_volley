@@ -12,7 +12,7 @@ class PointByPointModel {
     required this.serveWinner,
     required this.serveLost,
     required this.score,
-    required this.points,
+    this.points,
   });
 
   @JsonKey(name: 'set_number')
@@ -28,7 +28,7 @@ class PointByPointModel {
   @JsonKey(name: 'score')
   final String? score;
   @JsonKey(name: 'points')
-  final List<PointModel> points;
+  final List<PointModel>? points;
 
   factory PointByPointModel.fromJson(Map<String, dynamic> json) => _$PointByPointModelFromJson(json);
 
