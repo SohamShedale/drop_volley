@@ -164,7 +164,7 @@ class _MatchItemRow extends StatelessWidget {
     final locale = context.locale;
 
     final (:status, :statusColor) = _resolveStatus(locale, colors);
-    final hasStage = data.stageLocation?.isNotEmpty ?? false;
+    final hasTournamentRound = data.tournamentRound?.isNotEmpty ?? false;
 
     return InkWell(
       onTap: onTap,
@@ -173,7 +173,7 @@ class _MatchItemRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (status.isNotEmpty || hasStage) ...[
+            if (status.isNotEmpty)
               Row(
                 children: [
                   Expanded(
@@ -185,12 +185,12 @@ class _MatchItemRow extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (hasStage)
-                    Text(data.stageLocation!, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+                  if (hasTournamentRound)
+                    Text(data.tournamentRound!, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
                 ],
               ),
-              SizedBox(height: AppSpacing.s10),
-            ],
+            SizedBox(height: AppSpacing.s10),
+
             _PlayerScoreRow(player: data.playerA),
             SizedBox(height: AppSpacing.sm),
             _PlayerScoreRow(player: data.playerB),

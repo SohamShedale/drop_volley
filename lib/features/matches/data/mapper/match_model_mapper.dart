@@ -16,7 +16,7 @@ extension MatchModelMapper on MatchModel {
       eventStatus: eventStatus,
       isScheduled: isScheduled,
       scheduledTime: scheduledTime,
-      stageLocation: tournamentRound,
+      tournamentRound: tournamentRoundStatus,
       playerA: PlayerEntity(
         playerId: firstPlayerKey,
         name: eventFirstPlayer,
@@ -66,5 +66,23 @@ extension MatchModelMapper on MatchModel {
     }
 
     return (values[0], values[1]);
+  }
+
+  String get tournamentRoundStatus {
+    if (eventQualification == 'true') return 'Qualification';
+
+    if (tournamentRound == null || tournamentRound!.isEmpty) return '';
+
+    final round = tournamentRound!.toLowerCase();
+
+    if (round.contains('1/64')) return 'Round of 128';
+    if (round.contains('1/32')) return 'Round of 64';
+    if (round.contains('1/16')) return 'Round of 32';
+    if (round.contains('1/8')) return 'Round of 16';
+    if (round.contains('quarter-finals')) return 'Quarter-finals';
+    if (round.contains('semi-finals')) return 'Semi-finals';
+    if (round.contains('Final')) return 'Final';
+
+    return '';
   }
 }
