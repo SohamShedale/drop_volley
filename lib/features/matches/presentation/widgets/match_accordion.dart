@@ -89,27 +89,37 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      widget.matchByTournament.tournamentName,
-                      style: AppFontStyle.bodyRegular.copyWith(color: colors.contentPrimary),
+                    // TODO: Add tour image.
+                    Column(
+                      spacing: AppSpacing.xs,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.matchByTournament.tournamentName,
+                          style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                        ),
+                        Text(
+                          widget.matchByTournament.tournamentType,
+                          style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
+                        ),
+                      ],
                     ),
-                    SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        widget.matchByTournament.tournamentType,
-                        style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
-                      ),
-                    ),
-                    if (!_isExpanded)
-                      Text(
-                        matches.length.toString(),
-                        style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary),
-                      ),
-                    AnimatedBuilder(
-                      animation: _rotateAnimation,
-                      builder: (context, child) => Transform.rotate(angle: _rotateAnimation.value, child: child),
-                      child: Icon(AppIcons.chevronDownRounded, color: colors.contentMuted),
+                    Row(
+                      spacing: AppSpacing.sm,
+                      children: [
+                        if (!_isExpanded)
+                          Text(
+                            matches.length.toString(),
+                            style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary),
+                          ),
+                        AnimatedBuilder(
+                          animation: _rotateAnimation,
+                          builder: (context, child) => Transform.rotate(angle: _rotateAnimation.value, child: child),
+                          child: Icon(AppIcons.chevronDownRounded, color: colors.contentMuted),
+                        ),
+                      ],
                     ),
                   ],
                 ),
