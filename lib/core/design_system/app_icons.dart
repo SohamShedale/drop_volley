@@ -20,4 +20,9 @@ final class AppIcons {
   static const IconData logout = Icons.logout_rounded;
   static const IconData deleteOutline = Icons.delete_forever_outlined;
   static const IconData chevronRightRounded = Icons.chevron_right_rounded;
+  static const IconData chevronDownRounded = Icons.keyboard_arrow_down_rounded;
+  static const IconData searchOutline = Icons.search_outlined;
+  static const IconData calendarMonthOutline = Icons.calendar_month_outlined;
+  static const IconData personAddOutline = Icons.person_add_outlined;
+  static const IconData refresh = Icons.refresh;
 }

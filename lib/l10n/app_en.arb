@@ -71,5 +71,17 @@
     "deleteAccountMessage": "This action is permanent and cannot be undone. All your followed tournaments, players, and personal data will be permanently erased.",
     "loggedInSuccessfully": "Logged in successfully",
     "loggedOutSuccessfully": "Logged out successfully",
-    "accountDeletedSuccessfully": "Account deleted successfully"
+    "accountDeletedSuccessfully": "Account deleted successfully",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "live": "Live",
+    "finished": "Finished",
+    "noMatchesTitle": "No Matches Scheduled",
+    "noMatchesDescription": "There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.",
+    "followPlayersAndTours": "Follow Players & Tours",
+    "browseRankings": "Browse ATP/WTA Rankings",
+    "unableToLoadTitle": "Unable to Load Matches",
+    "unableToLoadMessage": "We couldn't connect to the server to fetch match results. Please check your network connection and try again.",
+    "tryAgain": "Try Again"
 }

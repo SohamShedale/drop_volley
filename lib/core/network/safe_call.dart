@@ -1,5 +1,7 @@
+import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/errors/failure.dart';
+import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/network/result.dart';
 
 /// Wraps any asynchronous remote data source execution in centralized try-catch block.
@@ -30,7 +32,8 @@ Future<Result<T, Failure>> safeCall<T>(Future<T> Function() apiCall) async {
     return const Result.failure(SessionExpiredFailure());
   } on AppException {
     return const Result.failure(ServerFailure());
-  } catch (e) {
+  } catch (e, stackTrace) {
+    getIt<AppLogger>().debug('Error', error: e, stackTrace: stackTrace);
     return const Result.failure(UnexpectedFailure());
   }
 }

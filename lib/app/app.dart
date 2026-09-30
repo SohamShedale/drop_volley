@@ -5,6 +5,9 @@ import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/settings/settings_state.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -12,22 +15,76 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class App extends StatelessWidget {
-  const App({super.key, this.authBloc, this.settingsCubit, this.router});
+class App extends StatefulWidget {
+  const App({
+    super.key,
+    this.authBloc,
+    this.settingsCubit,
+    this.router,
+    this.dateSelectionBloc,
+    this.fixturesBloc,
+    this.liveCubit,
+  });
 
+  final GoRouter? router;
   final AuthBloc? authBloc;
   final SettingsCubit? settingsCubit;
-  final GoRouter? router;
+  final DateSelectionBloc? dateSelectionBloc;
+  final FixturesBloc? fixturesBloc;
+  final LiveCubit? liveCubit;
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final GoRouter _router;
+  late final AuthBloc _authBloc;
+  late final SettingsCubit _settingsCubit;
+  late final DateSelectionBloc _dateSelectionBloc;
+  late final FixturesBloc _fixturesBloc;
+  late final bool _ownsRouter;
+  late final LiveCubit _liveCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _authBloc = widget.authBloc ?? getIt<AuthBloc>();
+    _settingsCubit = widget.settingsCubit ?? getIt<SettingsCubit>();
+    _dateSelectionBloc = widget.dateSelectionBloc ?? getIt<DateSelectionBloc>();
+    _fixturesBloc = widget.fixturesBloc ?? getIt<FixturesBloc>();
+    _liveCubit = widget.liveCubit ?? getIt<LiveCubit>();
+
+    final injectedRouter = widget.router;
+    if (injectedRouter != null) {
+      _router = injectedRouter;
+      _ownsRouter = false;
+    } else {
+      _router = AppRouter.createRouter(authBloc: _authBloc, splashBloc: getIt<SplashBloc>());
+      _ownsRouter = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_ownsRouter) {
+      _router.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<SettingsCubit>(create: (_) => settingsCubit ?? getIt<SettingsCubit>()),
-        BlocProvider<AuthBloc>(create: (_) => authBloc ?? getIt<AuthBloc>()),
+        BlocProvider<SettingsCubit>.value(value: _settingsCubit),
+        BlocProvider<AuthBloc>.value(value: _authBloc),
+        BlocProvider<DateSelectionBloc>.value(value: _dateSelectionBloc),
+        BlocProvider<FixturesBloc>.value(value: _fixturesBloc),
+        BlocProvider<LiveCubit>.value(value: _liveCubit),
       ],
       child: ScreenUtilInit(
-        designSize: Size(393, 852),
+        designSize: const Size(393, 852),
         minTextAdapt: true,
         splitScreenMode: true,
         child: BlocBuilder<SettingsCubit, SettingsState>(
@@ -38,9 +95,7 @@ class App extends StatelessWidget {
               theme: AppTheme.light(),
               darkTheme: AppTheme.dark(),
               themeMode: settingsState.themeMode,
-              routerConfig:
-                  router ??
-                  AppRouter.createRouter(authBloc: authBloc ?? getIt<AuthBloc>(), splashBloc: getIt<SplashBloc>()),
+              routerConfig: _router,
               locale: settingsState.locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocale.supportedLocales,

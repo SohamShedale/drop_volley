@@ -4,6 +4,7 @@ import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/logger/logger_service.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/dio_client.dart';
+import 'package:drop_volley/core/network/interceptors/api_key_interceptor.dart';
 import 'package:drop_volley/core/network/interceptors/logging_interceptor.dart';
 import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
@@ -14,6 +15,7 @@ import 'package:drop_volley/core/storage/hive_storage_service.dart';
 import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
 import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:drop_volley/features/auth/di/auth_injection.dart';
+import 'package:drop_volley/features/matches/di/matches_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
@@ -31,13 +33,21 @@ Future<void> configureDependencies() async {
   await _registerCore();
   getIt.registerSingleton<SplashBloc>(SplashBloc());
   registerAuthDependencies(getIt);
+  registerMatchesDependencies(getIt);
 }
 
 Future<void> _registerCore() async {
   final SharedPreferences preferences = await SharedPreferences.getInstance();
 
+  final logger = LoggerService();
+  getIt.registerSingleton<AppLogger>(logger);
+
+  // Initialize Hive storage upfront
+  final hiveService = HiveStorageService(logger: logger);
+  await hiveService.init();
+
   getIt
-    ..registerLazySingleton<AppLogger>(LoggerService.new)
+    ..registerSingleton<AppHiveStorage>(hiveService)
     ..registerLazySingleton<SnackbarService>(AppSnackbar.new)
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
@@ -48,14 +58,12 @@ Future<void> _registerCore() async {
     ..registerSingleton<SharedPreferences>(preferences)
     ..registerLazySingleton<AppStorage>(() => SharedPreferencesStorage(getIt<SharedPreferences>()))
     ..registerLazySingleton<SettingsCubit>(() => SettingsCubit(storage: getIt<AppStorage>()))
-    ..registerLazySingletonAsync<AppHiveStorage>(() async {
-      final hiveService = HiveStorageService(logger: getIt<AppLogger>());
-      await hiveService.init();
-      return hiveService;
-    })
     ..registerLazySingleton<Dio>(() {
       final dio = Dio();
-      dio.interceptors.addAll([LoggingInterceptor(logger: getIt<AppLogger>())]);
+      dio.interceptors.addAll([
+        LoggingInterceptor(logger: getIt<AppLogger>()),
+        ApiKeyInterceptor(getIt<RemoteConfigService>()),
+      ]);
       return dio;
     })
     ..registerLazySingleton<ApiClient>(() => DioClient(getIt<Dio>()));

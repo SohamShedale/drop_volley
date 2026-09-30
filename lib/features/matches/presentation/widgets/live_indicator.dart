@@ -1,0 +1,56 @@
+import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_radius.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
+import 'package:drop_volley/core/extensions/localization_extension.dart';
+import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class LiveIndicator extends StatelessWidget {
+  const LiveIndicator({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        final dateSelectionBloc = context.read<DateSelectionBloc>();
+        final isToday = dateSelectionBloc.state.selectedDate == DateTime.now().dateOnly;
+        if (!isToday) {
+          dateSelectionBloc.add(TodayPressed());
+        }
+
+        final liveStatus = context.read<LiveCubit>().state.isLive;
+        context.read<LiveCubit>().setLiveStatus(!liveStatus);
+      },
+      child: BlocBuilder<LiveCubit, LiveState>(
+        builder: (context, state) {
+          final color = context.read<LiveCubit>().state.isLive
+              ? context.colors.statusLive
+              : context.colors.contentMuted;
+          return Container(
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.s6, horizontal: AppSpacing.s10),
+            decoration: BoxDecoration(
+              border: Border.all(color: color),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+            ),
+            child: Row(
+              spacing: AppSpacing.xs,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+                ),
+                Text(context.locale.live.toUpperCase(), style: AppFontStyle.captionCaps.copyWith(color: color)),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

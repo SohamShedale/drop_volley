@@ -1,91 +1,75 @@
 import 'package:dio/dio.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/network/api_client.dart';
-import 'package:drop_volley/core/network/api_endpoints.dart';
+import 'package:drop_volley/core/network/network_constants.dart';
 
 /// Concrete HTTP client powered by [Dio] implementing [ApiClient].
 final class DioClient implements ApiClient {
   DioClient(this._dio) {
     _dio
-      ..options.baseUrl = ApiEndpoints.baseUrl
-      ..options.connectTimeout = ApiEndpoints.connectionTimeout
-      ..options.receiveTimeout = ApiEndpoints.receiveTimeout
-      ..options.sendTimeout = ApiEndpoints.sendTimeout
-      ..options.headers = {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'X-RapidAPI-Host': 'tennis-api-atp-wta-itf.p.rapidapi.com',
-        // TODO: Add real api key
-        'X-RapidAPI-Key': '',
-      };
+      ..options.baseUrl = NetworkConstants.baseUrl
+      ..options.connectTimeout = NetworkConstants.connectionTimeout
+      ..options.receiveTimeout = NetworkConstants.receiveTimeout
+      ..options.sendTimeout = NetworkConstants.sendTimeout
+      ..options.headers = {'Content-Type': 'application/json', 'Accept': 'application/json'};
   }
 
   final Dio _dio;
 
   @override
-  Future<dynamic> get(String path, {Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
+  Future<T> get<T>(String path, {Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.get<dynamic>(
+      final response = await _dio.get<T>(
         path,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }
   }
 
   @override
-  Future<dynamic> post(
-    String path, {
-    data,
-    Map<String, dynamic>? queryParameters,
-    Map<String, dynamic>? headers,
-  }) async {
+  Future<T> post<T>(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.post<dynamic>(
+      final response = await _dio.post<T>(
         path,
         data: data,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }
   }
 
   @override
-  Future<dynamic> put(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
+  Future<T> put<T>(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.put<dynamic>(
+      final response = await _dio.put<T>(
         path,
         data: data,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }
   }
 
   @override
-  Future<dynamic> delete(
-    String path, {
-    data,
-    Map<String, dynamic>? queryParameters,
-    Map<String, dynamic>? headers,
-  }) async {
+  Future<T> delete<T>(String path, {data, Map<String, dynamic>? queryParameters, Map<String, dynamic>? headers}) async {
     try {
-      final response = await _dio.delete<dynamic>(
+      final response = await _dio.delete<T>(
         path,
         data: data,
         queryParameters: queryParameters,
         options: Options(headers: headers),
       );
-      return response.data;
+      return response.data as T;
     } on DioException catch (e) {
       throw _handleDioException(e);
     }

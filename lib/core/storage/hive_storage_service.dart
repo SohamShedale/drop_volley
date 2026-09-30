@@ -17,44 +17,48 @@ class HiveStorageService implements AppHiveStorage {
 
       // Pre-initialize primary core modules to ensure fast UI loading times
       await Future.wait([Hive.openBox<dynamic>(HiveBoxes.fixtures)]);
+      _logger.info('Hive Initialization Success');
     } catch (e, stackTrace) {
-      _logger.error('Hive Initialization Failure: $e\n$stackTrace');
+      _logger.error('Hive Initialization Failure', error: e, stackTrace: stackTrace);
       rethrow; // Crucial to rethrow so main.dart knows registration failed
     }
   }
 
   /// Internal central safeguard ensuring a box is safely open before any operations.
   /// This prevents runtime execution race conditions across async threads.
-  Future<Box<dynamic>> _getOpenBox(String boxName) async {
+  @override
+  Future<Box<dynamic>> getOpenBox(String boxName) async {
     try {
       if (!Hive.isBoxOpen(boxName)) {
         return await Hive.openBox<dynamic>(boxName);
       }
       return Hive.box<dynamic>(boxName);
     } catch (e) {
-      _logger.error('Failed to open or resolve Hive box "$boxName": $e');
+      _logger.error('Failed to open or resolve Hive box "$boxName"', error: e);
       rethrow;
     }
   }
 
   @override
-  Future<void> write({required String boxName, required String key, required Object value}) async {
+  Future<void> write<T>({required String boxName, required String key, required T value}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       await box.put(key, value);
+      _logger.info('Hive Write Operation Success: [Box: $boxName, Key: $key]');
     } catch (e) {
-      _logger.error('Hive Write Error [Box: $boxName, Key: $key]: $e');
+      _logger.error('Hive Write Error: [Box: $boxName, Key: $key]', error: e);
       rethrow;
     }
   }
 
   @override
-  Future<Object?> read({required String boxName, required String key}) async {
+  Future<T?> read<T>({required String boxName, required String key}) async {
     try {
-      final box = await _getOpenBox(boxName);
-      return box.get(key) as Object?;
+      final box = await getOpenBox(boxName);
+      _logger.info('Hive Read Operation Success: [Box: $boxName, Key: $key]');
+      return box.get(key) as T?;
     } catch (e) {
-      _logger.error('Hive Read Error [Box: $boxName, Key: $key]: $e');
+      _logger.error('Hive Read Error: [Box: $boxName, Key: $key]', error: e);
       return null;
     }
   }
@@ -62,10 +66,11 @@ class HiveStorageService implements AppHiveStorage {
   @override
   Future<void> delete({required String boxName, required String key}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       await box.delete(key);
+      _logger.info('Hive Delete Operation Success: [Box: $boxName, Key: $key]');
     } catch (e) {
-      _logger.error('Hive Delete Error [Box: $boxName, Key: $key]: $e');
+      _logger.error('Hive Delete Error: [Box: $boxName, Key: $key]', error: e);
       rethrow;
     }
   }
@@ -73,10 +78,11 @@ class HiveStorageService implements AppHiveStorage {
   @override
   Future<void> clearBox({required String boxName}) async {
     try {
-      final box = await _getOpenBox(boxName);
+      final box = await getOpenBox(boxName);
       await box.clear();
+      _logger.info('Hive Clear Operation Success: [Box: $boxName]');
     } catch (e) {
-      _logger.error('Hive Clear Error [Box: $boxName]: $e');
+      _logger.error('Hive Clear Error: [Box: $boxName]', error: e);
       rethrow;
     }
   }

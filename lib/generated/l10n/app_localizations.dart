@@ -443,6 +443,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account deleted successfully'**
   String get accountDeletedSuccessfully;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get live;
+
+  /// No description provided for @finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finished;
+
+  /// No description provided for @noMatchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Matches Scheduled'**
+  String get noMatchesTitle;
+
+  /// No description provided for @noMatchesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.'**
+  String get noMatchesDescription;
+
+  /// No description provided for @followPlayersAndTours.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Players & Tours'**
+  String get followPlayersAndTours;
+
+  /// No description provided for @browseRankings.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse ATP/WTA Rankings'**
+  String get browseRankings;
+
+  /// No description provided for @unableToLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to Load Matches'**
+  String get unableToLoadTitle;
+
+  /// No description provided for @unableToLoadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t connect to the server to fetch match results. Please check your network connection and try again.'**
+  String get unableToLoadMessage;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get tryAgain;
 }
 
 class _AppLocalizationsDelegate

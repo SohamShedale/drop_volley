@@ -2,11 +2,13 @@ import 'package:drop_volley/app/app_shell_scaffold.dart';
 import 'package:drop_volley/app/router/app_page.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/go_router_refresh_notifier.dart';
+import 'package:drop_volley/app/router/navigation_shell_scope.dart';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/language_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/settings_screen.dart';
@@ -87,7 +89,10 @@ final class AppRouter {
 
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
-            return AppShellScaffold(navigationShell: navigationShell);
+            return NavigationShellScope(
+              navigationShell: navigationShell,
+              child: AppShellScaffold(navigationShell: navigationShell),
+            );
           },
           branches: [
             /// [Matches] tab
@@ -97,7 +102,7 @@ final class AppRouter {
                 _buildRoute(
                   path: AppRoutes.matches,
                   name: RouteNames.matches,
-                  builder: (context, state) => Center(key: WidgetKeys.matchesScreen, child: Text('Matches')),
+                  builder: (context, state) => const MatchesScreen(key: WidgetKeys.matchesScreen),
                 ),
               ],
             ),

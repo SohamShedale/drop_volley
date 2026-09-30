@@ -192,4 +192,42 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get accountDeletedSuccessfully => 'Account eliminato con successo';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get live => 'Live';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get noMatchesTitle => 'No Matches Scheduled';
+
+  @override
+  String get noMatchesDescription =>
+      'There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.';
+
+  @override
+  String get followPlayersAndTours => 'Follow Players & Tours';
+
+  @override
+  String get browseRankings => 'Browse ATP/WTA Rankings';
+
+  @override
+  String get unableToLoadTitle => 'Unable to Load Matches';
+
+  @override
+  String get unableToLoadMessage =>
+      'We couldn\'t connect to the server to fetch match results. Please check your network connection and try again.';
+
+  @override
+  String get tryAgain => 'Try Again';
 }

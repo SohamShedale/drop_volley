@@ -5,4 +5,7 @@ final class AppConstants {
   static final String supportEmailAddress = 'sh@gmail.com';
 
   static final String googleServerClientId = '411310324092-cmuupjd0jtcgf926f1jh2ijdja6q6h0n.apps.googleusercontent.com';
+
+  static final String placeholderImage =
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX6qTlGh05v5CAcxJGH8DmRcQPpmqjkbcs2rjlRPxJNwPnzUKUbqvP0kI&s=10';
 }

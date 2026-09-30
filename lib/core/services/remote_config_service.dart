@@ -26,7 +26,7 @@ class RemoteConfigServiceImpl implements RemoteConfigService {
     try {
       await _remoteConfig.setConfigSettings(
         RemoteConfigSettings(
-          fetchTimeout: const Duration(seconds: 10),
+          fetchTimeout: const Duration(seconds: 15),
           minimumFetchInterval: kDebugMode ? Duration.zero : const Duration(hours: 1),
         ),
       );
@@ -41,7 +41,7 @@ class RemoteConfigServiceImpl implements RemoteConfigService {
         _logger.info('Remote config updated in real-time for keys: ${event.updatedKeys}');
       });
     } catch (e, stackTrace) {
-      _logger.error('Failed to initialize Remote Config: $e', stackTrace: stackTrace);
+      _logger.error('Failed to initialize Remote Config', error: e, stackTrace: stackTrace);
     }
   }
 

@@ -1,11 +1,14 @@
 /// Centralized API endpoint routes and timeout constants.
 final class ApiEndpoints {
-  ApiEndpoints._();
+  const ApiEndpoints._();
 
-  static const String baseUrl = 'https://tennis-api-atp-wta-itf.p.rapidapi.com';
+  static const String _method = '/?method=';
 
-  // Durations
-  static const Duration connectionTimeout = Duration(seconds: 5);
-  static const Duration receiveTimeout = Duration(seconds: 10);
-  static const Duration sendTimeout = Duration(seconds: 10);
+  // Fixtures
+  static const String fixtures = '${_method}get_fixtures';
+
+  // Query Parameters
+  static const String dateStart = 'date_start';
+  static const String dateStop = 'date_stop';
+  static const String timezone = 'timezone';
 }
