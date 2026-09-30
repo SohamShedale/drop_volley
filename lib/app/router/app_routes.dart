@@ -4,7 +4,10 @@ final class AppRoutes {
 
   static const splash = '/';
   static const login = '/login';
+
   static const matches = '/matches';
+  static const matcheDetails = ':matchId';
+
   static const rankings = '/rankings';
   static const following = '/following';
   static const guide = '/guide';

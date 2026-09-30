@@ -4,7 +4,10 @@ final class RouteNames {
 
   static const splash = 'splash';
   static const login = 'login';
+
   static const matches = 'matches';
+  static const matchDetails = 'match-details';
+
   static const rankings = 'rankings';
   static const following = 'following';
   static const guide = 'guide';

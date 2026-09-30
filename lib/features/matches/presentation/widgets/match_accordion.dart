@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:drop_volley/app/router/app_path_parameters.dart';
+import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_size.dart';
@@ -18,13 +20,13 @@ import 'package:drop_volley/features/matches/domain/entities/player_entity.dart'
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
 class MatchAccordion extends StatefulWidget {
-  const MatchAccordion({super.key, required this.matchByTournament, this.initiallyExpanded = false, this.onMatchTap});
+  const MatchAccordion({super.key, required this.matchByTournament, this.initiallyExpanded = false});
 
   final MatchByTournamentEntity matchByTournament;
   final bool initiallyExpanded;
-  final ValueChanged<MatchEntity>? onMatchTap;
 
   @override
   State<MatchAccordion> createState() => _MatchAccordionState();
@@ -135,7 +137,13 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: colors.surfaceElevated),
               itemBuilder: (context, index) {
-                return _MatchItemRow(data: matches[index], onTap: () => widget.onMatchTap?.call(matches[index]));
+                return _MatchItemRow(
+                  data: matches[index],
+                  onTap: () => context.goNamed(
+                    RouteNames.matchDetails,
+                    pathParameters: {AppPathParameters.matchId: matches[index].matchId.toString()},
+                  ),
+                );
               },
             ),
           ),
