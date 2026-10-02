@@ -6,7 +6,7 @@ final class AppRoutes {
   static const login = '/login';
 
   static const matches = '/matches';
-  static const matcheDetails = ':matchId';
+  static const matcheDetails = ':tournamentName';
 
   static const rankings = '/rankings';
   static const following = '/following';

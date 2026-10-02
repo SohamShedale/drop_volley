@@ -229,4 +229,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try Again';
+
+  @override
+  String get matchDetails => 'Match Details';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get info => 'Info';
+
+  @override
+  String get h2h => 'H2H';
+
+  @override
+  String get points => 'Points';
+
+  @override
+  String get timeline => 'Timeline';
+
+  @override
+  String get knockout => 'Knockout';
 }

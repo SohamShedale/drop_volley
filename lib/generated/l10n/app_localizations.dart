@@ -515,6 +515,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try Again'**
   String get tryAgain;
+
+  /// No description provided for @matchDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Details'**
+  String get matchDetails;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @info.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get info;
+
+  /// No description provided for @h2h.
+  ///
+  /// In en, this message translates to:
+  /// **'H2H'**
+  String get h2h;
+
+  /// No description provided for @points.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get points;
+
+  /// No description provided for @timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get timeline;
+
+  /// No description provided for @knockout.
+  ///
+  /// In en, this message translates to:
+  /// **'Knockout'**
+  String get knockout;
 }
 
 class _AppLocalizationsDelegate

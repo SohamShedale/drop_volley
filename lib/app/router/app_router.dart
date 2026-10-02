@@ -9,6 +9,7 @@ import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/presentation/screens/match_details_screen.dart';
 import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
@@ -110,8 +111,9 @@ final class AppRouter {
                       path: AppRoutes.matcheDetails,
                       name: RouteNames.matchDetails,
                       builder: (context, state) {
-                        final matchId = int.tryParse(state.pathParameters[AppPathParameters.matchId] ?? '') ?? 0;
-                        return MatchDetailsScreen(matchId: matchId);
+                        final tournamentName = state.pathParameters[AppPathParameters.tournamentName] ?? '';
+                        final matchEntity = state.extra is MatchEntity ? state.extra as MatchEntity : null;
+                        return MatchDetailsScreen(tournamentName: tournamentName, matchEntity: matchEntity);
                       },
                     ),
                   ],

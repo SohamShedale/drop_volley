@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drop_volley/app/router/app_path_parameters.dart';
 import 'package:drop_volley/app/router/route_names.dart';
-import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_size.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
@@ -17,7 +16,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
-import 'package:drop_volley/generated/l10n/app_localizations.dart';
+import 'package:drop_volley/features/matches/presentation/helpers/match_status.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -141,7 +140,8 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
                   data: matches[index],
                   onTap: () => context.goNamed(
                     RouteNames.matchDetails,
-                    pathParameters: {AppPathParameters.matchId: matches[index].matchId.toString()},
+                    pathParameters: {AppPathParameters.tournamentName: widget.matchByTournament.tournamentName},
+                    extra: matches[index],
                   ),
                 );
               },
@@ -159,29 +159,12 @@ class _MatchItemRow extends StatelessWidget {
   final MatchEntity data;
   final VoidCallback? onTap;
 
-  ({String status, Color statusColor}) _resolveStatus(AppLocalizations locale, AppColors colors) {
-    final hasEventStatus = data.eventStatus.isNotEmpty && data.eventStatus.length > 1;
-
-    if (data.isLive) {
-      final livePrefix = locale.live.toUpperCase();
-      return (status: hasEventStatus ? '$livePrefix • ${data.eventStatus}' : livePrefix, statusColor: colors.primary);
-    }
-
-    if (hasEventStatus) {
-      return (status: data.eventStatus, statusColor: colors.contentMuted);
-    }
-
-    final scheduled = (data.isScheduled && (data.scheduledTime?.isNotEmpty ?? false)) ? data.scheduledTime! : '';
-
-    return (status: scheduled, statusColor: colors.contentMuted);
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
 
-    final (:status, :statusColor) = _resolveStatus(locale, colors);
+    final (:status, :statusColor) = matchStatus(locale: locale, colors: colors, data: data);
     final hasTournamentRound = data.tournamentRound?.isNotEmpty ?? false;
 
     return InkWell(

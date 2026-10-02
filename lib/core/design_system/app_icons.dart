@@ -25,4 +25,5 @@ final class AppIcons {
   static const IconData calendarMonthOutline = Icons.calendar_month_outlined;
   static const IconData personAddOutline = Icons.person_add_outlined;
   static const IconData refresh = Icons.refresh;
+  static const IconData arrowBack = Icons.arrow_back;
 }
