@@ -39,71 +39,78 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
     final locale = context.locale;
     final progress = (shrinkOffset / (maxExtent - minExtent)).clamp(0.0, 1.0);
 
-    return SafeArea(
-      bottom: false,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // 1. Expanded Hero Scorecard
-          Positioned(
-            top: kToolbarHeight,
-            left: AppSpacing.md,
-            right: AppSpacing.md,
-            bottom: AppSpacing.md,
-            child: Opacity(
-              opacity: (1.0 - (progress * 1.5)).clamp(0.0, 1.0),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.lg),
-                child: OverflowBox(
-                  alignment: Alignment.topCenter,
-                  minHeight: 0,
-                  maxHeight: double.infinity,
-                  child: _ExpandedScoreCard(tournamentName: tournamentName, matchData: matchData),
+    return ColoredBox(
+      color: colors.background,
+      child: SafeArea(
+        bottom: false,
+        top: true,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // 1. Expanded Hero Scorecard
+            Positioned(
+              top: kToolbarHeight,
+              left: AppSpacing.md,
+              right: AppSpacing.md,
+              bottom: AppSpacing.md,
+              child: Opacity(
+                opacity: (1.0 - (progress * 1.5)).clamp(0.0, 1.0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  child: OverflowBox(
+                    alignment: Alignment.topCenter,
+                    minHeight: 0,
+                    maxHeight: double.infinity,
+                    child: _ExpandedScoreCard(tournamentName: tournamentName, matchData: matchData),
+                  ),
                 ),
               ),
             ),
-          ),
 
-          // 2. Collapsed Dynamic App Bar Match Title
-          Positioned(
-            top: 0,
-            left: AppSpacing.s56,
-            right: AppSpacing.md,
-            height: kToolbarHeight,
-            child: Opacity(
-              opacity: ((progress - 0.6) * 2.5).clamp(0.0, 1.0),
-              child: _CollapsedHeaderTitle(matchData: matchData),
-            ),
-          ),
-
-          // 3. Screen Title ("Match Details")
-          Positioned(
-            top: 0,
-            left: AppSpacing.s56,
-            height: kToolbarHeight,
-            child: Opacity(
-              opacity: (1.0 - (progress * 2.5)).clamp(0.0, 1.0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(locale.matchDetails, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+            // 2. Collapsed Dynamic App Bar Match Title
+            Positioned(
+              top: 0,
+              left: AppSpacing.s56,
+              right: AppSpacing.md,
+              height: kToolbarHeight,
+              child: Opacity(
+                opacity: ((progress - 0.6) * 2.5).clamp(0.0, 1.0),
+                child: _CollapsedHeaderTitle(matchData: matchData),
               ),
             ),
-          ),
 
-          // 4. Pinned Back Button
-          Positioned(
-            top: 0,
-            left: AppSpacing.xs,
-            height: kToolbarHeight,
-            child: Center(
-              child: IconButton(
-                icon: const Icon(AppIcons.arrowBack),
-                color: colors.contentPrimary,
-                onPressed: context.pop,
+            // 3. Screen Title ("Match Details")
+            Positioned(
+              top: 0,
+              left: AppSpacing.s56,
+              height: kToolbarHeight,
+              child: Opacity(
+                opacity: (1.0 - (progress * 2.5)).clamp(0.0, 1.0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    locale.matchDetails,
+                    style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary),
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
+
+            // 4. Pinned Back Button
+            Positioned(
+              top: 0,
+              left: AppSpacing.xs,
+              height: kToolbarHeight,
+              child: Center(
+                child: IconButton(
+                  icon: const Icon(AppIcons.arrowBack),
+                  color: colors.contentPrimary,
+                  onPressed: context.pop,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

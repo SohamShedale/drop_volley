@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
@@ -56,6 +57,8 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
       onRefresh: widget.onRefresh,
       child: BlocBuilder<FixturesBloc, FixturesState>(
         builder: (context, state) {
+          final date = normalizedDate.toIso8601String();
+
           return BlocBuilder<LiveCubit, LiveState>(
             builder: (context, liveState) {
               return Listener(
@@ -66,7 +69,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
                   interactive: true,
                   thumbVisibility: true,
                   child: CustomScrollView(
-                    key: PageStorageKey<String>('fixtures_scroll_${normalizedDate.toIso8601String()}'),
+                    key: WidgetKeys.fixturesDate(date),
                     controller: _scrollController,
                     physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                     slivers: [

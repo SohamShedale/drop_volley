@@ -1,26 +1,33 @@
-import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:flutter/material.dart';
 
 class PinnedTabsDelegate extends SliverPersistentHeaderDelegate {
-  const PinnedTabsDelegate({required this.tabBar});
+  const PinnedTabsDelegate({required this.tabBar, this.tabHeight = 64});
+
+  double get _totalHeight => tabHeight + 2.0;
 
   @override
-  double get minExtent => AppSpacing.xxl;
+  double get minExtent => _totalHeight;
 
   @override
-  double get maxExtent => AppSpacing.xxxl;
+  double get maxExtent => _totalHeight;
 
   final Widget tabBar;
+  final double tabHeight;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Column(
-      children: [
-        Divider(height: 1, thickness: 1, color: context.colors.surfaceDefault),
-        tabBar,
-        Divider(height: 1, thickness: 1, color: context.colors.surfaceDefault),
-      ],
+    final colors = context.colors;
+
+    return ColoredBox(
+      color: colors.background,
+      child: Column(
+        children: [
+          Divider(height: 1, thickness: 1, color: colors.surfaceDefault),
+          tabBar,
+          Divider(height: 1, thickness: 1, color: colors.surfaceDefault),
+        ],
+      ),
     );
   }
 

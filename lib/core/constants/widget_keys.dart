@@ -22,4 +22,6 @@ abstract final class WidgetKeys {
 
   // Matches screen
   static const matchesScreen = Key('matches');
+  static PageStorageKey<String> fixturesDate(String date) => PageStorageKey<String>('fixtures_scroll_$date');
+  static const matchOverviewTab = PageStorageKey<String>('match_overview_tab');
 }

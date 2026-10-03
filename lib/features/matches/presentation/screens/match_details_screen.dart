@@ -7,6 +7,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/match_details/match_details_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/collapsing_match_header_delegate.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/match_overview.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/pinned_tabs_delegate.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -107,7 +108,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
                 body: TabBarView(
                   controller: _tabController,
                   children: [
-                    const Center(child: Text('Overview')),
+                    MatchOverview(matchEntity: widget.matchEntity!),
                     const Center(child: Text('Info')),
                     const Center(child: Text('H2H')),
                     const Center(child: Text('Points')),

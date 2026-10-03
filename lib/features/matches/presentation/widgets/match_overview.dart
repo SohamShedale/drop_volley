@@ -1,0 +1,99 @@
+import 'package:drop_volley/core/constants/widget_keys.dart';
+import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_radius.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/statistics_entity.dart';
+import 'package:flutter/material.dart';
+
+typedef MatchStatRow = ({String label, String playerAValue, String playerBValue});
+
+class MatchOverview extends StatelessWidget {
+  const MatchOverview({super.key, required this.matchEntity});
+
+  final MatchEntity matchEntity;
+
+  List<MatchStatRow> _groupStatistics(MatchEntity match) {
+    final playerAId = match.playerA.playerId;
+    final playerBId = match.playerB.playerId;
+
+    final statNames = match.statistics.map((s) => s.name).toSet();
+
+    return statNames.map((name) {
+      final playerAStat = match.statistics.cast<StatisticsEntity?>().firstWhere(
+        (s) => s?.name == name && s?.playerId == playerAId,
+        orElse: () => null,
+      );
+
+      final playerBStat = match.statistics.cast<StatisticsEntity?>().firstWhere(
+        (s) => s?.name == name && s?.playerId == playerBId,
+        orElse: () => null,
+      );
+
+      return (
+        label: name,
+        playerAValue: playerAStat?.value?.toString() ?? '-',
+        playerBValue: playerBStat?.value?.toString() ?? '-',
+      );
+    }).toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final statRows = _groupStatistics(matchEntity);
+
+    return SingleChildScrollView(
+      key: WidgetKeys.matchOverviewTab,
+      padding: EdgeInsets.all(AppSpacing.md),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s10),
+        decoration: BoxDecoration(
+          color: colors.surfaceDefault,
+          border: Border.all(color: colors.borderSubtle, width: 2),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Match Statistics Summary', style: AppFontStyle.bodySmall.copyWith(color: colors.contentPrimary)),
+            SizedBox(height: AppSpacing.s20),
+            ...statRows.map(
+              (row) => Padding(
+                padding: EdgeInsets.symmetric(vertical: AppSpacing.s10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        row.playerAValue,
+                        textAlign: TextAlign.left,
+                        style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentSecondary),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        row.label,
+                        textAlign: TextAlign.center,
+                        style: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        row.playerBValue,
+                        textAlign: TextAlign.right,
+                        style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentSecondary),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
