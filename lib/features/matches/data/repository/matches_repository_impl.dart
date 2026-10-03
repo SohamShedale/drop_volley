@@ -7,6 +7,7 @@ import 'package:drop_volley/features/matches/data/datasource/matches_remote_data
 import 'package:drop_volley/features/matches/data/mapper/match_response_group_mapper.dart';
 import 'package:drop_volley/features/matches/data/models/match_response_model.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/repositories/live_matches_repository.dart';
 import 'package:drop_volley/features/matches/domain/repositories/matches_repository.dart';
 
@@ -69,6 +70,11 @@ class MatchesRepositoryImpl implements MatchesRepository {
   }
 
   @override
+  Stream<MatchEntity> watchMatch(int matchId) {
+    return _liveMatchesRepository.watchMatch(matchId);
+  }
+
+  @override
   Future<void> connectLiveMatches({String? tournamentKey, String? matchKey, String? playerKey}) {
     return _liveMatchesRepository.connect(tournamentKey: tournamentKey, matchKey: matchKey, playerKey: playerKey);
   }
@@ -82,27 +88,4 @@ class MatchesRepositoryImpl implements MatchesRepository {
   void seedLiveFixtures(List<MatchByTournamentEntity> fixtures) {
     _liveMatchesRepository.seedFixtures(fixtures);
   }
-
-  // List<MatchByTournamentEntity> _groupFixtures(MatchResponseModel response) {
-  //   final Map<int, int> visitedTournaments = {};
-  //   final List<List<MatchModel>> groupedTournaments = [];
-
-  //   for (final match in response.result) {
-  //     if (visitedTournaments.containsKey(match.tournamentKey)) {
-  //       final index = visitedTournaments[match.tournamentKey]!;
-  //       groupedTournaments[index].add(match);
-  //     } else {
-  //       final index = groupedTournaments.length;
-  //       visitedTournaments[match.tournamentKey] = index;
-  //       groupedTournaments.add([match]);
-  //     }
-  //   }
-
-  //   final data = groupedTournaments.map((tournamentFixtures) {
-  //     final model = MatchResponseModel(success: response.success, result: tournamentFixtures).toEntity();
-  //     return model;
-  //   }).toList();
-
-  //   return data;
-  // }
 }

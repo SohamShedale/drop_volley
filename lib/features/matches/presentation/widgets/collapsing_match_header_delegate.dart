@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_size.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
@@ -6,31 +7,36 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
+import 'package:drop_volley/core/extensions/tennis_score_superscript_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
+import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
 import 'package:drop_volley/features/matches/presentation/helpers/match_status.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
-  const CollapsingMatchHeaderDelegate({required this.topPadding, required this.tournamentName, this.matchData});
+  const CollapsingMatchHeaderDelegate({
+    required this.topPadding,
+    required this.tournamentName,
+    required this.matchData,
+  });
 
   final double topPadding;
   final String tournamentName;
-  final MatchEntity? matchData;
+  final MatchEntity matchData;
 
   @override
   double get minExtent => kToolbarHeight + topPadding;
 
   @override
-  double get maxExtent => 280.w + topPadding;
+  double get maxExtent => 240.w + topPadding;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     final colors = context.colors;
     final locale = context.locale;
-
     final progress = (shrinkOffset / (maxExtent - minExtent)).clamp(0.0, 1.0);
 
     return SafeArea(
@@ -38,14 +44,27 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Opacity(
-            opacity: (1.0 - (progress * 1.5)).clamp(0.0, 1.0),
-            child: Padding(
-              padding: EdgeInsetsGeometry.fromLTRB(AppSpacing.md, kToolbarHeight, AppSpacing.md, AppSpacing.md),
-              child: _buildExpandedScoreCard(context),
+          // 1. Expanded Hero Scorecard
+          Positioned(
+            top: kToolbarHeight,
+            left: AppSpacing.md,
+            right: AppSpacing.md,
+            bottom: AppSpacing.md,
+            child: Opacity(
+              opacity: (1.0 - (progress * 1.5)).clamp(0.0, 1.0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                child: OverflowBox(
+                  alignment: Alignment.topCenter,
+                  minHeight: 0,
+                  maxHeight: double.infinity,
+                  child: _ExpandedScoreCard(tournamentName: tournamentName, matchData: matchData),
+                ),
+              ),
             ),
           ),
 
+          // 2. Collapsed Dynamic App Bar Match Title
           Positioned(
             top: 0,
             left: 56,
@@ -53,25 +72,14 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
             height: kToolbarHeight,
             child: Opacity(
               opacity: ((progress - 0.6) * 2.5).clamp(0.0, 1.0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Row(
-                  children: [
-                    Text('C. Alcaraz', style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary)),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-                      child: Text('5* : 3', style: AppFontStyle.scoreNumeric.copyWith(color: colors.primary)),
-                    ),
-                    Text('J. Sinner', style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary)),
-                  ],
-                ),
-              ),
+              child: _CollapsedHeaderTitle(matchData: matchData),
             ),
           ),
 
+          // 3. Screen Title ("Match Details")
           Positioned(
             top: 0,
-            left: AppSpacing.s56,
+            left: 56,
             height: kToolbarHeight,
             child: Opacity(
               opacity: (1.0 - (progress * 2.5)).clamp(0.0, 1.0),
@@ -82,6 +90,7 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
             ),
           ),
 
+          // 4. Pinned Back Button
           Positioned(
             top: 0,
             left: 4,
@@ -99,34 +108,48 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
     );
   }
 
-  Widget _buildExpandedScoreCard(BuildContext context) {
-    if (matchData == null) return SizedBox.shrink();
+  @override
+  bool shouldRebuild(covariant CollapsingMatchHeaderDelegate oldDelegate) =>
+      oldDelegate.matchData != matchData ||
+      oldDelegate.tournamentName != tournamentName ||
+      oldDelegate.topPadding != topPadding;
+}
 
+// ---------------------------------------------------------------------------
+// Expanded Scorecard
+// ---------------------------------------------------------------------------
+
+class _ExpandedScoreCard extends StatelessWidget {
+  const _ExpandedScoreCard({required this.tournamentName, required this.matchData});
+
+  final String tournamentName;
+  final MatchEntity matchData;
+
+  @override
+  Widget build(BuildContext context) {
     final colors = context.colors;
-    final (:status, :statusColor) = matchStatus(locale: context.locale, colors: colors, data: matchData!);
-    final playerAName = matchData!.playerA.name;
-    final playerBName = matchData!.playerB.name;
-    final playerAScore = matchData!.playerA.scores;
-    final playerBScore = matchData!.playerB.scores;
-    final playerAImage = matchData!.playerA.photoUrl;
-    final playerBImage = matchData!.playerB.photoUrl;
-    final isPlayerAServing = matchData!.playerA.isServing;
-    final isPlayerBServing = matchData!.playerB.isServing;
-    final playerACurrentGameScore = matchData!.playerA.currentGameScore;
-    final playerBCurrentGameScore = matchData!.playerB.currentGameScore;
-    final isPlayerAWinner = matchData!.playerA.isWinner;
-    final isPlayerBWinner = matchData!.playerB.isWinner;
+    final (:status, :statusColor) = matchStatus(locale: context.locale, colors: colors, data: matchData);
 
     return Container(
       decoration: BoxDecoration(color: colors.surfaceElevated, borderRadius: BorderRadius.circular(AppRadius.lg)),
+      clipBehavior: Clip.antiAlias, // Prevents sub-pixel overflow fringes
       padding: EdgeInsets.all(AppSpacing.md),
       child: Column(
+        mainAxisSize: MainAxisSize.min, // Changed from MainAxisAlignment.spaceBetween
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          // Subheader: Tournament & Status Pill
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(tournamentName, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+              Expanded(
+                child: Text(
+                  tournamentName,
+                  style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              SizedBox(width: AppSpacing.sm),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
@@ -139,148 +162,216 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
             ],
           ),
 
-          // Player avatars, names, and set scores
+          SizedBox(height: AppSpacing.sm),
+
+          // Main Row: [Player A Column] - [Adaptive Score] - [Player B Column]
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Player A
-              Column(
-                children: [
-                  Container(
-                    width: AppSpacing.s40,
-                    height: AppSpacing.s40,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
-                    child: ClipOval(
-                      child: CachedNetworkImage(
-                        imageUrl: playerAImage ?? AppConstants.placeholderImage,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+              _HeaderPlayerColumn(player: matchData.playerA, isWinner: matchData.playerA.isWinner),
+
+              // Fitted to shrink automatically on 4-5 set matches without overflow
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: _CenterScoreDisplay(matchData: matchData),
                   ),
-                  SizedBox(height: AppSpacing.xs),
-                  SizedBox(
-                    width: 90.w,
-                    child: Text(
-                      playerAName,
-                      textAlign: TextAlign.center,
-                      maxLines: 5,
-                      style: AppFontStyle.bodyMedium.copyWith(
-                        decoration: (isPlayerAWinner == null)
-                            ? TextDecoration.none
-                            : (!isPlayerAWinner)
-                            ? TextDecoration.lineThrough
-                            : TextDecoration.none,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
 
-              // Sets & Current Game Score
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Row(
-                    children: [
-                      ...playerAScore.indexed.map((entry) {
-                        final (index, score) = entry;
-                        final isCurrentLast = index == playerAScore.length - 1;
-                        final isServingThisSet = isCurrentLast && isPlayerAServing;
-                        final scoreColor = (matchData?.isLive ?? false)
-                            ? isServingThisSet
-                                  ? colors.primary
-                                  : colors.contentPrimary
-                            : (isPlayerAWinner ?? false)
-                            ? colors.contentPrimary
-                            : colors.contentMuted;
-
-                        return Padding(
-                          padding: EdgeInsets.only(right: AppSpacing.xs),
-                          child: Text(
-                            '$score ${isServingThisSet ? '*' : ''}',
-                            style: AppFontStyle.scoreNumeric.copyWith(color: scoreColor, fontSize: AppFontSize.xl),
-                          ),
-                        );
-                      }),
-                      Text(
-                        ' : ',
-                        style: AppFontStyle.scoreNumeric.copyWith(
-                          color: colors.contentPrimary,
-                          fontSize: AppFontSize.xl,
-                        ),
-                      ),
-                      ...playerBScore.indexed.map((entry) {
-                        final (index, score) = entry;
-                        final isCurrentLast = index == playerBScore.length - 1;
-                        final isServingThisSet = isCurrentLast && isPlayerBServing;
-                        final scoreColor = (matchData?.isLive ?? false)
-                            ? isServingThisSet
-                                  ? colors.primary
-                                  : colors.contentPrimary
-                            : (isPlayerBWinner ?? false)
-                            ? colors.contentPrimary
-                            : colors.contentMuted;
-
-                        return Padding(
-                          padding: EdgeInsets.only(left: AppSpacing.xs),
-                          child: Text(
-                            '$score ${isServingThisSet ? '*' : ''}',
-                            style: AppFontStyle.scoreNumeric.copyWith(color: scoreColor, fontSize: AppFontSize.xl),
-                          ),
-                        );
-                      }),
-                    ],
-                  ),
-                  if (matchData?.isLive ?? false)
-                    Text(
-                      'Game : $playerACurrentGameScore - $playerBCurrentGameScore',
-                      style: AppFontStyle.captionLarge.copyWith(color: colors.statusLive),
-                    ),
-                ],
-              ),
-
-              // Player B
-              Column(
-                children: [
-                  Container(
-                    width: AppSpacing.s40,
-                    height: AppSpacing.s40,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
-                    child: ClipOval(
-                      child: CachedNetworkImage(
-                        imageUrl: playerBImage ?? AppConstants.placeholderImage,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: AppSpacing.xs),
-                  SizedBox(
-                    width: 90.w,
-                    child: Text(
-                      playerBName,
-                      textAlign: TextAlign.center,
-                      maxLines: 5,
-                      style: AppFontStyle.bodyMedium.copyWith(
-                        decoration: (isPlayerBWinner == null)
-                            ? TextDecoration.none
-                            : (!isPlayerBWinner)
-                            ? TextDecoration.lineThrough
-                            : TextDecoration.none,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              _HeaderPlayerColumn(player: matchData.playerB, isWinner: matchData.playerB.isWinner),
             ],
           ),
 
-          // Stadium footer
-          Text(matchData?.tournamentRound ?? '', style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+          SizedBox(height: AppSpacing.sm),
+
+          // Footer: Round or Stage
+          Text(matchData.tournamentRound ?? '', style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
         ],
       ),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// Player Avatar + Name Column
+// ---------------------------------------------------------------------------
+
+class _HeaderPlayerColumn extends StatelessWidget {
+  const _HeaderPlayerColumn({required this.player, required this.isWinner});
+
+  final PlayerEntity player;
+  final bool? isWinner;
 
   @override
-  bool shouldRebuild(covariant CollapsingMatchHeaderDelegate oldDelegate) => true;
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final isEliminated = isWinner == false;
+
+    return SizedBox(
+      width: 76,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: AppSpacing.s40,
+            height: AppSpacing.s40,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
+            child: ClipOval(
+              child: CachedNetworkImage(
+                imageUrl: player.photoUrl ?? AppConstants.placeholderImage,
+                fit: BoxFit.cover,
+                errorWidget: (_, _, _) => Icon(Icons.person, color: colors.contentMuted),
+              ),
+            ),
+          ),
+          SizedBox(height: AppSpacing.xs),
+          Text(
+            player.name,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppFontStyle.bodyMedium.copyWith(
+              color: isEliminated ? colors.contentMuted : colors.contentPrimary,
+              decoration: isEliminated ? TextDecoration.lineThrough : TextDecoration.none,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Adaptive Center Scores & Game Tracker
+// ---------------------------------------------------------------------------
+
+class _CenterScoreDisplay extends StatelessWidget {
+  const _CenterScoreDisplay({required this.matchData});
+
+  final MatchEntity matchData;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final playerAScores = matchData.playerA.scores;
+    final playerBScores = matchData.playerB.scores;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _buildSetScores(
+              scores: playerAScores,
+              isServing: matchData.playerA.isServing,
+              isWinner: matchData.playerA.isWinner,
+              colors: colors,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              child: Text(
+                ':',
+                style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentPrimary, fontSize: AppFontSize.xl),
+              ),
+            ),
+            _buildSetScores(
+              scores: playerBScores,
+              isServing: matchData.playerB.isServing,
+              isWinner: matchData.playerB.isWinner,
+              colors: colors,
+            ),
+          ],
+        ),
+        if (matchData.isLive) ...[
+          const SizedBox(height: 4),
+          Text(
+            'Game: ${matchData.playerA.currentGameScore} - ${matchData.playerB.currentGameScore}',
+            style: AppFontStyle.captionLarge.copyWith(color: colors.statusLive),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildSetScores({
+    required List<String> scores,
+    required bool isServing,
+    required bool? isWinner,
+    required AppColors colors,
+  }) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: scores.indexed.map((entry) {
+        final (index, score) = entry;
+        final isCurrentSet = index == scores.length - 1;
+        final isServingThisSet = isCurrentSet && isServing;
+
+        final Color scoreColor;
+        if (matchData.isLive) {
+          scoreColor = isServingThisSet ? colors.primary : colors.contentPrimary;
+        } else {
+          scoreColor = (isWinner ?? false) ? colors.contentPrimary : colors.contentMuted;
+        }
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+          child: Text(
+            '${score.toTieBreakScore()}${isServingThisSet ? '*' : ''}',
+            style: AppFontStyle.scoreNumeric.copyWith(color: scoreColor, fontSize: AppFontSize.xl),
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Collapsed Header Title Widget
+// ---------------------------------------------------------------------------
+
+class _CollapsedHeaderTitle extends StatelessWidget {
+  const _CollapsedHeaderTitle({required this.matchData});
+
+  final MatchEntity matchData;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final aScore = matchData.playerA.scores.lastOrNull ?? '-';
+    final bScore = matchData.playerB.scores.lastOrNull ?? '-';
+
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(
+              matchData.playerA.name,
+              style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+            child: Text('$aScore : $bScore', style: AppFontStyle.scoreNumeric.copyWith(color: colors.primary)),
+          ),
+          Flexible(
+            child: Text(
+              matchData.playerB.name,
+              style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
