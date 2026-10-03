@@ -250,4 +250,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get knockout => 'Knockout';
+
+  @override
+  String get matchStatisticsLabel => 'Match Statistics Summary';
+
+  @override
+  String get noStatistics => 'No statistics available';
 }

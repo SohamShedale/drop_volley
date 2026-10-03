@@ -2,6 +2,7 @@ import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/statistics_entity.dart';
@@ -42,7 +43,17 @@ class MatchOverview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final locale = context.locale;
     final statRows = _groupStatistics(matchEntity);
+
+    if (statRows.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Center(
+          child: Text(locale.noStatistics, style: AppFontStyle.captionLarge.copyWith(color: colors.contentMuted)),
+        ),
+      );
+    }
 
     return SingleChildScrollView(
       key: WidgetKeys.matchOverviewTab,
@@ -58,7 +69,7 @@ class MatchOverview extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Match Statistics Summary', style: AppFontStyle.bodySmall.copyWith(color: colors.contentPrimary)),
+            Text(locale.matchStatisticsLabel, style: AppFontStyle.bodySmall.copyWith(color: colors.contentPrimary)),
             SizedBox(height: AppSpacing.s20),
             ...statRows.map(
               (row) => Padding(

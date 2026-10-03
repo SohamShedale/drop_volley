@@ -27,8 +27,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
   late final TabController _tabController;
 
   List<String> _gettabs(AppLocalizations locale) => [
-    locale.overview,
     locale.info,
+    locale.overview,
     locale.h2h,
     locale.points,
     locale.timeline,
@@ -108,8 +108,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
                 body: TabBarView(
                   controller: _tabController,
                   children: [
-                    MatchOverview(matchEntity: widget.matchEntity!),
                     const Center(child: Text('Info')),
+                    MatchOverview(matchEntity: widget.matchEntity!),
                     const Center(child: Text('H2H')),
                     const Center(child: Text('Points')),
                     const Center(child: Text('Timeline')),

@@ -90,5 +90,7 @@
     "h2h": "H2H",
     "points": "Points",
     "timeline": "Timeline",
-    "knockout": "Knockout"
+    "knockout": "Knockout",
+    "matchStatisticsLabel": "Match Statistics Summary",
+    "noStatistics": "No statistics available"
 }

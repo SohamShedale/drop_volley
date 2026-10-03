@@ -557,6 +557,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Knockout'**
   String get knockout;
+
+  /// No description provided for @matchStatisticsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Statistics Summary'**
+  String get matchStatisticsLabel;
+
+  /// No description provided for @noStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'No statistics available'**
+  String get noStatistics;
 }
 
 class _AppLocalizationsDelegate
