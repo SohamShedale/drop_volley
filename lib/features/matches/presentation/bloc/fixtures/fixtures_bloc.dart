@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:drop_volley/core/errors/failure.dart';
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/domain/usecases/connect_live_matches_usecase.dart';
@@ -37,7 +38,15 @@ class FixturesBloc extends Bloc<FixturesEvent, FixturesState> {
   bool _isConnected = false;
 
   Future<void> _onFetchFixtures(FetchFixtures event, Emitter<FixturesState> emit) async {
-    emit(FixturesLoading());
+    final targetDate = event.dateTime.dateOnly;
+
+    final currentFixtures = state is FixturesFetched
+        ? Map<DateTime, List<MatchByTournamentEntity>>.from((state as FixturesFetched).fixturesByDate)
+        : <DateTime, List<MatchByTournamentEntity>>{};
+
+    if (!currentFixtures.containsKey(targetDate)) {
+      emit(FixturesLoading(loadingDate: targetDate));
+    }
 
     final result = await _fetchFixturesUsecase(event.dateTime);
 
@@ -45,7 +54,8 @@ class FixturesBloc extends Bloc<FixturesEvent, FixturesState> {
       case Success(:final data):
         _seedLiveFixturesUsecase(data);
 
-        emit(FixturesFetched(matches: data));
+        currentFixtures[targetDate] = data;
+        emit(FixturesFetched(fixturesByDate: currentFixtures));
 
         final hasLiveMatch = data.any((tournament) => tournament.matches.any((match) => match.isLive));
 
@@ -61,8 +71,9 @@ class FixturesBloc extends Bloc<FixturesEvent, FixturesState> {
           _liveSubscription = null;
           _isConnected = false;
         }
+
       case FailureResult(:final failure):
-        emit(FixturesFetchedError(failure: failure));
+        emit(FixturesFetchedError(failure: failure, failedDate: targetDate));
     }
   }
 
@@ -75,7 +86,15 @@ class FixturesBloc extends Bloc<FixturesEvent, FixturesState> {
   }
 
   Future<void> _onLiveFixturesUpdated(_LiveFixturesUpdated event, Emitter<FixturesState> emit) async {
-    emit(FixturesFetched(matches: event.matches));
+    final today = DateTime.now().dateOnly;
+
+    final currentFixtures = state is FixturesFetched
+        ? Map<DateTime, List<MatchByTournamentEntity>>.from((state as FixturesFetched).fixturesByDate)
+        : <DateTime, List<MatchByTournamentEntity>>{};
+
+    currentFixtures[today] = event.matches;
+
+    emit(FixturesFetched(fixturesByDate: currentFixtures));
   }
 
   Future<void> _onPauseLiveUpdates(PauseLiveUpdates event, Emitter<FixturesState> emit) async {
@@ -92,19 +111,19 @@ class FixturesBloc extends Bloc<FixturesEvent, FixturesState> {
     if (_isConnected) return;
 
     final current = state;
-
     if (current is! FixturesFetched) return;
 
-    final hasLive = current.matches.any((t) => t.matches.any((m) => m.isLive));
+    final today = DateTime.now().dateOnly;
+    final todayMatches = current.fixturesByDate[today];
 
+    if (todayMatches == null || todayMatches.isEmpty) return;
+
+    final hasLive = todayMatches.any((t) => t.matches.any((m) => m.isLive));
     if (!hasLive) return;
 
-    _seedLiveFixturesUsecase(current.matches);
-
+    _seedLiveFixturesUsecase(todayMatches);
     await _connectLiveMatchesUsecase();
-
     await _listenToLiveFixtures();
-
     _isConnected = true;
   }
 

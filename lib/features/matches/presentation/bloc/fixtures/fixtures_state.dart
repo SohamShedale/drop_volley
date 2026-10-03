@@ -4,27 +4,35 @@ sealed class FixturesState extends Equatable {
   const FixturesState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 final class FixturesInitial extends FixturesState {}
 
-final class FixturesLoading extends FixturesState {}
-
-final class FixturesFetched extends FixturesState {
-  const FixturesFetched({required this.matches});
-
-  final List<MatchByTournamentEntity> matches;
+class FixturesLoading extends FixturesState {
+  const FixturesLoading({required this.loadingDate});
+  final DateTime loadingDate;
 
   @override
-  List<Object> get props => [matches];
+  List<Object> get props => [loadingDate];
 }
 
-final class FixturesFetchedError extends FixturesState {
-  const FixturesFetchedError({required this.failure});
+class FixturesFetched extends FixturesState {
+  const FixturesFetched({required this.fixturesByDate, this.activeLoadingDate});
 
-  final Failure failure;
+  final Map<DateTime, List<MatchByTournamentEntity>> fixturesByDate;
+
+  final DateTime? activeLoadingDate;
 
   @override
-  List<Object> get props => [failure];
+  List<Object?> get props => [fixturesByDate, activeLoadingDate];
+}
+
+class FixturesFetchedError extends FixturesState {
+  const FixturesFetchedError({required this.failure, required this.failedDate});
+  final Failure failure;
+  final DateTime failedDate;
+
+  @override
+  List<Object> get props => [failure, failedDate];
 }

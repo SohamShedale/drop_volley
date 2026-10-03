@@ -1,5 +1,7 @@
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/app/theme/app_text_theme.dart';
+import 'package:drop_volley/core/design_system/app_radius.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 /// Single source of truth for application [ThemeData] configurations.
@@ -37,6 +39,18 @@ final class AppTheme {
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
       ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.dragged)) {
+            return AppColors.light.primary;
+          }
+          return AppColors.light.contentMuted.withValues(alpha: 0.5);
+        }),
+        thickness: WidgetStateProperty.all(AppSpacing.s6),
+        radius: Radius.circular(AppRadius.sm),
+        crossAxisMargin: AppSpacing.xxs,
+        mainAxisMargin: AppSpacing.sm,
+      ),
     );
   }
 
@@ -59,6 +73,18 @@ final class AppTheme {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.dragged)) {
+            return AppColors.dark.primary;
+          }
+          return AppColors.dark.contentMuted.withValues(alpha: 0.5);
+        }),
+        thickness: WidgetStateProperty.all(AppSpacing.s6),
+        radius: Radius.circular(AppRadius.sm),
+        crossAxisMargin: AppSpacing.xxs,
+        mainAxisMargin: AppSpacing.sm,
       ),
     );
   }
