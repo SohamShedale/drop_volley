@@ -31,7 +31,7 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
   double get minExtent => kToolbarHeight + topPadding;
 
   @override
-  double get maxExtent => 240.w + topPadding;
+  double get maxExtent => 280.w + topPadding;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -67,7 +67,7 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
           // 2. Collapsed Dynamic App Bar Match Title
           Positioned(
             top: 0,
-            left: 56,
+            left: AppSpacing.s56,
             right: AppSpacing.md,
             height: kToolbarHeight,
             child: Opacity(
@@ -79,7 +79,7 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
           // 3. Screen Title ("Match Details")
           Positioned(
             top: 0,
-            left: 56,
+            left: AppSpacing.s56,
             height: kToolbarHeight,
             child: Opacity(
               opacity: (1.0 - (progress * 2.5)).clamp(0.0, 1.0),
@@ -93,7 +93,7 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
           // 4. Pinned Back Button
           Positioned(
             top: 0,
-            left: 4,
+            left: AppSpacing.xs,
             height: kToolbarHeight,
             child: Center(
               child: IconButton(
@@ -162,7 +162,7 @@ class _ExpandedScoreCard extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: AppSpacing.lg),
 
           // Main Row: [Player A Column] - [Adaptive Score] - [Player B Column]
           Row(
@@ -210,11 +210,19 @@ class _HeaderPlayerColumn extends StatelessWidget {
     final colors = context.colors;
     final isEliminated = isWinner == false;
 
+    // Standard bodyMedium text line height (typically ~18px to 20px).
+    // Sizing for 2 lines (~38px) guarantees identical column bounds.
+    final textStyle = AppFontStyle.bodyMedium.copyWith(
+      color: isEliminated ? colors.contentMuted : colors.contentPrimary,
+      decoration: isEliminated ? TextDecoration.lineThrough : TextDecoration.none,
+    );
+
     return SizedBox(
       width: 76,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // 1. Avatar (Both will now align at the exact same Y position)
           Container(
             width: AppSpacing.s40,
             height: AppSpacing.s40,
@@ -228,14 +236,19 @@ class _HeaderPlayerColumn extends StatelessWidget {
             ),
           ),
           SizedBox(height: AppSpacing.xs),
-          Text(
-            player.name,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppFontStyle.bodyMedium.copyWith(
-              color: isEliminated ? colors.contentMuted : colors.contentPrimary,
-              decoration: isEliminated ? TextDecoration.lineThrough : TextDecoration.none,
+
+          // 2. Fixed-height Text container sized for exactly 2 lines
+          SizedBox(
+            height: 38, // Reserves space for 2 lines even if only 1 line exists
+            child: Align(
+              alignment: Alignment.topCenter, // Aligns 1-line text to top line
+              child: Text(
+                player.name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: textStyle,
+              ),
             ),
           ),
         ],
