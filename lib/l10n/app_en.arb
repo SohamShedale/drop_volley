@@ -97,5 +97,8 @@
     "tournament": "Tournament",
     "tournamentType": "Tournament Type",
     "eventDateAndTime": "Event Date & Time",
-    "round": "Round"
+    "round": "Round",
+    "set": "Set",
+    "game": "Game",
+    "point": "Point"
 }

@@ -272,4 +272,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get round => 'Round';
+
+  @override
+  String get set => 'Set';
+
+  @override
+  String get game => 'Game';
+
+  @override
+  String get point => 'Point';
 }

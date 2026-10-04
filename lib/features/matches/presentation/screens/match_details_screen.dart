@@ -9,6 +9,7 @@ import 'package:drop_volley/features/matches/presentation/bloc/match_details/mat
 import 'package:drop_volley/features/matches/presentation/widgets/collapsing_match_header_delegate.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_info.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_overview.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/match_points_tab.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/pinned_tabs_delegate.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
 
   List<String> _gettabs(AppLocalizations locale) => [locale.info, locale.overview, locale.points];
 
-  static const int _tabCount = 6;
+  static const int _tabCount = 3;
 
   @override
   void initState() {
@@ -108,8 +109,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
                       tournamentType: widget.tournamentType,
                       matchEntity: widget.matchEntity!,
                     ),
-                    MatchOverview(matchEntity: widget.matchEntity!),
-                    const Center(child: Text('Points')),
+                    MatchOverview(matchEntity: match),
+                    MatchPointsTab(matchEntity: match, isReversed: match.isLive),
                   ],
                 ),
               );

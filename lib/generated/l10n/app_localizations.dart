@@ -599,6 +599,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Round'**
   String get round;
+
+  /// No description provided for @set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get set;
+
+  /// No description provided for @game.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get game;
+
+  /// No description provided for @point.
+  ///
+  /// In en, this message translates to:
+  /// **'Point'**
+  String get point;
 }
 
 class _AppLocalizationsDelegate
