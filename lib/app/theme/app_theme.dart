@@ -1,7 +1,5 @@
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/app/theme/app_text_theme.dart';
-import 'package:drop_volley/core/design_system/app_radius.dart';
-import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 /// Single source of truth for application [ThemeData] configurations.
@@ -46,10 +44,10 @@ final class AppTheme {
           }
           return AppColors.light.contentMuted.withValues(alpha: 0.5);
         }),
-        thickness: WidgetStateProperty.all(AppSpacing.s6),
-        radius: Radius.circular(AppRadius.sm),
-        crossAxisMargin: AppSpacing.xxs,
-        mainAxisMargin: AppSpacing.sm,
+        thickness: WidgetStateProperty.all(6),
+        radius: Radius.circular(8),
+        crossAxisMargin: 2,
+        mainAxisMargin: 8,
       ),
     );
   }
@@ -81,10 +79,10 @@ final class AppTheme {
           }
           return AppColors.dark.contentMuted.withValues(alpha: 0.5);
         }),
-        thickness: WidgetStateProperty.all(AppSpacing.s6),
-        radius: Radius.circular(AppRadius.sm),
-        crossAxisMargin: AppSpacing.xxs,
-        mainAxisMargin: AppSpacing.sm,
+        thickness: WidgetStateProperty.all(6),
+        radius: Radius.circular(8),
+        crossAxisMargin: 2,
+        mainAxisMargin: 8,
       ),
     );
   }
