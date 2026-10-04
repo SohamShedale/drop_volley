@@ -11,6 +11,7 @@ class MatchEntity extends Equatable {
     required this.eventStatus,
     this.isScheduled = false,
     this.scheduledTime,
+    this.scheduledDate,
     this.tournamentRound,
     required this.playerA,
     required this.playerB,
@@ -24,6 +25,7 @@ class MatchEntity extends Equatable {
   final String eventStatus;
   final bool isScheduled;
   final String? scheduledTime;
+  final String? scheduledDate;
   final String? tournamentRound;
   final PlayerEntity playerA;
   final PlayerEntity playerB;
@@ -37,6 +39,7 @@ class MatchEntity extends Equatable {
     eventStatus,
     isScheduled,
     scheduledTime,
+    scheduledDate,
     tournamentRound,
     playerA,
     playerB,

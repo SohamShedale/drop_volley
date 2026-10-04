@@ -141,6 +141,7 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
                   onTap: () => context.goNamed(
                     RouteNames.matchDetails,
                     pathParameters: {AppPathParameters.tournamentName: widget.matchByTournament.tournamentName},
+                    queryParameters: {AppPathParameters.tournamentType: widget.matchByTournament.tournamentType},
                     extra: matches[index],
                   ),
                 );

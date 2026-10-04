@@ -1,4 +1,5 @@
 import 'package:drop_volley/app/theme/app_colors.dart';
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/painting.dart';
@@ -19,7 +20,9 @@ import 'package:flutter/painting.dart';
     return (status: data.eventStatus, statusColor: colors.contentMuted);
   }
 
-  final scheduled = (data.isScheduled && (data.scheduledTime?.isNotEmpty ?? false)) ? data.scheduledTime! : '';
+  final scheduled = (data.isScheduled && (data.scheduledTime?.isNotEmpty ?? false))
+      ? data.scheduledTime!.to12HourFormat() ?? ''
+      : '';
 
   return (status: scheduled, statusColor: colors.contentMuted);
 }

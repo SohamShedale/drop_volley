@@ -569,6 +569,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No statistics available'**
   String get noStatistics;
+
+  /// No description provided for @tournamentAndEventDataLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament & Event Metadata'**
+  String get tournamentAndEventDataLabel;
+
+  /// No description provided for @tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament'**
+  String get tournament;
+
+  /// No description provided for @tournamentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament Type'**
+  String get tournamentType;
+
+  /// No description provided for @eventDateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Date & Time'**
+  String get eventDateAndTime;
+
+  /// No description provided for @round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get round;
 }
 
 class _AppLocalizationsDelegate

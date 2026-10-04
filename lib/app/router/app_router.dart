@@ -112,8 +112,13 @@ final class AppRouter {
                       name: RouteNames.matchDetails,
                       builder: (context, state) {
                         final tournamentName = state.pathParameters[AppPathParameters.tournamentName] ?? '';
+                        final tournamentType = state.uri.queryParameters[AppPathParameters.tournamentType] ?? '';
                         final matchEntity = state.extra is MatchEntity ? state.extra as MatchEntity : null;
-                        return MatchDetailsScreen(tournamentName: tournamentName, matchEntity: matchEntity);
+                        return MatchDetailsScreen(
+                          tournamentName: tournamentName,
+                          tournamentType: tournamentType,
+                          matchEntity: matchEntity,
+                        );
                       },
                     ),
                   ],

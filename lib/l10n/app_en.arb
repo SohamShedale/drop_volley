@@ -92,5 +92,10 @@
     "timeline": "Timeline",
     "knockout": "Knockout",
     "matchStatisticsLabel": "Match Statistics Summary",
-    "noStatistics": "No statistics available"
+    "noStatistics": "No statistics available",
+    "tournamentAndEventDataLabel": "Tournament & Event Metadata",
+    "tournament": "Tournament",
+    "tournamentType": "Tournament Type",
+    "eventDateAndTime": "Event Date & Time",
+    "round": "Round"
 }

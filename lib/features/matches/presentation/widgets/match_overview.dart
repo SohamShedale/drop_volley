@@ -69,8 +69,10 @@ class MatchOverview extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(locale.matchStatisticsLabel, style: AppFontStyle.bodySmall.copyWith(color: colors.contentPrimary)),
+            Text(locale.matchStatisticsLabel, style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary)),
+
             SizedBox(height: AppSpacing.s20),
+
             ...statRows.map(
               (row) => Padding(
                 padding: EdgeInsets.symmetric(vertical: AppSpacing.s10),

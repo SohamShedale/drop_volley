@@ -256,4 +256,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noStatistics => 'No statistics available';
+
+  @override
+  String get tournamentAndEventDataLabel => 'Tournament & Event Metadata';
+
+  @override
+  String get tournament => 'Tournament';
+
+  @override
+  String get tournamentType => 'Tournament Type';
+
+  @override
+  String get eventDateAndTime => 'Event Date & Time';
+
+  @override
+  String get round => 'Round';
 }
