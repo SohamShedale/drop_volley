@@ -28,14 +28,7 @@ class MatchDetailsScreen extends StatefulWidget {
 class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
-  List<String> _gettabs(AppLocalizations locale) => [
-    locale.info,
-    locale.overview,
-    locale.h2h,
-    locale.points,
-    locale.timeline,
-    locale.knockout,
-  ];
+  List<String> _gettabs(AppLocalizations locale) => [locale.info, locale.overview, locale.points];
 
   static const int _tabCount = 6;
 
@@ -116,10 +109,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
                       matchEntity: widget.matchEntity!,
                     ),
                     MatchOverview(matchEntity: widget.matchEntity!),
-                    const Center(child: Text('H2H')),
                     const Center(child: Text('Points')),
-                    const Center(child: Text('Timeline')),
-                    const Center(child: Text('Knockout')),
                   ],
                 ),
               );
