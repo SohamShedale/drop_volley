@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +39,7 @@ class AppShellScaffold extends StatelessWidget {
             splashColor: Colors.transparent,
           ),
           child: NavigationBar(
-            height: 68,
+            height: AppSpacing.s72,
             indicatorColor: Colors.transparent,
             backgroundColor: context.colors.background,
             selectedIndex: navigationShell.currentIndex,
