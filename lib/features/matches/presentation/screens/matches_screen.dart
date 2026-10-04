@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:drop_volley/core/design_system/app_font_size.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
@@ -11,17 +10,12 @@ import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
-import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
-import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/date_fixtures_page.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
-import 'package:drop_volley/features/matches/presentation/widgets/match_accordion.dart';
-import 'package:drop_volley/features/matches/presentation/widgets/match_accordion_shimmer.dart';
-import 'package:drop_volley/features/matches/presentation/widgets/no_fixtures_widget.dart';
-import 'package:drop_volley/features/matches/presentation/widgets/unable_to_load.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -33,37 +27,41 @@ class MatchesScreen extends StatefulWidget {
 }
 
 class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserver {
+  late final PageController _pageController;
+  bool _isPageAnimating = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    final dateState = context.read<DateSelectionBloc>().state;
+    final initialIndex = dateState.windowDates.indexWhere((d) => d == dateState.selectedDate);
+    _pageController = PageController(initialPage: initialIndex != -1 ? initialIndex : 0);
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final bloc = context.read<FixturesBloc>();
-
     switch (state) {
       case AppLifecycleState.resumed:
         bloc.add(const ResumeLiveUpdates());
         break;
-
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
       case AppLifecycleState.detached:
         bloc.add(const PauseLiveUpdates());
         break;
-
       case AppLifecycleState.inactive:
         break;
     }
-
     super.didChangeAppLifecycleState(state);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _pageController.dispose();
     super.dispose();
   }
 
@@ -71,11 +69,9 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
     final bloc = context.read<DateSelectionBloc>();
     final initialDate = bloc.state.selectedDate;
 
-    // TODO: change claendar view, seprate function from widget
     final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: initialDate,
-      // TODO: change this years
       firstDate: DateTime(2020),
       lastDate: DateTime(2035),
     );
@@ -94,8 +90,14 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
     );
 
     fixtureBloc.add(FetchFixtures(dateTime: date));
-
     await stateFuture.timeout(const Duration(seconds: 10), onTimeout: () => fixtureBloc.state);
+  }
+
+  void _deactivateLiveIfActive() {
+    final liveCubit = context.read<LiveCubit>();
+    if (liveCubit.state.isLive) {
+      liveCubit.setLiveStatus(false);
+    }
   }
 
   @override
@@ -113,24 +115,37 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
       listeners: [
         BlocListener<DateSelectionBloc, DateSelectionState>(
           listenWhen: (previous, current) => previous.selectedDate != current.selectedDate,
-          listener: (context, state) {
-            context.read<FixturesBloc>().add(FetchFixtures(dateTime: state.selectedDate));
+          listener: (context, state) async {
+            final targetIndex = state.windowDates.indexWhere((d) => d == state.selectedDate);
+
+            if (targetIndex != -1 && _pageController.hasClients) {
+              if ((_pageController.page?.round() ?? -1) != targetIndex) {
+                _isPageAnimating = true;
+                await _pageController
+                    .animateToPage(
+                      targetIndex,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOutCubic,
+                    )
+                    .then((_) => _isPageAnimating = false);
+              }
+            }
+
+            if (context.mounted) context.read<FixturesBloc>().add(FetchFixtures(dateTime: state.selectedDate));
           },
         ),
         BlocListener<FixturesBloc, FixturesState>(
           listener: (context, state) {
-            final appsnackBar = getIt<SnackbarService>();
-
             if (state is FixturesFetchedError) {
-              unawaited(appsnackBar.showError(context, state.failure.localized(locale)));
+              unawaited(getIt<SnackbarService>().showError(context, state.failure.localized(locale)));
             }
           },
-          child: Container(),
+          child: const SizedBox.shrink(),
         ),
       ],
       child: Scaffold(
         appBar: PreferredSize(
-          preferredSize: Size.fromHeight(kToolbarHeight),
+          preferredSize: const Size.fromHeight(kToolbarHeight),
           child: Padding(
             padding: EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.s12),
             child: AppBar(
@@ -138,7 +153,6 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
               automaticallyImplyLeading: false,
               titleSpacing: 0,
               title: Row(
-                spacing: AppSpacing.s12,
                 children: [
                   Text(
                     'DropVolley',
@@ -148,14 +162,15 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
                       fontSize: AppFontSize.xxl,
                     ),
                   ),
+                  SizedBox(width: AppSpacing.s12),
                   const LiveIndicator(),
                 ],
               ),
               actions: [
-                IconButton(onPressed: () {}, icon: Icon(AppIcons.searchOutline), style: iconButtonStyle),
+                IconButton(onPressed: () {}, icon: const Icon(AppIcons.searchOutline), style: iconButtonStyle),
                 IconButton(
                   onPressed: () => _openCalendarPicker(context),
-                  icon: Icon(AppIcons.calendarMonthOutline),
+                  icon: const Icon(AppIcons.calendarMonthOutline),
                   style: iconButtonStyle,
                 ),
               ],
@@ -169,25 +184,28 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
               const Divider(height: 1),
 
               Expanded(
-                child: AppRefreshIndicator(
-                  onRefresh: () => _handleRefresh(context),
-                  child: BlocBuilder<FixturesBloc, FixturesState>(
-                    builder: (context, state) {
-                      return BlocBuilder<LiveCubit, LiveState>(
-                        builder: (context, liveState) {
-                          return CustomScrollView(
-                            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-                            slivers: [
-                              SliverPadding(
-                                padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
-                                sliver: _buildSliverContent(context, state, liveState.isLive),
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                    },
-                  ),
+                child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
+                  buildWhen: (previous, current) => previous.windowDates != current.windowDates,
+                  builder: (context, dateState) {
+                    return PageView.builder(
+                      controller: _pageController,
+                      physics: const PageScrollPhysics(),
+                      itemCount: dateState.windowDates.length,
+                      onPageChanged: (pageIndex) {
+                        if (_isPageAnimating) return;
+
+                        final targetDate = dateState.windowDates[pageIndex];
+                        _deactivateLiveIfActive();
+
+                        context.read<DateSelectionBloc>().add(DateSelected(targetDate));
+                      },
+                      itemBuilder: (context, index) {
+                        final pageDate = dateState.windowDates[index];
+
+                        return DateFixturesPage(date: pageDate, onRefresh: () => _handleRefresh(context));
+                      },
+                    );
+                  },
                 ),
               ),
             ],
@@ -196,7 +214,6 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
         floatingActionButton: BlocBuilder<DateSelectionBloc, DateSelectionState>(
           builder: (context, state) {
             final isToday = state.selectedDate == DateTime.now().dateOnly;
-
             if (isToday) return const SizedBox.shrink();
 
             return Padding(
@@ -213,51 +230,4 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
       ),
     );
   }
-}
-
-Widget _buildSliverContent(BuildContext context, FixturesState state, bool isLiveEnabled) {
-  List<MatchByTournamentEntity> getList(FixturesFetched state) {
-    return isLiveEnabled
-        ? state.matches
-              .map((tournament) {
-                final liveMatches = tournament.matches.where((match) => match.isLive).toList();
-                if (liveMatches.isEmpty) return null;
-
-                return MatchByTournamentEntity(
-                  tournamentId: tournament.tournamentId,
-                  tournamentName: tournament.tournamentName,
-                  tournamentType: tournament.tournamentType,
-                  matches: liveMatches,
-                );
-              })
-              .whereType<MatchByTournamentEntity>()
-              .toList()
-        : state.matches;
-  }
-
-  if (state is FixturesLoading) {
-    return SliverList.separated(
-      itemCount: 4,
-      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
-      itemBuilder: (_, _) => const MatchAccordionShimmer(),
-    );
-  }
-
-  if (state is FixturesFetched) {
-    final matches = getList(state);
-
-    if (state.matches.isEmpty) {
-      return SliverFillRemaining(hasScrollBody: false, child: NoFixturesWidget());
-    }
-
-    return SliverList.separated(
-      itemCount: matches.length,
-      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
-      itemBuilder: (context, index) {
-        return MatchAccordion(matchByTournament: matches[index], initiallyExpanded: true);
-      },
-    );
-  }
-
-  return const SliverFillRemaining(child: UnableToLoad());
 }

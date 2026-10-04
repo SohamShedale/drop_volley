@@ -1,5 +1,6 @@
 import 'package:drop_volley/app/app_shell_scaffold.dart';
 import 'package:drop_volley/app/router/app_page.dart';
+import 'package:drop_volley/app/router/app_path_parameters.dart';
 import 'package:drop_volley/app/router/app_routes.dart';
 import 'package:drop_volley/app/router/go_router_refresh_notifier.dart';
 import 'package:drop_volley/app/router/navigation_shell_scope.dart';
@@ -8,6 +9,8 @@ import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
+import 'package:drop_volley/features/matches/presentation/screens/match_details_screen.dart';
 import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/language_screen.dart';
@@ -103,6 +106,22 @@ final class AppRouter {
                   path: AppRoutes.matches,
                   name: RouteNames.matches,
                   builder: (context, state) => const MatchesScreen(key: WidgetKeys.matchesScreen),
+                  routes: [
+                    _buildRoute(
+                      path: AppRoutes.matcheDetails,
+                      name: RouteNames.matchDetails,
+                      builder: (context, state) {
+                        final tournamentName = state.pathParameters[AppPathParameters.tournamentName] ?? '';
+                        final tournamentType = state.uri.queryParameters[AppPathParameters.tournamentType] ?? '';
+                        final matchEntity = state.extra is MatchEntity ? state.extra as MatchEntity : null;
+                        return MatchDetailsScreen(
+                          tournamentName: tournamentName,
+                          tournamentType: tournamentType,
+                          matchEntity: matchEntity,
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),

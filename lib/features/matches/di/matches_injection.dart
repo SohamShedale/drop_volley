@@ -17,8 +17,10 @@ import 'package:drop_volley/features/matches/domain/usecases/disconnect_live_mat
 import 'package:drop_volley/features/matches/domain/usecases/fetch_fixtures_usecase.dart';
 import 'package:drop_volley/features/matches/domain/usecases/seed_live_fixtures_usecase.dart';
 import 'package:drop_volley/features/matches/domain/usecases/watch_live_fixtures_usecase.dart';
+import 'package:drop_volley/features/matches/domain/usecases/watch_match_usecase.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/match_details/match_details_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
 import 'package:get_it/get_it.dart';
 
@@ -47,6 +49,7 @@ void registerMatchesDependencies(GetIt getIt) {
     ..registerLazySingleton<FetchFixturesUsecase>(() => FetchFixturesUsecase(getIt<MatchesRepository>()))
     ..registerLazySingleton<ConnectLiveMatchesUsecase>(() => ConnectLiveMatchesUsecase(getIt<MatchesRepository>()))
     ..registerLazySingleton<WatchLiveFixturesUsecase>(() => WatchLiveFixturesUsecase(getIt<MatchesRepository>()))
+    ..registerLazySingleton<WatchMatchUsecase>(() => WatchMatchUsecase(getIt<MatchesRepository>()))
     ..registerLazySingleton<DisconnectLiveMatchesUsecase>(
       () => DisconnectLiveMatchesUsecase(getIt<MatchesRepository>()),
     )
@@ -62,5 +65,6 @@ void registerMatchesDependencies(GetIt getIt) {
         seedLiveFixturesUsecase: getIt<SeedLiveFixturesUsecase>(),
       )..add(FetchFixtures(dateTime: DateTime.now())),
     )
+    ..registerFactory(() => MatchDetailsBloc(getIt<WatchMatchUsecase>()))
     ..registerFactory<LiveCubit>(() => LiveCubit());
 }

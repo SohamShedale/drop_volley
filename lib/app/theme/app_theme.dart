@@ -37,6 +37,18 @@ final class AppTheme {
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
       ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.dragged)) {
+            return AppColors.light.primary;
+          }
+          return AppColors.light.contentMuted.withValues(alpha: 0.5);
+        }),
+        thickness: WidgetStateProperty.all(6),
+        radius: Radius.circular(8),
+        crossAxisMargin: 2,
+        mainAxisMargin: 8,
+      ),
     );
   }
 
@@ -59,6 +71,18 @@ final class AppTheme {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.dragged)) {
+            return AppColors.dark.primary;
+          }
+          return AppColors.dark.contentMuted.withValues(alpha: 0.5);
+        }),
+        thickness: WidgetStateProperty.all(6),
+        radius: Radius.circular(8),
+        crossAxisMargin: 2,
+        mainAxisMargin: 8,
       ),
     );
   }

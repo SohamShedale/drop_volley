@@ -515,6 +515,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try Again'**
   String get tryAgain;
+
+  /// No description provided for @matchDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Details'**
+  String get matchDetails;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @info.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get info;
+
+  /// No description provided for @h2h.
+  ///
+  /// In en, this message translates to:
+  /// **'H2H'**
+  String get h2h;
+
+  /// No description provided for @points.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get points;
+
+  /// No description provided for @timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get timeline;
+
+  /// No description provided for @knockout.
+  ///
+  /// In en, this message translates to:
+  /// **'Knockout'**
+  String get knockout;
+
+  /// No description provided for @matchStatisticsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Statistics Summary'**
+  String get matchStatisticsLabel;
+
+  /// No description provided for @noStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'No statistics available'**
+  String get noStatistics;
+
+  /// No description provided for @tournamentAndEventDataLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament & Event Metadata'**
+  String get tournamentAndEventDataLabel;
+
+  /// No description provided for @tournament.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament'**
+  String get tournament;
+
+  /// No description provided for @tournamentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament Type'**
+  String get tournamentType;
+
+  /// No description provided for @eventDateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Date & Time'**
+  String get eventDateAndTime;
+
+  /// No description provided for @round.
+  ///
+  /// In en, this message translates to:
+  /// **'Round'**
+  String get round;
+
+  /// No description provided for @set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get set;
+
+  /// No description provided for @game.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get game;
+
+  /// No description provided for @point.
+  ///
+  /// In en, this message translates to:
+  /// **'Point'**
+  String get point;
 }
 
 class _AppLocalizationsDelegate

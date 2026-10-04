@@ -29,6 +29,7 @@ class UnableToLoad extends StatelessWidget {
           SizedBox(height: AppSpacing.md),
 
           AppButton(
+            // TODO: add ontap function
             onTap: () {},
             text: locale.tryAgain,
             icon: Icon(AppIcons.refresh, color: colors.onPrimary),

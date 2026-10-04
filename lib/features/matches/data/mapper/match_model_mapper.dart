@@ -1,3 +1,4 @@
+import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/features/matches/data/mapper/point_by_point_model_mapper.dart';
 import 'package:drop_volley/features/matches/data/mapper/statistic_model_mapper.dart';
 import 'package:drop_volley/features/matches/data/models/match_model.dart';
@@ -16,6 +17,7 @@ extension MatchModelMapper on MatchModel {
       eventStatus: eventStatus,
       isScheduled: isScheduled,
       scheduledTime: scheduledTime,
+      scheduledDate: getScheduledDate,
       tournamentRound: tournamentRoundStatus,
       playerA: PlayerEntity(
         playerId: firstPlayerKey,
@@ -52,6 +54,10 @@ extension MatchModelMapper on MatchModel {
       return (true, eventTime);
     }
     return (false, null);
+  }
+
+  String? get getScheduledDate {
+    return eventDate.yyyyMmDd;
   }
 
   (String?, String?) get currentGameScores {

@@ -230,4 +230,55 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try Again';
+
+  @override
+  String get matchDetails => 'Match Details';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get info => 'Info';
+
+  @override
+  String get h2h => 'H2H';
+
+  @override
+  String get points => 'Points';
+
+  @override
+  String get timeline => 'Timeline';
+
+  @override
+  String get knockout => 'Knockout';
+
+  @override
+  String get matchStatisticsLabel => 'Match Statistics Summary';
+
+  @override
+  String get noStatistics => 'No statistics available';
+
+  @override
+  String get tournamentAndEventDataLabel => 'Tournament & Event Metadata';
+
+  @override
+  String get tournament => 'Tournament';
+
+  @override
+  String get tournamentType => 'Tournament Type';
+
+  @override
+  String get eventDateAndTime => 'Event Date & Time';
+
+  @override
+  String get round => 'Round';
+
+  @override
+  String get set => 'Set';
+
+  @override
+  String get game => 'Game';
+
+  @override
+  String get point => 'Point';
 }

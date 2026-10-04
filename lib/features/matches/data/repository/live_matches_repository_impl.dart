@@ -36,6 +36,14 @@ class LiveMatchesRepositoryImpl implements LiveMatchesRepository {
   }
 
   @override
+  Stream<MatchEntity> watchMatch(int matchId) {
+    return stream.expand(
+      (tournaments) =>
+          tournaments.expand((tournaments) => tournaments.matches).where((match) => match.matchId == matchId),
+    );
+  }
+
+  @override
   void seedFixtures(List<MatchByTournamentEntity> fixtures) {
     _fixtures = fixtures
         .map(
