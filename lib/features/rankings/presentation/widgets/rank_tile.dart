@@ -4,6 +4,7 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/widgets/dynamic_country_flag.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -42,8 +43,7 @@ class RankTile extends StatelessWidget {
                     rank.playerRank.toString(),
                     style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentMuted),
                   ),
-                  // TODO: change flag
-                  Icon(Icons.flag),
+                  DynamicCountryFlag(countryName: rank.country),
                   Expanded(
                     child: Text(
                       rank.playerName,
