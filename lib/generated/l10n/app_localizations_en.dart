@@ -280,4 +280,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get point => 'Point';
+
+  @override
+  String get couldNotLoadRankingsTitle => 'Couldn\'t load rankings';
+
+  @override
+  String get couldNotLoadRankingsMessage =>
+      'Something went wrong while fetching the leaderboard. Please check your connection and try again.';
 }

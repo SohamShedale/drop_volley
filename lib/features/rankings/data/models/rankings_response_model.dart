@@ -5,13 +5,13 @@ part 'rankings_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class RankingsResponseModel {
-  const RankingsResponseModel({required this.success, required this.result});
+  const RankingsResponseModel({required this.success, this.result});
 
   @JsonKey(name: 'success')
   final int success;
 
-  @JsonKey(name: 'event_key')
-  final List<RankingsModel> result;
+  @JsonKey(name: 'result', defaultValue: [])
+  final List<RankingsModel>? result;
 
   factory RankingsResponseModel.fromJson(Map<String, dynamic> json) => _$RankingsResponseModelFromJson(json);
 

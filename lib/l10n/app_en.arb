@@ -100,5 +100,7 @@
     "round": "Round",
     "set": "Set",
     "game": "Game",
-    "point": "Point"
+    "point": "Point",
+    "couldNotLoadRankingsTitle": "Couldn't load rankings",
+    "couldNotLoadRankingsMessage": "Something went wrong while fetching the leaderboard. Please check your connection and try again."
 }

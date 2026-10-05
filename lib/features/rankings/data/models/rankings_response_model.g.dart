@@ -10,14 +10,16 @@ RankingsResponseModel _$RankingsResponseModelFromJson(
   Map<String, dynamic> json,
 ) => RankingsResponseModel(
   success: (json['success'] as num).toInt(),
-  result: (json['event_key'] as List<dynamic>)
-      .map((e) => RankingsModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  result:
+      (json['result'] as List<dynamic>?)
+          ?.map((e) => RankingsModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      [],
 );
 
 Map<String, dynamic> _$RankingsResponseModelToJson(
   RankingsResponseModel instance,
 ) => <String, dynamic>{
   'success': instance.success,
-  'event_key': instance.result.map((e) => e.toJson()).toList(),
+  'result': instance.result?.map((e) => e.toJson()).toList(),
 };

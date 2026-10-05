@@ -1,0 +1,107 @@
+import 'dart:async';
+
+import 'package:drop_volley/app/router/navigation_shell_scope.dart';
+import 'package:drop_volley/core/constants/app_enums.dart';
+import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/di/injection.dart';
+import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
+import 'package:drop_volley/core/extensions/localization_extension.dart';
+import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
+import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
+import 'package:drop_volley/features/rankings/presentation/bloc/rankings_bloc.dart';
+import 'package:drop_volley/features/rankings/presentation/widgets/no_rankings_widget.dart';
+import 'package:drop_volley/features/rankings/presentation/widgets/rank_tile.dart';
+import 'package:drop_volley/features/rankings/presentation/widgets/ranking_screen_shimmer.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class RankingsScreen extends StatefulWidget {
+  const RankingsScreen({super.key});
+
+  @override
+  State<RankingsScreen> createState() => _RankingsScreenState();
+}
+
+class _RankingsScreenState extends State<RankingsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final rankingsBloc = context.read<RankingsBloc>();
+    if (rankingsBloc.state is! RankingsFetched) {
+      rankingsBloc.add(FetchRankings(eventType: EventType.atp));
+    }
+  }
+
+  Future<void> _handleRefresh(BuildContext context) async {
+    final rankingBloc = context.read<RankingsBloc>();
+
+    final stateFuture = rankingBloc.stream.firstWhere(
+      (state) => state is RankingsFetched || state is RankingsFetchError,
+    );
+
+    rankingBloc.add(FetchRankings(eventType: EventType.atp));
+    await stateFuture.timeout(const Duration(seconds: 10), onTimeout: () => rankingBloc.state);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final locale = context.locale;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(locale.rankings, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+      ),
+      body: SafeArea(
+        child: PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
+            NavigationShellScope.of(context).goBranch(0);
+          },
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            child: AppRefreshIndicator(
+              onRefresh: () => _handleRefresh(context),
+              child: BlocConsumer<RankingsBloc, RankingsState>(
+                listener: (context, state) {
+                  if (state is RankingsFetchError) {
+                    unawaited(getIt<SnackbarService>().showError(context, state.failure.localized(locale)));
+                  }
+                },
+                builder: (context, state) {
+                  if (state is RankingsLoading) {
+                    return const RankingScreenShimmer();
+                  }
+
+                  if (state is RankingsFetched) {
+                    final rankings = state.rankings;
+
+                    if (rankings.isEmpty) {
+                      return NoRankingsWidget();
+                    }
+
+                    return ListView.builder(
+                      itemExtent: AppSpacing.s72,
+                      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                      itemCount: rankings.length,
+                      itemBuilder: (context, index) {
+                        final rank = rankings[index];
+
+                        return RankTile(rank: rank);
+                      },
+                    );
+                  }
+
+                  return const NoRankingsWidget();
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

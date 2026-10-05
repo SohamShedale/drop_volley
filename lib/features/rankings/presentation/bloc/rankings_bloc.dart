@@ -23,7 +23,8 @@ class RankingsBloc extends Bloc<RankingsEvent, RankingsState> {
 
     switch (result) {
       case Success(:final data):
-        emit(RankingsFetched(rankings: data));
+        final sortedRankings = data..sort((a, b) => a.playerRank.compareTo(b.playerRank));
+        emit(RankingsFetched(rankings: sortedRankings));
       case FailureResult(:final failure):
         emit(RankingsFetchError(failure: failure));
     }

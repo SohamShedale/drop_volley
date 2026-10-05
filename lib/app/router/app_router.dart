@@ -12,6 +12,7 @@ import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/presentation/screens/match_details_screen.dart';
 import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
+import 'package:drop_volley/features/rankings/presentation/screens/rankings_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/language_screen.dart';
 import 'package:drop_volley/features/settings/presentation/screens/settings_screen.dart';
@@ -133,7 +134,7 @@ final class AppRouter {
                 _buildRoute(
                   path: AppRoutes.rankings,
                   name: RouteNames.rankings,
-                  builder: (context, state) => Scaffold(body: Center(child: Text('Rankings'))),
+                  builder: (context, state) => const RankingsScreen(),
                 ),
               ],
             ),

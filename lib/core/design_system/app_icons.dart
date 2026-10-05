@@ -26,4 +26,7 @@ final class AppIcons {
   static const IconData personAddOutline = Icons.person_add_outlined;
   static const IconData refresh = Icons.refresh;
   static const IconData arrowBack = Icons.arrow_back;
+  static const IconData arrowUpward = Icons.arrow_upward_rounded;
+  static const IconData arrowDownWard = Icons.arrow_downward_rounded;
+  static const IconData remove = Icons.remove;
 }

@@ -19,7 +19,7 @@ class RankingsRepositoryImpl implements RankingsRepository {
     return safeCall(() async {
       final rankings = await _remoteDatasource.fetchRankings(eventType);
 
-      return rankings.result.map((rank) => rank.toEntity()).toList();
+      return rankings.result?.map((rank) => rank.toEntity()).toList() ?? [];
     });
   }
 }
