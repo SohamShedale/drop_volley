@@ -8,6 +8,7 @@ import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
+import 'package:drop_volley/features/rankings/presentation/bloc/rankings_bloc.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ class App extends StatefulWidget {
     this.router,
     this.dateSelectionBloc,
     this.fixturesBloc,
+    this.rankingsBloc,
     this.liveCubit,
   });
 
@@ -31,6 +33,7 @@ class App extends StatefulWidget {
   final SettingsCubit? settingsCubit;
   final DateSelectionBloc? dateSelectionBloc;
   final FixturesBloc? fixturesBloc;
+  final RankingsBloc? rankingsBloc;
   final LiveCubit? liveCubit;
 
   @override
@@ -43,6 +46,7 @@ class _AppState extends State<App> {
   late final SettingsCubit _settingsCubit;
   late final DateSelectionBloc _dateSelectionBloc;
   late final FixturesBloc _fixturesBloc;
+  late final RankingsBloc _rankingsBloc;
   late final bool _ownsRouter;
   late final LiveCubit _liveCubit;
 
@@ -53,6 +57,7 @@ class _AppState extends State<App> {
     _settingsCubit = widget.settingsCubit ?? getIt<SettingsCubit>();
     _dateSelectionBloc = widget.dateSelectionBloc ?? getIt<DateSelectionBloc>();
     _fixturesBloc = widget.fixturesBloc ?? getIt<FixturesBloc>();
+    _rankingsBloc = widget.rankingsBloc ?? getIt<RankingsBloc>();
     _liveCubit = widget.liveCubit ?? getIt<LiveCubit>();
 
     final injectedRouter = widget.router;
@@ -81,6 +86,7 @@ class _AppState extends State<App> {
         BlocProvider<AuthBloc>.value(value: _authBloc),
         BlocProvider<DateSelectionBloc>.value(value: _dateSelectionBloc),
         BlocProvider<FixturesBloc>.value(value: _fixturesBloc),
+        BlocProvider<RankingsBloc>.value(value: _rankingsBloc),
         BlocProvider<LiveCubit>.value(value: _liveCubit),
       ],
       child: ScreenUtilInit(
