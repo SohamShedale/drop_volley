@@ -7,8 +7,12 @@ final class ApiEndpoints {
   // Fixtures
   static const String fixtures = '${_method}get_fixtures';
 
+  // Rankings
+  static const String rankings = '${_method}get_standings';
+
   // Query Parameters
   static const String dateStart = 'date_start';
   static const String dateStop = 'date_stop';
   static const String timezone = 'timezone';
+  static const String eventType = 'event_type';
 }

@@ -16,6 +16,7 @@ import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
 import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:drop_volley/features/auth/di/auth_injection.dart';
 import 'package:drop_volley/features/matches/di/matches_injection.dart';
+import 'package:drop_volley/features/rankings/di/rankings_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
@@ -34,6 +35,7 @@ Future<void> configureDependencies() async {
   getIt.registerSingleton<SplashBloc>(SplashBloc());
   registerAuthDependencies(getIt);
   registerMatchesDependencies(getIt);
+  registerRankingsDependencies(getIt);
 }
 
 Future<void> _registerCore() async {

@@ -617,6 +617,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Point'**
   String get point;
+
+  /// No description provided for @couldNotLoadRankingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load rankings'**
+  String get couldNotLoadRankingsTitle;
+
+  /// No description provided for @couldNotLoadRankingsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while fetching the leaderboard. Please check your connection and try again.'**
+  String get couldNotLoadRankingsMessage;
+
+  /// No description provided for @searchPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Players...'**
+  String get searchPlayers;
+
+  /// No description provided for @searchTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Tournaments...'**
+  String get searchTournaments;
+
+  /// No description provided for @noPlayerFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No players found'**
+  String get noPlayerFound;
 }
 
 class _AppLocalizationsDelegate

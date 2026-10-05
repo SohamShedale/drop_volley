@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/date_time_extension.dart';
+import 'package:drop_volley/core/utils/check_scrollbar_touch.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
@@ -12,7 +13,6 @@ import 'package:drop_volley/features/matches/presentation/widgets/match_accordio
 import 'package:drop_volley/features/matches/presentation/widgets/no_fixtures_widget.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/unable_to_load.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DateFixturesPage extends StatefulWidget {
@@ -27,7 +27,6 @@ class DateFixturesPage extends StatefulWidget {
 
 class _DateFixturesPageState extends State<DateFixturesPage> {
   late final ScrollController _scrollController;
-  static final double _scrollbarHitWidth = AppSpacing.s28;
 
   @override
   void initState() {
@@ -39,14 +38,6 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
   void dispose() {
     _scrollController.dispose();
     super.dispose();
-  }
-
-  void _checkScrollbarTouch(PointerDownEvent event, BuildContext context) {
-    final screenWidth = MediaQuery.sizeOf(context).width;
-
-    if (event.position.dx >= screenWidth - _scrollbarHitWidth) {
-      unawaited(HapticFeedback.vibrate());
-    }
   }
 
   @override
@@ -62,7 +53,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
           return BlocBuilder<LiveCubit, LiveState>(
             builder: (context, liveState) {
               return Listener(
-                onPointerDown: (event) => _checkScrollbarTouch(event, context),
+                onPointerDown: (event) => checkScrollbarTouch(event, context),
                 behavior: HitTestBehavior.translucent,
                 child: Scrollbar(
                   controller: _scrollController,
@@ -71,7 +62,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
                   child: CustomScrollView(
                     key: WidgetKeys.fixturesDate(date),
                     controller: _scrollController,
-                    physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                    physics: const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
                     slivers: [
                       SliverPadding(
                         padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
