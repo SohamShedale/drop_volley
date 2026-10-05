@@ -102,18 +102,12 @@ class _RankingsScreenState extends State<RankingsScreen> {
                       }
                     },
                     builder: (context, state) {
-                      if (state is RankingsLoading) {
-                        return const RankingScreenShimmer();
-                      }
+                      return switch (state) {
+                        RankingsInitial() || RankingsLoading() => const RankingScreenShimmer(),
 
-                      if (state is RankingsFetched) {
-                        final rankings = state.rankings;
+                        RankingsFetched(:final rankings) when rankings.isEmpty => const NoRankingsWidget(),
 
-                        if (rankings.isEmpty) {
-                          return NoRankingsWidget();
-                        }
-
-                        return Listener(
+                        RankingsFetched(:final rankings) => Listener(
                           onPointerDown: (event) => checkScrollbarTouch(event, context),
                           behavior: HitTestBehavior.translucent,
                           child: Scrollbar(
@@ -125,7 +119,7 @@ class _RankingsScreenState extends State<RankingsScreen> {
                               child: ListView.builder(
                                 controller: _scrollController,
                                 itemExtent: AppSpacing.s72,
-                                physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                                physics: const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
                                 itemCount: rankings.length,
                                 itemBuilder: (context, index) {
                                   final rank = rankings[index];
@@ -134,10 +128,10 @@ class _RankingsScreenState extends State<RankingsScreen> {
                               ),
                             ),
                           ),
-                        );
-                      }
+                        ),
 
-                      return const NoRankingsWidget();
+                        RankingsFetchError() => const NoRankingsWidget(),
+                      };
                     },
                   ),
                 ),

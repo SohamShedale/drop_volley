@@ -62,7 +62,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
                   child: CustomScrollView(
                     key: WidgetKeys.fixturesDate(date),
                     controller: _scrollController,
-                    physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                    physics: const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
                     slivers: [
                       SliverPadding(
                         padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
