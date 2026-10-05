@@ -18,12 +18,16 @@ final class RankingsLoading extends RankingsState {
 }
 
 final class RankingsFetched extends RankingsState {
-  const RankingsFetched({required this.rankings, super.selectedEventType});
+  const RankingsFetched({required this.rankings, required this.selectedEventType, this.searchQuery});
 
   final List<RankingsEntity> rankings;
+  @override
+  // ignore: overridden_fields
+  final EventType selectedEventType;
+  final String? searchQuery;
 
   @override
-  List<Object> get props => [rankings, selectedEventType];
+  List<Object?> get props => [rankings, selectedEventType, searchQuery];
 }
 
 final class RankingsFetchError extends RankingsState {
@@ -33,4 +37,13 @@ final class RankingsFetchError extends RankingsState {
 
   @override
   List<Object> get props => [failure, selectedEventType];
+}
+
+final class SearchedPlayers extends RankingsState {
+  const SearchedPlayers({required this.searchedPlayers});
+
+  final List<RankingsEntity> searchedPlayers;
+
+  @override
+  List<Object?> get props => [searchedPlayers];
 }

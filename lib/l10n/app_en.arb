@@ -102,5 +102,8 @@
     "game": "Game",
     "point": "Point",
     "couldNotLoadRankingsTitle": "Couldn't load rankings",
-    "couldNotLoadRankingsMessage": "Something went wrong while fetching the leaderboard. Please check your connection and try again."
+    "couldNotLoadRankingsMessage": "Something went wrong while fetching the leaderboard. Please check your connection and try again.",
+    "searchPlayers": "Search Players...",
+    "searchTournaments": "Search Tournaments...",
+    "noPlayerFound": "No players found"
 }

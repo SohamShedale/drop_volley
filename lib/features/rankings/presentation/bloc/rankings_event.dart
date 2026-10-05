@@ -15,3 +15,12 @@ final class FetchRankings extends RankingsEvent {
   @override
   List<Object> get props => [eventType];
 }
+
+final class SearchPlayer extends RankingsEvent {
+  const SearchPlayer({required this.query});
+
+  final String query;
+
+  @override
+  List<Object> get props => [query];
+}

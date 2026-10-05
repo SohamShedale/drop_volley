@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:drop_volley/app/router/navigation_shell_scope.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
@@ -11,6 +12,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/utils/check_scrollbar_touch.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
+import 'package:drop_volley/core/widgets/app_search_field.dart';
 import 'package:drop_volley/features/rankings/presentation/bloc/rankings_bloc.dart';
 import 'package:drop_volley/features/rankings/presentation/widgets/event_type_toggle.dart';
 import 'package:drop_volley/features/rankings/presentation/widgets/no_rankings_widget.dart';
@@ -28,11 +30,13 @@ class RankingsScreen extends StatefulWidget {
 
 class _RankingsScreenState extends State<RankingsScreen> {
   late final ScrollController _scrollController;
+  late final TextEditingController _textEditingController;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
+    _textEditingController = TextEditingController();
 
     final rankingsBloc = context.read<RankingsBloc>();
     if (rankingsBloc.state is! RankingsFetched) {
@@ -77,19 +81,31 @@ class _RankingsScreenState extends State<RankingsScreen> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                child: BlocBuilder<RankingsBloc, RankingsState>(
-                  buildWhen: (previous, current) => previous.selectedEventType != current.selectedEventType,
-                  builder: (context, state) {
-                    return EventTypeToggle(
-                      value: state.selectedEventType,
-                      onChanged: (newType) {
-                        if (newType != state.selectedEventType) {
-                          context.read<RankingsBloc>().add(FetchRankings(eventType: newType));
-                        }
+                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.lg),
+                child: Column(
+                  spacing: AppSpacing.md,
+                  children: [
+                    AppSearchField(
+                      controller: _textEditingController,
+                      label: locale.searchPlayers,
+                      onChanged: (value) {
+                        context.read<RankingsBloc>().add(SearchPlayer(query: value));
                       },
-                    );
-                  },
+                    ),
+                    BlocBuilder<RankingsBloc, RankingsState>(
+                      buildWhen: (previous, current) => previous.selectedEventType != current.selectedEventType,
+                      builder: (context, state) {
+                        return EventTypeToggle(
+                          value: state.selectedEventType,
+                          onChanged: (newType) {
+                            if (newType != state.selectedEventType) {
+                              context.read<RankingsBloc>().add(FetchRankings(eventType: newType));
+                            }
+                          },
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
               Expanded(
@@ -105,7 +121,15 @@ class _RankingsScreenState extends State<RankingsScreen> {
                       return switch (state) {
                         RankingsInitial() || RankingsLoading() => const RankingScreenShimmer(),
 
-                        RankingsFetched(:final rankings) when rankings.isEmpty => const NoRankingsWidget(),
+                        RankingsFetched(:final rankings, searchQuery: final query)
+                            when rankings.isEmpty && query != null && query.isNotEmpty =>
+                          NoRankingsWidget(iconData: AppIcons.searchOff, title: locale.noPlayerFound),
+
+                        RankingsFetched(:final rankings) when rankings.isEmpty => NoRankingsWidget(
+                          iconData: AppIcons.leaderBoardOutline,
+                          title: locale.couldNotLoadRankingsTitle,
+                          message: locale.couldNotLoadRankingsMessage,
+                        ),
 
                         RankingsFetched(:final rankings) => Listener(
                           onPointerDown: (event) => checkScrollbarTouch(event, context),
@@ -130,7 +154,13 @@ class _RankingsScreenState extends State<RankingsScreen> {
                           ),
                         ),
 
-                        RankingsFetchError() => const NoRankingsWidget(),
+                        RankingsFetchError() => NoRankingsWidget(
+                          iconData: AppIcons.leaderBoardOutline,
+                          title: locale.couldNotLoadRankingsTitle,
+                          message: locale.couldNotLoadRankingsMessage,
+                        ),
+
+                        _ => const SizedBox.shrink(),
                       };
                     },
                   ),
