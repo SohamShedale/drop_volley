@@ -17,16 +17,16 @@ class RankingsBloc extends Bloc<RankingsEvent, RankingsState> {
   final FetchRankingsUsecase _fetchRankingsUsecase;
 
   Future<void> _onFetchRankings(FetchRankings event, Emitter<RankingsState> emit) async {
-    emit(const RankingsLoading());
+    emit(RankingsLoading(selectedEventType: event.eventType));
 
     final result = await _fetchRankingsUsecase(event.eventType);
 
     switch (result) {
       case Success(:final data):
-        final sortedRankings = data..sort((a, b) => a.playerRank.compareTo(b.playerRank));
-        emit(RankingsFetched(rankings: sortedRankings));
+        final sortedRankings = List<RankingsEntity>.from(data)..sort((a, b) => a.playerRank.compareTo(b.playerRank));
+        emit(RankingsFetched(rankings: sortedRankings, selectedEventType: event.eventType));
       case FailureResult(:final failure):
-        emit(RankingsFetchError(failure: failure));
+        emit(RankingsFetchError(failure: failure, selectedEventType: event.eventType));
     }
   }
 }

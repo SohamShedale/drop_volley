@@ -9,7 +9,12 @@ class DynamicCountryFlag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Country? country = CountryService().findByName(countryName);
+    final Country? country;
+    if (countryName.contains('USA')) {
+      country = CountryService().findByCode('US');
+    } else {
+      country = CountryService().findByName(countryName);
+    }
 
     if (country == null) {
       return const Text('🏳️');
