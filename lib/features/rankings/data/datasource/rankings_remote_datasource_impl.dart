@@ -25,6 +25,7 @@ class RankingsRemoteDatasourceImpl implements RankingsRemoteDatasource {
         throw ServerException();
       }
 
+      _logger.info('$type rankings fetched successfully');
       return response;
     } on AppException catch (e, stackTrace) {
       _logger.error('Error in fetching $type rankings', error: e, stackTrace: stackTrace);
