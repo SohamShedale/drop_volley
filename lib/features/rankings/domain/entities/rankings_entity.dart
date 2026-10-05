@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 
 class RankingsEntity extends Equatable {
   const RankingsEntity({
-    required this.playerrank,
+    required this.playerRank,
     required this.playerId,
     required this.playerName,
     required this.league,
@@ -12,7 +12,7 @@ class RankingsEntity extends Equatable {
     required this.points,
   });
 
-  final int playerrank;
+  final int playerRank;
   final int playerId;
   final String playerName;
   final String league;
@@ -21,5 +21,5 @@ class RankingsEntity extends Equatable {
   final String points;
 
   @override
-  List<Object> get props => [playerrank, playerId, playerName, league, movement, country, points];
+  List<Object> get props => [playerRank, playerId, playerName, league, movement, country, points];
 }
