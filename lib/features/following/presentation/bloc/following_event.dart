@@ -7,6 +7,15 @@ sealed class FollowingEvent extends Equatable {
   List<Object> get props => [];
 }
 
+final class ChangeFollowingType extends FollowingEvent {
+  const ChangeFollowingType(this.type);
+
+  final FollowingType type;
+
+  @override
+  List<Object> get props => [type];
+}
+
 final class GetAllPlayers extends FollowingEvent {
   const GetAllPlayers();
 }

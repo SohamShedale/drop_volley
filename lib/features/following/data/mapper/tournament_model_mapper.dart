@@ -7,8 +7,8 @@ extension TournamentModelMapper on TournamentModel {
       tournamentKey: tournamentKey,
       tournamentName: tournamentName,
       eventKey: eventTypeKey,
-      eventName: eventTypeType,
-      tournamentSurface: tournamentSourface,
+      eventType: eventTypeType,
+      tournamentSurface: tournamentSourface ?? '',
     );
   }
 }

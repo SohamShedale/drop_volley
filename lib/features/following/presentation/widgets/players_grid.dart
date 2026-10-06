@@ -1,0 +1,113 @@
+import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_radius.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/extensions/capitalize_extension.dart';
+import 'package:drop_volley/core/extensions/localization_extension.dart';
+import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/widgets/app_button.dart';
+import 'package:drop_volley/core/widgets/dynamic_country_flag.dart';
+import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
+import 'package:flutter/material.dart';
+
+class PlayersGrid extends StatelessWidget {
+  const PlayersGrid({super.key, required this._scrollController, required this.players});
+
+  final ScrollController _scrollController;
+  final List<RankingsEntity> players;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final locale = context.locale;
+
+    return Expanded(
+      child: GridView.builder(
+        controller: _scrollController,
+        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          childAspectRatio: 0.82,
+          crossAxisSpacing: AppSpacing.s12,
+          mainAxisSpacing: AppSpacing.s12,
+        ),
+        itemCount: players.length,
+        itemBuilder: (context, index) {
+          final player = players[index];
+
+          return RepaintBoundary(
+            child: Container(
+              padding: EdgeInsets.all(AppSpacing.s12),
+              decoration: BoxDecoration(
+                color: colors.surfaceDefault,
+                border: Border.all(color: colors.borderSubtle, width: 2),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: AppSpacing.xxl,
+                    height: AppSpacing.xxl,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors.surfaceElevated,
+                      border: Border.all(color: colors.borderSubtle, width: 1.5),
+                    ),
+                    child: Text(player.playerName.initials()),
+                  ),
+
+                  SizedBox(height: AppSpacing.xs),
+
+                  SizedBox(
+                    height: AppSpacing.s40,
+                    child: Center(
+                      child: Text(
+                        player.playerName,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(height: AppSpacing.xs),
+
+                  if (!player.country.toLowerCase().contains('world'))
+                    Row(
+                      spacing: AppSpacing.sm,
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        DynamicCountryFlag(countryName: player.country),
+                        Flexible(
+                          child: Text(
+                            player.country,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                  const Spacer(),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: AppButton(
+                      onTap: () {},
+                      text: locale.follow,
+                      backgroundColor: colors.primary,
+                      textStyle: AppFontStyle.labelSmall.copyWith(color: colors.onPrimary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

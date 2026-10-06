@@ -9,6 +9,10 @@ sealed class FollowingState extends Equatable {
   List<Object> get props => [selectedFollowingType];
 }
 
+final class Loading extends FollowingState {
+  const Loading({super.selectedFollowingType});
+}
+
 final class FollowingInitial extends FollowingState {
   const FollowingInitial({super.selectedFollowingType});
 }
@@ -19,7 +23,16 @@ final class FetchedPlayers extends FollowingState {
   final List<RankingsEntity> players;
 
   @override
-  List<Object> get props => [players];
+  List<Object> get props => [players, selectedFollowingType];
+}
+
+final class FetchedTours extends FollowingState {
+  const FetchedTours({required this.tours, super.selectedFollowingType});
+
+  final List<TournamentEntity> tours;
+
+  @override
+  List<Object> get props => [tours, selectedFollowingType];
 }
 
 final class FetchingError extends FollowingState {
@@ -28,5 +41,5 @@ final class FetchingError extends FollowingState {
   final Failure failure;
 
   @override
-  List<Object> get props => [failure];
+  List<Object> get props => [failure, selectedFollowingType];
 }

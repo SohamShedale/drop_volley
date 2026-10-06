@@ -9,7 +9,7 @@ class TournamentModel {
     required this.tournamentName,
     required this.eventTypeKey,
     required this.eventTypeType,
-    required this.tournamentSourface,
+    this.tournamentSourface,
   });
 
   @JsonKey(name: 'tournament_key')
@@ -25,7 +25,7 @@ class TournamentModel {
   final String eventTypeType;
 
   @JsonKey(name: 'tournament_sourface')
-  final String tournamentSourface;
+  final String? tournamentSourface;
 
   factory TournamentModel.fromJson(Map<String, dynamic> json) => _$TournamentModelFromJson(json);
 

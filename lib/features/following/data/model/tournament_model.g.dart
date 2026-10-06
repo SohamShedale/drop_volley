@@ -12,7 +12,7 @@ TournamentModel _$TournamentModelFromJson(Map<String, dynamic> json) =>
       tournamentName: json['tournament_name'] as String,
       eventTypeKey: (json['event_type_key'] as num).toInt(),
       eventTypeType: json['event_type_type'] as String,
-      tournamentSourface: json['tournament_sourface'] as String,
+      tournamentSourface: json['tournament_sourface'] as String?,
     );
 
 Map<String, dynamic> _$TournamentModelToJson(TournamentModel instance) =>

@@ -27,6 +27,9 @@ void registerFollowingDependencies(GetIt getIt) {
     )
     // BLoC
     ..registerFactory<FollowingBloc>(
-      () => FollowingBloc(getFollowingPlayersUseCase: getIt<GetFollowingPlayersUseCase>()),
+      () => FollowingBloc(
+        getFollowingPlayersUseCase: getIt<GetFollowingPlayersUseCase>(),
+        fetchAllToursUsecase: getIt<FetchAllToursUsecase>(),
+      ),
     );
 }

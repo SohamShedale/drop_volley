@@ -5,16 +5,16 @@ class TournamentEntity extends Equatable {
     required this.tournamentKey,
     required this.tournamentName,
     required this.eventKey,
-    required this.eventName,
+    required this.eventType,
     required this.tournamentSurface,
   });
 
   final int tournamentKey;
   final String tournamentName;
   final int eventKey;
-  final String eventName;
+  final String eventType;
   final String tournamentSurface;
 
   @override
-  List<Object?> get props => [tournamentKey, tournamentName, eventKey, eventName, tournamentSurface];
+  List<Object?> get props => [tournamentKey, tournamentName, eventKey, eventType, tournamentSurface];
 }
