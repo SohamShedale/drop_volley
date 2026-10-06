@@ -10,6 +10,9 @@ final class ApiEndpoints {
   // Rankings
   static const String rankings = '${_method}get_standings';
 
+  // Tournamnets
+  static const String tournaments = '${_method}get_tournaments';
+
   // Query Parameters
   static const String dateStart = 'date_start';
   static const String dateStop = 'date_stop';
