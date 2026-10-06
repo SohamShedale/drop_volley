@@ -1,3 +1,10 @@
+import 'package:drop_volley/core/logger/app_logger.dart';
+import 'package:drop_volley/core/network/api_client.dart';
+import 'package:drop_volley/features/following/data/datasource/following_remote_datasource.dart';
+import 'package:drop_volley/features/following/data/datasource/following_remote_datasource_impl.dart';
+import 'package:drop_volley/features/following/data/repository/following_repository_impl.dart';
+import 'package:drop_volley/features/following/domain/repositories/following_repository.dart';
+import 'package:drop_volley/features/following/domain/usecases/fetch_all_tours_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_following_players_usecase.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
 import 'package:drop_volley/features/rankings/domain/repositories/rankings_repository.dart';
@@ -5,7 +12,16 @@ import 'package:get_it/get_it.dart';
 
 void registerFollowingDependencies(GetIt getIt) {
   getIt
+    // Datasource
+    ..registerLazySingleton<FollowingRemoteDatasource>(
+      () => FollowingRemoteDatasourceImpl(apiClient: getIt<ApiClient>(), logger: getIt<AppLogger>()),
+    )
+    // Repositories
+    ..registerLazySingleton<FollowingRepository>(
+      () => FollowingRepositoryImpl(remoteDatasource: getIt<FollowingRemoteDatasource>()),
+    )
     // Usecases
+    ..registerLazySingleton<FetchAllToursUsecase>(() => FetchAllToursUsecase(getIt<FollowingRepository>()))
     ..registerLazySingleton<GetFollowingPlayersUseCase>(
       () => GetFollowingPlayersUseCase(rankingsRepository: getIt<RankingsRepository>()),
     )
