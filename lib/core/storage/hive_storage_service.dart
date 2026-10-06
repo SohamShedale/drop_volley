@@ -16,7 +16,7 @@ class HiveStorageService implements AppHiveStorage {
       Hive.init(directory.path);
 
       // Pre-initialize primary core modules to ensure fast UI loading times
-      await Future.wait([Hive.openBox<dynamic>(HiveBoxes.fixtures)]);
+      await Future.wait([Hive.openBox<dynamic>(HiveBoxes.fixtures), Hive.openBox<dynamic>(HiveBoxes.rankings)]);
       _logger.info('Hive Initialization Success');
     } catch (e, stackTrace) {
       _logger.error('Hive Initialization Failure', error: e, stackTrace: stackTrace);
