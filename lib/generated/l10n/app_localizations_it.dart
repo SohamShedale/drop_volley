@@ -15,6 +15,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rankings => 'Classifiche';
 
   @override
+  String get follow => 'Follow';
+
+  @override
   String get following => 'Seguiti';
 
   @override

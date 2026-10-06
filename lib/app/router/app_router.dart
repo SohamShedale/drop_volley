@@ -9,6 +9,7 @@ import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/following/presentation/screens/following_screen.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/presentation/screens/match_details_screen.dart';
 import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
@@ -146,7 +147,7 @@ final class AppRouter {
                 _buildRoute(
                   path: AppRoutes.following,
                   name: RouteNames.following,
-                  builder: (context, state) => Scaffold(body: Center(child: Text('Following'))),
+                  builder: (context, state) => const FollowingScreen(),
                 ),
               ],
             ),

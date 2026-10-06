@@ -114,6 +114,12 @@ abstract class AppLocalizations {
   /// **'Rankings'**
   String get rankings;
 
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
   /// No description provided for @following.
   ///
   /// In en, this message translates to:
