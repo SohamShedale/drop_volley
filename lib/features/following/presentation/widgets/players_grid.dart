@@ -1,4 +1,5 @@
 import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/capitalize_extension.dart';
@@ -6,6 +7,7 @@ import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/dynamic_country_flag.dart';
+import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
 import 'package:flutter/material.dart';
 
@@ -19,6 +21,13 @@ class PlayersGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+
+    // TODO: Fix this logic to show only when search result not found
+    if (players.isEmpty) {
+      return Expanded(
+        child: NotFound(iconData: AppIcons.searchOff, title: locale.noResultsFound, message: locale.noPlayerFound),
+      );
+    }
 
     return Expanded(
       child: GridView.builder(
@@ -71,6 +80,7 @@ class PlayersGrid extends StatelessWidget {
                     ),
                   ),
 
+                  // Text(player.league, style: AppFontStyle.captionSmall.copyWith(color: colors.contentSecondary)),
                   SizedBox(height: AppSpacing.xs),
 
                   if (!player.country.toLowerCase().contains('world'))
