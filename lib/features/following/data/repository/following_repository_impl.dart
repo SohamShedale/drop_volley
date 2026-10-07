@@ -31,4 +31,14 @@ class FollowingRepositoryImpl implements FollowingRepository {
       return tours.map((e) => e.toEntity()).toList();
     });
   }
+
+  @override
+  Future<Result<Map<String, String>, Failure>> getTourImagePaths() {
+    return safeCall(() => _remoteDatasource.getTourImagePaths());
+  }
+
+  @override
+  Future<Result<String, Failure>> getTourImageUrl(String imagePath) {
+    return safeCall(() => _remoteDatasource.getTourImageUrl(imagePath));
+  }
 }

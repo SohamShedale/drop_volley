@@ -32,4 +32,5 @@ final class AppIcons {
   static const IconData search = Icons.search;
   static const IconData searchOff = Icons.search_off;
   static const IconData close = Icons.close;
+  static const IconData image = Icons.image;
 }

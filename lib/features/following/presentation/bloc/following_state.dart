@@ -26,13 +26,20 @@ final class FetchedPlayers extends FollowingState {
   List<Object> get props => [players, selectedFollowingType];
 }
 
-final class FetchedTours extends FollowingState {
-  const FetchedTours({required this.tours, super.selectedFollowingType});
+class FetchedTours extends FollowingState {
+  const FetchedTours({
+    required this.tours,
+    required this.tourImagePaths,
+    required this.tourImageUrls,
+    super.selectedFollowingType,
+  });
 
   final List<TournamentEntity> tours;
+  final Map<String, String> tourImagePaths;
+  final Map<String, String> tourImageUrls;
 
   @override
-  List<Object> get props => [tours, selectedFollowingType];
+  List<Object> get props => [tours, selectedFollowingType, tourImagePaths, tourImageUrls];
 }
 
 final class FetchingError extends FollowingState {

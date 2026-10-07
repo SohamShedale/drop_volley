@@ -7,13 +7,22 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/following/domain/entities/tournament_entity.dart';
+import 'package:drop_volley/features/following/presentation/widgets/tour_image.dart';
 import 'package:flutter/material.dart';
 
 class TournamentsGrid extends StatelessWidget {
-  const TournamentsGrid({super.key, required this._scrollController, required this.tours});
+  const TournamentsGrid({
+    super.key,
+    required this._scrollController,
+    required this.tours,
+    required this.tourImagePaths,
+    required this.tourImageUrls,
+  });
 
   final ScrollController _scrollController;
   final List<TournamentEntity> tours;
+  final Map<String, String> tourImagePaths;
+  final Map<String, String> tourImageUrls;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +49,9 @@ class TournamentsGrid extends StatelessWidget {
         itemCount: tours.length,
         itemBuilder: (context, index) {
           final tour = tours[index];
+          final tourId = tour.tournamentKey.toString();
+          final imagePath = tourImagePaths[tourId];
+          final imageUrl = tourImageUrls[tourId];
 
           return RepaintBoundary(
             child: Container(
@@ -51,13 +63,21 @@ class TournamentsGrid extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Text(tour.tournamentName, style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary)),
+                  TourImage(tourId: tourId, imagePath: imagePath, imageUrl: imageUrl),
+                  SizedBox(height: AppSpacing.s12),
+
+                  Text(
+                    tour.tournamentName,
+                    style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                    textAlign: TextAlign.center,
+                  ),
                   SizedBox(height: AppSpacing.xs),
 
                   Text(tour.eventType, style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted)),
                   SizedBox(height: AppSpacing.xs),
 
                   if (tour.tournamentSurface.isNotEmpty)
+                    // TODO: add to locale
                     Text(
                       'Surface - ${tour.tournamentSurface}',
                       style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),

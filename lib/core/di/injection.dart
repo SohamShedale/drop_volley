@@ -21,6 +21,7 @@ import 'package:drop_volley/features/rankings/di/rankings_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -55,6 +56,7 @@ Future<void> _registerCore() async {
     ..registerLazySingleton<SnackbarService>(AppSnackbar.new)
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
     ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    ..registerLazySingleton<FirebaseStorage>(() => FirebaseStorage.instance)
     ..registerLazySingleton<FirebaseRemoteConfig>(() => FirebaseRemoteConfig.instance)
     ..registerLazySingleton<RemoteConfigService>(
       () => RemoteConfigServiceImpl(getIt<FirebaseRemoteConfig>(), getIt<AppLogger>()),

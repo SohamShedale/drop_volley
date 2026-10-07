@@ -41,3 +41,12 @@ final class SearchTour extends FollowingEvent {
   @override
   List<Object> get props => [query];
 }
+
+class LoadTourImage extends FollowingEvent {
+  const LoadTourImage({required this.tourId});
+
+  final String tourId;
+
+  @override
+  List<Object> get props => [tourId];
+}

@@ -102,7 +102,13 @@ class _FollowingScreenState extends State<FollowingScreen> {
                     if (state is FetchedPlayers)
                       PlayersGrid(scrollController: _scrollController, players: state.players),
 
-                    if (state is FetchedTours) TournamentsGrid(scrollController: _scrollController, tours: state.tours),
+                    if (state is FetchedTours)
+                      TournamentsGrid(
+                        scrollController: _scrollController,
+                        tours: state.tours,
+                        tourImagePaths: state.tourImagePaths,
+                        tourImageUrls: state.tourImageUrls,
+                      ),
                   ],
                 );
               },

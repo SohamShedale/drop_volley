@@ -44,6 +44,7 @@ dependencies:
   firebase_remote_config: ^6.7.0
   web_socket_channel: ^3.0.3
   country_picker: ^2.0.28
+  firebase_storage: ^13.6.0
 
 dev_dependencies:
   flutter_test:
