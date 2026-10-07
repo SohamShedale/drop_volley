@@ -12,6 +12,7 @@ import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/widgets/app_search_field.dart';
 import 'package:drop_volley/core/widgets/app_toggle_tabs.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
+import 'package:drop_volley/features/following/presentation/widgets/grid_shimmer.dart';
 import 'package:drop_volley/features/following/presentation/widgets/players_grid.dart';
 import 'package:drop_volley/features/following/presentation/widgets/tournaments_grid.dart';
 import 'package:flutter/material.dart';
@@ -95,6 +96,8 @@ class _FollowingScreenState extends State<FollowingScreen> {
                         followingBloc.add(isFollowingTypeTour ? SearchTour(query: value) : SearchPlayer(query: value));
                       },
                     ),
+
+                    if (state is Loading) GridShimmer(scrollController: _scrollController),
 
                     if (state is FetchedPlayers)
                       PlayersGrid(scrollController: _scrollController, players: state.players),
