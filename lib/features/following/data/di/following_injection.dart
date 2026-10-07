@@ -1,5 +1,8 @@
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/network/api_client.dart';
+import 'package:drop_volley/core/storage/app_hive_storage.dart';
+import 'package:drop_volley/features/following/data/datasource/following_local_datasource.dart';
+import 'package:drop_volley/features/following/data/datasource/following_local_datasource_impl.dart';
 import 'package:drop_volley/features/following/data/datasource/following_remote_datasource.dart';
 import 'package:drop_volley/features/following/data/datasource/following_remote_datasource_impl.dart';
 import 'package:drop_volley/features/following/data/repository/following_repository_impl.dart';
@@ -16,9 +19,15 @@ void registerFollowingDependencies(GetIt getIt) {
     ..registerLazySingleton<FollowingRemoteDatasource>(
       () => FollowingRemoteDatasourceImpl(apiClient: getIt<ApiClient>(), logger: getIt<AppLogger>()),
     )
+    ..registerLazySingleton<FollowingLocalDatasource>(
+      () => FollowingLocalDatasourceImpl(storage: getIt<AppHiveStorage>(), logger: getIt<AppLogger>()),
+    )
     // Repositories
     ..registerLazySingleton<FollowingRepository>(
-      () => FollowingRepositoryImpl(remoteDatasource: getIt<FollowingRemoteDatasource>()),
+      () => FollowingRepositoryImpl(
+        remoteDatasource: getIt<FollowingRemoteDatasource>(),
+        localDatasource: getIt<FollowingLocalDatasource>(),
+      ),
     )
     // Usecases
     ..registerLazySingleton<FetchAllToursUsecase>(() => FetchAllToursUsecase(getIt<FollowingRepository>()))
