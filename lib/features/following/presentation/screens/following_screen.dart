@@ -26,7 +26,8 @@ class FollowingScreen extends StatefulWidget {
 
 class _FollowingScreenState extends State<FollowingScreen> {
   late final ScrollController _scrollController;
-  late final TextEditingController _textEditingController;
+  late final TextEditingController _searchTourController;
+  late final TextEditingController _searchPlayerController;
   late final FollowingBloc followingBloc;
 
   @override
@@ -36,13 +37,15 @@ class _FollowingScreenState extends State<FollowingScreen> {
     followingBloc.add(const GetAllTours());
 
     _scrollController = ScrollController();
-    _textEditingController = TextEditingController();
+    _searchTourController = TextEditingController();
+    _searchPlayerController = TextEditingController();
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
-    _textEditingController.dispose();
+    _searchTourController.dispose();
+    _searchPlayerController.dispose();
     super.dispose();
   }
 
@@ -71,6 +74,8 @@ class _FollowingScreenState extends State<FollowingScreen> {
                 }
               },
               builder: (context, state) {
+                final isFollowingTypeTour = state.selectedFollowingType == FollowingType.tours;
+
                 return Column(
                   spacing: AppSpacing.lg,
                   children: [
@@ -84,10 +89,11 @@ class _FollowingScreenState extends State<FollowingScreen> {
                     ),
 
                     AppSearchField(
-                      controller: _textEditingController,
-                      label: (state.selectedFollowingType) == FollowingType.tours
-                          ? locale.searchTournaments
-                          : locale.searchPlayers,
+                      controller: isFollowingTypeTour ? _searchTourController : _searchPlayerController,
+                      label: isFollowingTypeTour ? locale.searchTournaments : locale.searchPlayers,
+                      onChanged: (value) {
+                        followingBloc.add(isFollowingTypeTour ? SearchTour(query: value) : SearchPlayer(query: value));
+                      },
                     ),
 
                     if (state is FetchedPlayers)

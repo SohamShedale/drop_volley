@@ -17,10 +17,17 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
     on<ChangeFollowingType>(_onChangeFollowingType);
     on<GetAllPlayers>(_onGetAllPlayers);
     on<GetAllTours>(_onGetAllTours);
+    on<SearchPlayer>(_onSearchPlayer);
+    on<SearchTour>(_onSearchTour);
   }
 
   final GetFollowingPlayersUseCase _getFollowingPlayersUseCase;
   final FetchAllToursUsecase _fetchAllToursUsecase;
+
+  List<RankingsEntity> _allPlayers = [];
+  List<TournamentEntity> _allTours = [];
+  String _searchPlayerQuery = '';
+  String _searchTourQuery = '';
 
   Future<void> _onChangeFollowingType(ChangeFollowingType event, Emitter<FollowingState> emit) async {
     emit(FollowingInitial(selectedFollowingType: event.type));
@@ -33,27 +40,65 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onGetAllPlayers(GetAllPlayers event, Emitter<FollowingState> emit) async {
-    emit(Loading(selectedFollowingType: state.selectedFollowingType));
+    emit(Loading(selectedFollowingType: FollowingType.players));
 
     final result = await _getFollowingPlayersUseCase();
 
     switch (result) {
       case Success(:final data):
-        emit(FetchedPlayers(players: data, selectedFollowingType: FollowingType.players));
+        _allPlayers = data;
+        _filterPlayersAndEmit(emit);
       case FailureResult(:final failure):
-        emit(FetchingError(failure: failure, selectedFollowingType: state.selectedFollowingType));
+        emit(FetchingError(failure: failure, selectedFollowingType: FollowingType.players));
     }
   }
 
   Future<void> _onGetAllTours(GetAllTours event, Emitter<FollowingState> emit) async {
-    emit(Loading(selectedFollowingType: state.selectedFollowingType));
+    emit(Loading(selectedFollowingType: FollowingType.tours));
     final result = await _fetchAllToursUsecase();
 
     switch (result) {
       case Success(:final data):
-        emit(FetchedTours(tours: data, selectedFollowingType: FollowingType.tours));
+        _allTours = data;
+        _filterToursAndEmit(emit);
       case FailureResult(:final failure):
-        emit(FetchingError(failure: failure, selectedFollowingType: state.selectedFollowingType));
+        emit(FetchingError(failure: failure, selectedFollowingType: FollowingType.tours));
     }
+  }
+
+  Future<void> _onSearchPlayer(SearchPlayer event, Emitter<FollowingState> emit) async {
+    _searchPlayerQuery = event.query.trim().toLowerCase();
+    _filterPlayersAndEmit(emit);
+  }
+
+  Future<void> _onSearchTour(SearchTour event, Emitter<FollowingState> emit) async {
+    _searchTourQuery = event.query.trim().toLowerCase();
+    _filterToursAndEmit(emit);
+  }
+
+  void _filterPlayersAndEmit(Emitter<FollowingState> emit) {
+    final filtered = _searchPlayerQuery.isEmpty
+        ? _allPlayers
+        : _allPlayers.where((player) {
+            final playerName = player.playerName.toLowerCase();
+            return playerName.contains(_searchPlayerQuery);
+          }).toList();
+
+    emit(FetchedPlayers(players: filtered, selectedFollowingType: FollowingType.players));
+  }
+
+  void _filterToursAndEmit(Emitter<FollowingState> emit) {
+    final filtered = _searchTourQuery.isEmpty
+        ? _allTours
+        : _allTours.where((tour) {
+            final tourName = tour.tournamentName.toLowerCase();
+            final eventType = tour.eventType.toLowerCase();
+            final surface = tour.tournamentSurface.toLowerCase();
+            return tourName.contains(_searchTourQuery) ||
+                eventType.contains(_searchTourQuery) ||
+                surface.contains(_searchTourQuery);
+          }).toList();
+
+    emit(FetchedTours(tours: filtered, selectedFollowingType: FollowingType.tours));
   }
 }

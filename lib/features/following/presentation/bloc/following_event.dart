@@ -23,3 +23,21 @@ final class GetAllPlayers extends FollowingEvent {
 final class GetAllTours extends FollowingEvent {
   const GetAllTours();
 }
+
+final class SearchPlayer extends FollowingEvent {
+  const SearchPlayer({required this.query});
+
+  final String query;
+
+  @override
+  List<Object> get props => [query];
+}
+
+final class SearchTour extends FollowingEvent {
+  const SearchTour({required this.query});
+
+  final String query;
+
+  @override
+  List<Object> get props => [query];
+}
