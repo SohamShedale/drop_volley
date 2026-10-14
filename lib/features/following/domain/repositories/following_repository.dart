@@ -12,11 +12,11 @@ abstract interface class FollowingRepository {
 
   Future<Result<FollowingToursAndPlayersEntity, Failure>> getFollowingToursAndPlayers();
 
-  Future<Result<void, Failure>> followTour();
+  Future<Result<void, Failure>> followTour(int tourId);
 
-  Future<Result<void, Failure>> followPlayer();
+  Future<Result<void, Failure>> unfollowTour(int tourId);
 
-  Future<Result<void, Failure>> unfollowTour();
+  Future<Result<void, Failure>> followPlayer(int playerId);
 
-  Future<Result<void, Failure>> unfollowPlayer();
+  Future<Result<void, Failure>> unfollowPlayer(int playerId);
 }

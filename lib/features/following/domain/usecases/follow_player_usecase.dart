@@ -7,7 +7,7 @@ class FollowPlayerUsecase {
 
   final FollowingRepository _repository;
 
-  Future<Result<void, Failure>> call() {
-    return _repository.followPlayer();
+  Future<Result<void, Failure>> call(int playerId) {
+    return _repository.followPlayer(playerId);
   }
 }

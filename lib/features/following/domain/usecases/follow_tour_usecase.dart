@@ -7,7 +7,7 @@ class FollowTourUsecase {
 
   final FollowingRepository _repository;
 
-  Future<Result<void, Failure>> call() {
-    return _repository.followTour();
+  Future<Result<void, Failure>> call(int tourId) {
+    return _repository.followTour(tourId);
   }
 }

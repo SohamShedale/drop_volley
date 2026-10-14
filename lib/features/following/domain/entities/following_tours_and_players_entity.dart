@@ -7,5 +7,5 @@ class FollowingToursAndPlayersEntity extends Equatable {
   final List<int> players;
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [tours, players];
 }
