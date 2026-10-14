@@ -7,7 +7,7 @@ class UnfollowTourUsecase {
 
   final FollowingRepository _repository;
 
-  Future<Result<void, Failure>> call(int tourId) {
-    return _repository.unfollowTour(tourId);
+  Future<Result<void, Failure>> call({required String userId, required int tourId}) {
+    return _repository.unfollowTour(userId: userId, tourId: tourId);
   }
 }

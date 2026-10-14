@@ -1,6 +1,6 @@
 import 'package:drop_volley/core/errors/failure.dart';
 import 'package:drop_volley/core/network/result.dart';
-import 'package:drop_volley/features/following/domain/entities/following_tours_and_players_entity.dart';
+import 'package:drop_volley/features/following/domain/entities/following_ids_page_entity.dart';
 import 'package:drop_volley/features/following/domain/entities/tournament_entity.dart';
 
 abstract interface class FollowingRepository {
@@ -10,13 +10,23 @@ abstract interface class FollowingRepository {
 
   Future<Result<String, Failure>> getTourImageUrl(String imagePath);
 
-  Future<Result<FollowingToursAndPlayersEntity, Failure>> getFollowingToursAndPlayers();
+  Future<Result<FollowingIdsPageEntity, Failure>> getFollowingTourIdsPage({
+    required String userId,
+    String? cursor,
+    int limit = 20,
+  });
 
-  Future<Result<void, Failure>> followTour(int tourId);
+  Future<Result<FollowingIdsPageEntity, Failure>> getFollowingPlayerIdsPage({
+    required String userId,
+    String? cursor,
+    int limit = 20,
+  });
 
-  Future<Result<void, Failure>> unfollowTour(int tourId);
+  Future<Result<void, Failure>> followTour({required String userId, required int tourId});
 
-  Future<Result<void, Failure>> followPlayer(int playerId);
+  Future<Result<void, Failure>> unfollowTour({required String userId, required int tourId});
 
-  Future<Result<void, Failure>> unfollowPlayer(int playerId);
+  Future<Result<void, Failure>> followPlayer({required String userId, required int playerId});
+
+  Future<Result<void, Failure>> unfollowPlayer({required String userId, required int playerId});
 }

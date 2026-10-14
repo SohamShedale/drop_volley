@@ -7,7 +7,7 @@ class UnfollowPlayerUsecase {
 
   final FollowingRepository _repository;
 
-  Future<Result<void, Failure>> call(int playerId) {
-    return _repository.unfollowPlayer(playerId);
+  Future<Result<void, Failure>> call({required String userId, required int playerId}) {
+    return _repository.unfollowPlayer(userId: userId, playerId: playerId);
   }
 }

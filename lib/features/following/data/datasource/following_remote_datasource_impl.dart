@@ -6,6 +6,7 @@ import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/api_endpoints.dart';
 import 'package:drop_volley/features/following/data/datasource/following_remote_datasource.dart';
+import 'package:drop_volley/features/following/data/model/following_ids_page_model.dart';
 import 'package:drop_volley/features/following/data/model/tournament_response_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -24,6 +25,20 @@ class FollowingRemoteDatasourceImpl implements FollowingRemoteDatasource {
   final FirebaseStorage _storage;
 
   final Map<String, String> _urlCache = {};
+
+  CollectionReference<Map<String, dynamic>> _followingToursCollection(String userId) {
+    return _firestore
+        .collection(FirebaseCollectionNames.usersCollection)
+        .doc(userId)
+        .collection(FirebaseCollectionNames.followingToursCollection);
+  }
+
+  CollectionReference<Map<String, dynamic>> _followingPlayersCollection(String userId) {
+    return _firestore
+        .collection(FirebaseCollectionNames.usersCollection)
+        .doc(userId)
+        .collection(FirebaseCollectionNames.followingPlayersCollection);
+  }
 
   @override
   Future<TournamentResponseModel> fetchTours() async {
@@ -97,6 +112,116 @@ class FollowingRemoteDatasourceImpl implements FollowingRemoteDatasource {
     } catch (e, stackTrace) {
       _logger.error('Unexpected error: $e', stackTrace: stackTrace);
       throw const ServerException();
+    }
+  }
+
+  @override
+  Future<FollowingIdsPageModel> getFollowingTourIdsPage({
+    required String userId,
+    String? cursor,
+    int limit = 20,
+  }) async {
+    try {
+      if (limit <= 0) {
+        throw ArgumentError.value(limit, 'limit', 'Must be greater than zero');
+      }
+
+      Query<Map<String, dynamic>> query = _followingToursCollection(
+        userId,
+      ).orderBy(FieldPath.documentId).limit(limit + 1);
+
+      if (cursor != null) {
+        query = query.startAfter([cursor]);
+      }
+
+      final snapshot = await query.get();
+
+      return FollowingIdsPageModel.fromDocuments(documents: snapshot.docs, pageSize: limit);
+    } on FirebaseAuthException catch (e, stackTrace) {
+      _logger.error(e.message ?? e.code, stackTrace: stackTrace);
+      throw mapFirebaseAuthException(e);
+    } catch (e, stackTrace) {
+      _logger.error('Failed to fetch followed tournament IDs', error: e, stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<FollowingIdsPageModel> getFollowingPlayerIdsPage({
+    required String userId,
+    String? cursor,
+    int limit = 20,
+  }) async {
+    try {
+      if (limit <= 0) {
+        throw ArgumentError.value(limit, 'limit', 'Must be greater than zero');
+      }
+
+      Query<Map<String, dynamic>> query = _followingPlayersCollection(
+        userId,
+      ).orderBy(FieldPath.documentId).limit(limit + 1);
+
+      if (cursor != null) {
+        query = query.startAfter([cursor]);
+      }
+
+      final snapshot = await query.get();
+
+      return FollowingIdsPageModel.fromDocuments(documents: snapshot.docs, pageSize: limit);
+    } on FirebaseAuthException catch (e, stackTrace) {
+      _logger.error(e.message ?? e.code, stackTrace: stackTrace);
+      throw mapFirebaseAuthException(e);
+    } catch (e, stackTrace) {
+      _logger.error('Failed to fetch followed player IDs', error: e, stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> followTour({required String userId, required int tourId}) async {
+    try {
+      await _followingToursCollection(userId).doc(tourId.toString()).set({'id': tourId});
+
+      _logger.info('Followed tournament $tourId');
+    } catch (e, stackTrace) {
+      _logger.error('Failed to follow tournament $tourId', error: e, stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> unfollowTour({required String userId, required int tourId}) async {
+    try {
+      await _followingToursCollection(userId).doc(tourId.toString()).delete();
+
+      _logger.info('Unfollowed tournament $tourId');
+    } catch (e, stackTrace) {
+      _logger.error('Failed to unfollow tournament $tourId', error: e, stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> followPlayer({required String userId, required int playerId}) async {
+    try {
+      await _followingPlayersCollection(userId).doc(playerId.toString()).set({'id': playerId});
+
+      _logger.info('Followed player $playerId');
+    } catch (e, stackTrace) {
+      _logger.error('Failed to follow player $playerId', error: e, stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> unfollowPlayer({required String userId, required int playerId}) async {
+    try {
+      await _followingPlayersCollection(userId).doc(playerId.toString()).delete();
+
+      _logger.info('Unfollowed player $playerId');
+    } catch (e, stackTrace) {
+      _logger.error('Failed to unfollow player $playerId', error: e, stackTrace: stackTrace);
+      rethrow;
     }
   }
 }
