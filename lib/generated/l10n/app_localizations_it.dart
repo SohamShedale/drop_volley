@@ -15,7 +15,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rankings => 'Classifiche';
 
   @override
-  String get follow => 'Follow';
+  String get follow => 'Segui';
 
   @override
   String get following => 'Seguiti';
@@ -197,48 +197,48 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accountDeletedSuccessfully => 'Account eliminato con successo';
 
   @override
-  String get today => 'Today';
+  String get today => 'Oggi';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Ieri';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => 'Domani';
 
   @override
-  String get live => 'Live';
+  String get live => 'Dal vivo';
 
   @override
-  String get finished => 'Finished';
+  String get finished => 'Terminato';
 
   @override
-  String get noMatchesTitle => 'No Matches Scheduled';
+  String get noMatchesTitle => 'Nessuna partita in programma';
 
   @override
   String get noMatchesDescription =>
-      'There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.';
+      'Non ci sono partite in diretta o in programma per questa data. Segui i tuoi giocatori preferiti ed esplora i prossimi tornei per ricevere aggiornamenti personalizzati.';
 
   @override
-  String get followPlayersAndTours => 'Follow Players & Tours';
+  String get followPlayersAndTours => 'Segui giocatori e tornei';
 
   @override
-  String get browseRankings => 'Browse ATP/WTA Rankings';
+  String get browseRankings => 'Sfoglia classifiche ATP/WTA';
 
   @override
-  String get unableToLoadTitle => 'Unable to Load Matches';
+  String get unableToLoadTitle => 'Impossibile caricare le partite';
 
   @override
   String get unableToLoadMessage =>
-      'We couldn\'t connect to the server to fetch match results. Please check your network connection and try again.';
+      'Impossibile connettersi al server per recuperare i risultati delle partite. Verifica la connessione di rete e riprova.';
 
   @override
-  String get tryAgain => 'Try Again';
+  String get tryAgain => 'Riprova';
 
   @override
-  String get matchDetails => 'Match Details';
+  String get matchDetails => 'Dettagli partita';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Panoramica';
 
   @override
   String get info => 'Info';
@@ -247,34 +247,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get h2h => 'H2H';
 
   @override
-  String get points => 'Points';
+  String get points => 'Punti';
 
   @override
-  String get timeline => 'Timeline';
+  String get timeline => 'Cronologia';
 
   @override
-  String get knockout => 'Knockout';
+  String get knockout => 'Tabellone';
 
   @override
-  String get matchStatisticsLabel => 'Match Statistics Summary';
+  String get matchStatisticsLabel => 'Riepilogo statistiche partita';
 
   @override
-  String get noStatistics => 'No statistics available';
+  String get noStatistics => 'Nessuna statistica disponibile';
 
   @override
-  String get tournamentAndEventDataLabel => 'Tournament & Event Metadata';
+  String get tournamentAndEventDataLabel => 'Metadati torneo ed evento';
 
   @override
-  String get tournament => 'Tournament';
+  String get tournament => 'Torneo';
 
   @override
-  String get tournamentType => 'Tournament Type';
+  String get tournamentType => 'Tipo di torneo';
 
   @override
-  String get eventDateAndTime => 'Event Date & Time';
+  String get eventDateAndTime => 'Data e ora dell\'evento';
 
   @override
-  String get round => 'Round';
+  String get round => 'Turno';
 
   @override
   String get set => 'Set';
@@ -283,29 +283,29 @@ class AppLocalizationsIt extends AppLocalizations {
   String get game => 'Game';
 
   @override
-  String get point => 'Point';
+  String get point => 'Punto';
 
   @override
-  String get couldNotLoadRankingsTitle => 'Couldn\'t load rankings';
+  String get couldNotLoadRankingsTitle => 'Impossibile caricare le classifiche';
 
   @override
   String get couldNotLoadRankingsMessage =>
-      'Something went wrong while fetching the leaderboard. Please check your connection and try again.';
+      'Si è verificato un errore durante il recupero della classifica. Controlla la connessione e riprova.';
 
   @override
-  String get searchPlayers => 'Search Players...';
+  String get searchPlayers => 'Cerca giocatori...';
 
   @override
-  String get searchTournaments => 'Search Tournaments...';
+  String get searchTournaments => 'Cerca tornei...';
 
   @override
-  String get noResultsFound => 'No results found';
+  String get noResultsFound => 'Nessun risultato trovato';
 
   @override
   String get noPlayerFound =>
-      'We couldn\'t find any players matching your search. Check your spelling or try a different term.';
+      'Nessun giocatore corrispondente alla ricerca. Controlla l\'ortografia o prova un altro termine.';
 
   @override
   String get noTourFound =>
-      'We couldn\'t find any tournaments matching your search. Check your spelling or try a different term.';
+      'Nessun torneo corrispondente alla ricerca. Controlla l\'ortografia o prova un altro termine.';
 }

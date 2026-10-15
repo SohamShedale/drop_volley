@@ -15,7 +15,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rankings => 'Classements';
 
   @override
-  String get follow => 'Follow';
+  String get follow => 'Suivre';
 
   @override
   String get following => 'Abonnements';
@@ -197,115 +197,117 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountDeletedSuccessfully => 'Compte supprimé avec succès';
 
   @override
-  String get today => 'Today';
+  String get today => 'Aujourd\'hui';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Hier';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => 'Demain';
 
   @override
-  String get live => 'Live';
+  String get live => 'En direct';
 
   @override
-  String get finished => 'Finished';
+  String get finished => 'Terminé';
 
   @override
-  String get noMatchesTitle => 'No Matches Scheduled';
+  String get noMatchesTitle => 'Aucun match prévu';
 
   @override
   String get noMatchesDescription =>
-      'There are no live or scheduled matches for this date. Follow your favourite players and explore upcoming tours to get personalized updates.';
+      'Il n\'y a aucun match en direct ni programmé pour cette date. Suivez vos joueurs favoris et découvrez les prochains tournois pour obtenir des mises à jour personnalisées.';
 
   @override
-  String get followPlayersAndTours => 'Follow Players & Tours';
+  String get followPlayersAndTours => 'Suivre joueurs et tournois';
 
   @override
-  String get browseRankings => 'Browse ATP/WTA Rankings';
+  String get browseRankings => 'Consulter les classements ATP/WTA';
 
   @override
-  String get unableToLoadTitle => 'Unable to Load Matches';
+  String get unableToLoadTitle => 'Impossible de charger les matchs';
 
   @override
   String get unableToLoadMessage =>
-      'We couldn\'t connect to the server to fetch match results. Please check your network connection and try again.';
+      'Impossible de contacter le serveur pour récupérer les résultats. Veuillez vérifier votre connexion réseau et réessayer.';
 
   @override
-  String get tryAgain => 'Try Again';
+  String get tryAgain => 'Réessayer';
 
   @override
-  String get matchDetails => 'Match Details';
+  String get matchDetails => 'Détails du match';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Aperçu';
 
   @override
-  String get info => 'Info';
+  String get info => 'Infos';
 
   @override
-  String get h2h => 'H2H';
+  String get h2h => 'Face-à-face';
 
   @override
   String get points => 'Points';
 
   @override
-  String get timeline => 'Timeline';
+  String get timeline => 'Chronologie';
 
   @override
-  String get knockout => 'Knockout';
+  String get knockout => 'Tableau';
 
   @override
-  String get matchStatisticsLabel => 'Match Statistics Summary';
+  String get matchStatisticsLabel => 'Résumé des statistiques du match';
 
   @override
-  String get noStatistics => 'No statistics available';
+  String get noStatistics => 'Aucune statistique disponible';
 
   @override
-  String get tournamentAndEventDataLabel => 'Tournament & Event Metadata';
+  String get tournamentAndEventDataLabel =>
+      'Métadonnées du tournoi et de l\'événement';
 
   @override
-  String get tournament => 'Tournament';
+  String get tournament => 'Tournoi';
 
   @override
-  String get tournamentType => 'Tournament Type';
+  String get tournamentType => 'Type de tournoi';
 
   @override
-  String get eventDateAndTime => 'Event Date & Time';
+  String get eventDateAndTime => 'Date et heure de l\'événement';
 
   @override
-  String get round => 'Round';
+  String get round => 'Tour';
 
   @override
   String get set => 'Set';
 
   @override
-  String get game => 'Game';
+  String get game => 'Jeu';
 
   @override
   String get point => 'Point';
 
   @override
-  String get couldNotLoadRankingsTitle => 'Couldn\'t load rankings';
+  String get couldNotLoadRankingsTitle =>
+      'Impossible de charger les classements';
 
   @override
   String get couldNotLoadRankingsMessage =>
-      'Something went wrong while fetching the leaderboard. Please check your connection and try again.';
+      'Une erreur est survenue lors du chargement du classement. Veuillez vérifier votre connexion et réessayer.';
 
   @override
-  String get searchPlayers => 'Search Players...';
+  String get searchPlayers => 'Rechercher des joueurs...';
 
   @override
-  String get searchTournaments => 'Search Tournaments...';
+  String get searchTournaments => 'Rechercher des tournois...';
 
   @override
-  String get noResultsFound => 'No results found';
+  String get noResultsFound => 'Aucun résultat trouvé';
 
   @override
   String get noPlayerFound =>
-      'We couldn\'t find any players matching your search. Check your spelling or try a different term.';
+      'Aucun joueur ne correspond à votre recherche. Vérifiez l\'orthographe ou essayez un autre terme.';
 
   @override
   String get noTourFound =>
-      'We couldn\'t find any tournaments matching your search. Check your spelling or try a different term.';
+      'Aucun tournoi ne correspond à votre recherche. Vérifiez l\'orthographe ou essayez un autre terme.';
 }
