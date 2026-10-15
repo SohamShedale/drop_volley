@@ -2,6 +2,7 @@
     "@@locale": "en",
     "matches": "Matches",
     "rankings": "Rankings",
+    "follow": "Follow",
     "following": "Following",
     "guide": "Guide",
     "settings": "Settings",
@@ -105,5 +106,7 @@
     "couldNotLoadRankingsMessage": "Something went wrong while fetching the leaderboard. Please check your connection and try again.",
     "searchPlayers": "Search Players...",
     "searchTournaments": "Search Tournaments...",
-    "noPlayerFound": "No players found"
+    "noResultsFound": "No results found",
+    "noPlayerFound": "We couldn't find any players matching your search. Check your spelling or try a different term.",
+    "noTourFound": "We couldn't find any tournaments matching your search. Check your spelling or try a different term."
 }

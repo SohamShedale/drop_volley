@@ -15,6 +15,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get rankings => 'Classifiche';
 
   @override
+  String get follow => 'Follow';
+
+  @override
   String get following => 'Seguiti';
 
   @override
@@ -296,5 +299,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get searchTournaments => 'Search Tournaments...';
 
   @override
-  String get noPlayerFound => 'No players found';
+  String get noResultsFound => 'No results found';
+
+  @override
+  String get noPlayerFound =>
+      'We couldn\'t find any players matching your search. Check your spelling or try a different term.';
+
+  @override
+  String get noTourFound =>
+      'We couldn\'t find any tournaments matching your search. Check your spelling or try a different term.';
 }

@@ -114,6 +114,12 @@ abstract class AppLocalizations {
   /// **'Rankings'**
   String get rankings;
 
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
   /// No description provided for @following.
   ///
   /// In en, this message translates to:
@@ -642,11 +648,23 @@ abstract class AppLocalizations {
   /// **'Search Tournaments...'**
   String get searchTournaments;
 
+  /// No description provided for @noResultsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get noResultsFound;
+
   /// No description provided for @noPlayerFound.
   ///
   /// In en, this message translates to:
-  /// **'No players found'**
+  /// **'We couldn\'t find any players matching your search. Check your spelling or try a different term.'**
   String get noPlayerFound;
+
+  /// No description provided for @noTourFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find any tournaments matching your search. Check your spelling or try a different term.'**
+  String get noTourFound;
 }
 
 class _AppLocalizationsDelegate

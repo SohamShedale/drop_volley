@@ -13,9 +13,9 @@ import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/utils/check_scrollbar_touch.dart';
 import 'package:drop_volley/core/widgets/app_refresh_indicator.dart';
 import 'package:drop_volley/core/widgets/app_search_field.dart';
+import 'package:drop_volley/core/widgets/app_toggle_tabs.dart';
+import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/rankings/presentation/bloc/rankings_bloc.dart';
-import 'package:drop_volley/features/rankings/presentation/widgets/event_type_toggle.dart';
-import 'package:drop_volley/features/rankings/presentation/widgets/no_rankings_widget.dart';
 import 'package:drop_volley/features/rankings/presentation/widgets/rank_tile.dart';
 import 'package:drop_volley/features/rankings/presentation/widgets/ranking_screen_shimmer.dart';
 import 'package:flutter/material.dart';
@@ -95,8 +95,10 @@ class _RankingsScreenState extends State<RankingsScreen> {
                     BlocBuilder<RankingsBloc, RankingsState>(
                       buildWhen: (previous, current) => previous.selectedEventType != current.selectedEventType,
                       builder: (context, state) {
-                        return EventTypeToggle(
+                        return AppToggleTabs(
+                          items: EventType.values,
                           value: state.selectedEventType,
+                          labelBuilder: (type) => type.name.toUpperCase(),
                           onChanged: (newType) {
                             if (newType != state.selectedEventType) {
                               context.read<RankingsBloc>().add(FetchRankings(eventType: newType));
@@ -123,9 +125,13 @@ class _RankingsScreenState extends State<RankingsScreen> {
 
                         RankingsFetched(:final rankings, searchQuery: final query)
                             when rankings.isEmpty && query != null && query.isNotEmpty =>
-                          NoRankingsWidget(iconData: AppIcons.searchOff, title: locale.noPlayerFound),
+                          NotFound(
+                            iconData: AppIcons.searchOff,
+                            title: locale.noResultsFound,
+                            message: locale.noPlayerFound,
+                          ),
 
-                        RankingsFetched(:final rankings) when rankings.isEmpty => NoRankingsWidget(
+                        RankingsFetched(:final rankings) when rankings.isEmpty => NotFound(
                           iconData: AppIcons.leaderBoardOutline,
                           title: locale.couldNotLoadRankingsTitle,
                           message: locale.couldNotLoadRankingsMessage,
@@ -154,7 +160,7 @@ class _RankingsScreenState extends State<RankingsScreen> {
                           ),
                         ),
 
-                        RankingsFetchError() => NoRankingsWidget(
+                        RankingsFetchError() => NotFound(
                           iconData: AppIcons.leaderBoardOutline,
                           title: locale.couldNotLoadRankingsTitle,
                           message: locale.couldNotLoadRankingsMessage,
