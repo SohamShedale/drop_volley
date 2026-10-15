@@ -5,7 +5,7 @@ class PlayerStatsEntity extends Equatable {
     required this.season,
     required this.type,
     required this.rank,
-    required this.title,
+    required this.titles,
     required this.matchesWon,
     required this.matchesLost,
     required this.hardWon,
@@ -19,7 +19,7 @@ class PlayerStatsEntity extends Equatable {
   final String season;
   final String type;
   final String rank;
-  final String title;
+  final String titles;
   final String matchesWon;
   final String matchesLost;
   final String hardWon;
@@ -34,7 +34,7 @@ class PlayerStatsEntity extends Equatable {
     season,
     type,
     rank,
-    title,
+    titles,
     matchesWon,
     matchesLost,
     hardWon,

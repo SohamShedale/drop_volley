@@ -9,8 +9,8 @@ class PlayerProfileEntity extends Equatable {
     required this.country,
     required this.birthDate,
     required this.profileImage,
-    required this.stats,
-    required this.tournaments,
+    this.stats = const [],
+    this.tournaments = const [],
   });
 
   final int id;
