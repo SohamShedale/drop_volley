@@ -18,12 +18,11 @@
     "continueSignInMessage": "Continue with {providerName}",
     "@continueSignInMessage": {
         "placeholders": {
-            "providerName":{
+            "providerName": {
                 "type": "String"
             }
         }
     },
-
     "connectingSignInMessage": "Connecting to {providerName}",
     "@connectingSignInMessage": {
         "placeholders": {
@@ -108,5 +107,7 @@
     "searchTournaments": "Search Tournaments...",
     "noResultsFound": "No results found",
     "noPlayerFound": "We couldn't find any players matching your search. Check your spelling or try a different term.",
-    "noTourFound": "We couldn't find any tournaments matching your search. Check your spelling or try a different term."
+    "noTourFound": "We couldn't find any tournaments matching your search. Check your spelling or try a different term.",
+    "hideAll": "Hide all",
+    "showAll": "Show all"
 }

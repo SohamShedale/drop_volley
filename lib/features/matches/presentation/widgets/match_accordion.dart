@@ -22,10 +22,21 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 class MatchAccordion extends StatefulWidget {
-  const MatchAccordion({super.key, required this.matchByTournament, this.initiallyExpanded = false});
+  const MatchAccordion({
+    super.key,
+    required this.matchByTournament,
+    this.initiallyExpanded = false,
+    this.titleOverride,
+    this.showTournamentType = true,
+    this.onMatchTap,
+  });
 
   final MatchByTournamentEntity matchByTournament;
   final bool initiallyExpanded;
+
+  final String? titleOverride;
+  final bool showTournamentType;
+  final ValueChanged<MatchEntity>? onMatchTap;
 
   @override
   State<MatchAccordion> createState() => _MatchAccordionState();
@@ -98,13 +109,14 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          widget.matchByTournament.tournamentName,
+                          widget.titleOverride ?? widget.matchByTournament.tournamentName,
                           style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
                         ),
-                        Text(
-                          widget.matchByTournament.tournamentType,
-                          style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
-                        ),
+                        if (widget.showTournamentType)
+                          Text(
+                            widget.matchByTournament.tournamentType,
+                            style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
+                          ),
                       ],
                     ),
                     Row(
@@ -136,14 +148,25 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: colors.surfaceElevated),
               itemBuilder: (context, index) {
+                final match = matches[index];
+
                 return _MatchItemRow(
-                  data: matches[index],
-                  onTap: () => context.goNamed(
-                    RouteNames.matchDetails,
-                    pathParameters: {AppPathParameters.tournamentName: widget.matchByTournament.tournamentName},
-                    queryParameters: {AppPathParameters.tournamentType: widget.matchByTournament.tournamentType},
-                    extra: matches[index],
-                  ),
+                  data: match,
+                  onTap: () {
+                    final callback = widget.onMatchTap;
+
+                    if (callback != null) {
+                      callback(match);
+                      return;
+                    }
+
+                    context.goNamed(
+                      RouteNames.matchDetails,
+                      pathParameters: {AppPathParameters.tournamentName: widget.matchByTournament.tournamentName},
+                      queryParameters: {AppPathParameters.tournamentType: widget.matchByTournament.tournamentType},
+                      extra: matches[index],
+                    );
+                  },
                 );
               },
             ),

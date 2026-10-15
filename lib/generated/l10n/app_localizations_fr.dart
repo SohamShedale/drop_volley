@@ -310,4 +310,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get noTourFound =>
       'Aucun tournoi ne correspond à votre recherche. Vérifiez l\'orthographe ou essayez un autre terme.';
+
+  @override
+  String get hideAll => 'Hide all';
+
+  @override
+  String get showAll => 'Show all';
 }

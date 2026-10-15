@@ -665,6 +665,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t find any tournaments matching your search. Check your spelling or try a different term.'**
   String get noTourFound;
+
+  /// No description provided for @hideAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide all'**
+  String get hideAll;
+
+  /// No description provided for @showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get showAll;
 }
 
 class _AppLocalizationsDelegate
