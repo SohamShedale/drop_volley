@@ -37,6 +37,7 @@ class DateFixturesPage extends StatefulWidget {
 
 class _DateFixturesPageState extends State<DateFixturesPage> {
   late final ScrollController _scrollController;
+  bool _isOtherMatchesExpanded = true;
 
   @override
   void initState() {
@@ -249,18 +250,29 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
         accordionWidgets.add(
           Center(
             child: AppButton(
-              // TODO: Add hide all / show all ontap function
-              onTap: () {},
-              text: locale.hideAll,
+              onTap: () {
+                // TODO: Replace with Cubit if needed
+                setState(() {
+                  _isOtherMatchesExpanded = !_isOtherMatchesExpanded;
+                });
+              },
+              text: _isOtherMatchesExpanded ? locale.hideAll : locale.showAll,
               backgroundColor: colors.surfaceDefault,
-              icon: Icon(AppIcons.chevronUpRounded, color: colors.contentSecondary),
+              icon: AnimatedRotation(
+                turns: _isOtherMatchesExpanded ? 0.5 : 0,
+                duration: const Duration(milliseconds: 200),
+                child: Icon(AppIcons.chevronUpRounded, color: colors.contentSecondary),
+              ),
               textStyle: AppFontStyle.bodyMedium.copyWith(color: colors.contentSecondary, fontWeight: FontWeight.bold),
             ),
           ),
         );
 
-        for (final tournament in filtered.otherMatches) {
-          accordionWidgets.add(MatchAccordion(matchByTournament: tournament, initiallyExpanded: true));
+        // Add fixtures only when the section is expanded.
+        if (_isOtherMatchesExpanded) {
+          for (final tournament in filtered.otherMatches) {
+            accordionWidgets.add(MatchAccordion(matchByTournament: tournament, initiallyExpanded: true));
+          }
         }
       }
 
