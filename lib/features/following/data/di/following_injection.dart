@@ -9,9 +9,14 @@ import 'package:drop_volley/features/following/data/datasource/following_remote_
 import 'package:drop_volley/features/following/data/repository/following_repository_impl.dart';
 import 'package:drop_volley/features/following/domain/repositories/following_repository.dart';
 import 'package:drop_volley/features/following/domain/usecases/fetch_all_tours_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/follow_player_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/follow_tour_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_following_players_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_tour_image_paths_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_tour_image_url_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/load_following_preferences_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/unfollow_player_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/unfollow_tour_usecase.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
 import 'package:drop_volley/features/rankings/domain/repositories/rankings_repository.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -49,6 +54,13 @@ void registerFollowingDependencies(GetIt getIt) {
     ..registerLazySingleton<GetTourImageUrlUseCase>(
       () => GetTourImageUrlUseCase(repository: getIt<FollowingRepository>()),
     )
+    ..registerLazySingleton<FollowTourUsecase>(() => FollowTourUsecase(getIt<FollowingRepository>()))
+    ..registerLazySingleton<UnfollowTourUsecase>(() => UnfollowTourUsecase(getIt<FollowingRepository>()))
+    ..registerLazySingleton<FollowPlayerUsecase>(() => FollowPlayerUsecase(getIt<FollowingRepository>()))
+    ..registerLazySingleton<UnfollowPlayerUsecase>(() => UnfollowPlayerUsecase(getIt<FollowingRepository>()))
+    ..registerLazySingleton<LoadFollowingPreferencesUsecase>(
+      () => LoadFollowingPreferencesUsecase(getIt<FollowingRepository>()),
+    )
     // BLoC
     ..registerFactory<FollowingBloc>(
       () => FollowingBloc(
@@ -56,6 +68,11 @@ void registerFollowingDependencies(GetIt getIt) {
         fetchAllToursUsecase: getIt<FetchAllToursUsecase>(),
         getTourImagePathsUseCase: getIt<GetTourImagePathsUseCase>(),
         getTourImageUrlUseCase: getIt<GetTourImageUrlUseCase>(),
+        followTourUsecase: getIt<FollowTourUsecase>(),
+        unfollowTourUsecase: getIt<UnfollowTourUsecase>(),
+        followPlayerUsecase: getIt<FollowPlayerUsecase>(),
+        unfollowPlayerUsecase: getIt<UnfollowPlayerUsecase>(),
+        loadFollowingPreferencesUseCase: getIt<LoadFollowingPreferencesUsecase>(),
       ),
     );
 }

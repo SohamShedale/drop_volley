@@ -18,12 +18,13 @@ final class FollowingInitial extends FollowingState {
 }
 
 final class FetchedPlayers extends FollowingState {
-  const FetchedPlayers({required this.players, super.selectedFollowingType});
+  const FetchedPlayers({required this.players, required this.followedPlayerIds, super.selectedFollowingType});
 
   final List<RankingsEntity> players;
+  final Set<int> followedPlayerIds;
 
   @override
-  List<Object> get props => [players, selectedFollowingType];
+  List<Object> get props => [...super.props, players, followedPlayerIds];
 }
 
 class FetchedTours extends FollowingState {
@@ -31,15 +32,17 @@ class FetchedTours extends FollowingState {
     required this.tours,
     required this.tourImagePaths,
     required this.tourImageUrls,
+    required this.followedTourIds,
     super.selectedFollowingType,
   });
 
   final List<TournamentEntity> tours;
   final Map<String, String> tourImagePaths;
   final Map<String, String> tourImageUrls;
+  final Set<int> followedTourIds;
 
   @override
-  List<Object> get props => [tours, selectedFollowingType, tourImagePaths, tourImageUrls];
+  List<Object> get props => [...super.props, tours, tourImagePaths, followedTourIds, tourImageUrls];
 }
 
 final class FetchingError extends FollowingState {

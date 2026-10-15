@@ -1,3 +1,4 @@
+import 'package:drop_volley/app/auth/auth_following_listener.dart';
 import 'package:drop_volley/app/localization/app_locale.dart';
 import 'package:drop_volley/app/router/app_router.dart';
 import 'package:drop_volley/app/theme/app_theme.dart';
@@ -101,16 +102,18 @@ class _AppState extends State<App> {
         splitScreenMode: true,
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, settingsState) {
-            return MaterialApp.router(
-              debugShowCheckedModeBanner: false,
-              title: 'Drop Volley',
-              theme: AppTheme.light(),
-              darkTheme: AppTheme.dark(),
-              themeMode: settingsState.themeMode,
-              routerConfig: _router,
-              locale: settingsState.locale,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocale.supportedLocales,
+            return AuthFollowingListener(
+              child: MaterialApp.router(
+                debugShowCheckedModeBanner: false,
+                title: 'Drop Volley',
+                theme: AppTheme.light(),
+                darkTheme: AppTheme.dark(),
+                themeMode: settingsState.themeMode,
+                routerConfig: _router,
+                locale: settingsState.locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocale.supportedLocales,
+              ),
             );
           },
         ),

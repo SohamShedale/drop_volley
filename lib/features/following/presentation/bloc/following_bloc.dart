@@ -3,9 +3,14 @@ import 'package:drop_volley/core/errors/failure.dart';
 import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/features/following/domain/entities/tournament_entity.dart';
 import 'package:drop_volley/features/following/domain/usecases/fetch_all_tours_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/follow_player_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/follow_tour_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_following_players_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_tour_image_paths_usecase.dart';
 import 'package:drop_volley/features/following/domain/usecases/get_tour_image_url_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/load_following_preferences_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/unfollow_player_usecase.dart';
+import 'package:drop_volley/features/following/domain/usecases/unfollow_tour_usecase.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +24,11 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
     required this._fetchAllToursUsecase,
     required this._getTourImagePathsUseCase,
     required this._getTourImageUrlUseCase,
+    required this._followTourUsecase,
+    required this._unfollowTourUsecase,
+    required this._followPlayerUsecase,
+    required this._unfollowPlayerUsecase,
+    required this._loadFollowingPreferencesUseCase,
   }) : super(FollowingInitial()) {
     on<ChangeFollowingType>(_onChangeFollowingType);
     on<GetAllPlayers>(_onGetAllPlayers);
@@ -26,19 +36,76 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
     on<SearchPlayer>(_onSearchPlayer);
     on<SearchTour>(_onSearchTour);
     on<LoadTourImage>(_onLoadTourImage);
+    on<LoadFollowingPreferences>(_onLoadFollowingPreferences);
+    on<ClearFollowingPreferences>(_onClearFollowingPreferences);
+    on<FollowTourRequested>(_onFollowTour);
+    on<UnfollowTourRequested>(_onUnfollowTour);
+    on<FollowPlayerRequested>(_onFollowPlayer);
+    on<UnfollowPlayerRequested>(_onUnfollowPlayer);
   }
 
   final GetFollowingPlayersUseCase _getFollowingPlayersUseCase;
   final FetchAllToursUsecase _fetchAllToursUsecase;
   final GetTourImagePathsUseCase _getTourImagePathsUseCase;
   final GetTourImageUrlUseCase _getTourImageUrlUseCase;
+  final FollowTourUsecase _followTourUsecase;
+  final UnfollowTourUsecase _unfollowTourUsecase;
+  final FollowPlayerUsecase _followPlayerUsecase;
+  final UnfollowPlayerUsecase _unfollowPlayerUsecase;
+  final LoadFollowingPreferencesUsecase _loadFollowingPreferencesUseCase;
 
+  Map<String, String> _tourImageUrls = {};
+  final Set<String> _loadingTourImageIds = {};
   List<RankingsEntity> _allPlayers = [];
   List<TournamentEntity> _allTours = [];
   Map<String, String> _tourImagePaths = {};
-  final Map<String, String> _tourImageUrls = {};
   String _searchPlayerQuery = '';
   String _searchTourQuery = '';
+  String? _userId;
+  Set<int> _followedTourIds = {};
+  Set<int> _followedPlayerIds = {};
+  bool _preferencesLoaded = false;
+
+  void _filterPlayersAndEmit(Emitter<FollowingState> emit) {
+    final filtered = _searchPlayerQuery.isEmpty
+        ? _allPlayers
+        : _allPlayers.where((player) {
+            final playerName = player.playerName.toLowerCase();
+            return playerName.contains(_searchPlayerQuery);
+          }).toList();
+
+    emit(
+      FetchedPlayers(
+        players: filtered,
+        followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+        selectedFollowingType: FollowingType.players,
+      ),
+    );
+  }
+
+  void _filterToursAndEmit(Emitter<FollowingState> emit) {
+    final filtered = _searchTourQuery.isEmpty
+        ? _allTours
+        : _allTours.where((tour) {
+            final tourName = tour.tournamentName.toLowerCase();
+            final eventType = tour.eventType.toLowerCase();
+            final surface = tour.tournamentSurface.toLowerCase();
+
+            return tourName.contains(_searchTourQuery) ||
+                eventType.contains(_searchTourQuery) ||
+                surface.contains(_searchTourQuery);
+          }).toList();
+
+    emit(
+      FetchedTours(
+        tours: filtered,
+        tourImagePaths: Map<String, String>.unmodifiable(_tourImagePaths),
+        tourImageUrls: Map<String, String>.unmodifiable(_tourImageUrls),
+        followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+        selectedFollowingType: FollowingType.tours,
+      ),
+    );
+  }
 
   Future<void> _onChangeFollowingType(ChangeFollowingType event, Emitter<FollowingState> emit) async {
     emit(FollowingInitial(selectedFollowingType: event.type));
@@ -98,54 +165,143 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onLoadTourImage(LoadTourImage event, Emitter<FollowingState> emit) async {
-    if (_tourImageUrls.containsKey(event.tourId)) return;
+    final tourId = event.tourId;
 
-    final imagePath = _tourImagePaths[event.tourId];
+    if (_tourImageUrls.containsKey(tourId)) return;
 
-    if (imagePath == null || imagePath.isEmpty) return;
+    if (!_loadingTourImageIds.add(tourId)) return;
 
-    final result = await _getTourImageUrlUseCase(imagePath);
+    try {
+      final imagePath = _tourImagePaths[tourId];
 
-    switch (result) {
-      case Success(:final data):
-        _tourImageUrls[event.tourId] = data;
-        _filterToursAndEmit(emit);
+      if (imagePath == null || imagePath.isEmpty) return;
 
-      case FailureResult():
-        return;
+      final result = await _getTourImageUrlUseCase(imagePath);
+
+      switch (result) {
+        case Success(:final data):
+          _tourImageUrls = {..._tourImageUrls, tourId: data};
+
+          _filterToursAndEmit(emit);
+
+        case FailureResult():
+          return;
+      }
+    } finally {
+      _loadingTourImageIds.remove(tourId);
     }
   }
 
-  void _filterPlayersAndEmit(Emitter<FollowingState> emit) {
-    final filtered = _searchPlayerQuery.isEmpty
-        ? _allPlayers
-        : _allPlayers.where((player) {
-            final playerName = player.playerName.toLowerCase();
-            return playerName.contains(_searchPlayerQuery);
-          }).toList();
+  Future<void> _onLoadFollowingPreferences(LoadFollowingPreferences event, Emitter<FollowingState> emit) async {
+    if (_userId != event.userId) {
+      _followedTourIds = {};
+      _followedPlayerIds = {};
+      _preferencesLoaded = false;
+    }
 
-    emit(FetchedPlayers(players: filtered, selectedFollowingType: FollowingType.players));
+    _userId = event.userId;
+
+    final result = await _loadFollowingPreferencesUseCase(userId: event.userId);
+
+    if (_userId != event.userId) return;
+
+    switch (result) {
+      case Success(:final data):
+        _followedTourIds = Set<int>.of(data.tourIds);
+        _followedPlayerIds = Set<int>.of(data.playerIds);
+        _preferencesLoaded = true;
+
+        if (state.selectedFollowingType == FollowingType.players) {
+          if (_allPlayers.isNotEmpty) {
+            _filterPlayersAndEmit(emit);
+          }
+        } else {
+          if (_allTours.isNotEmpty) {
+            _filterToursAndEmit(emit);
+          }
+        }
+
+      case FailureResult():
+        _preferencesLoaded = false;
+    }
   }
 
-  void _filterToursAndEmit(Emitter<FollowingState> emit) {
-    final filtered = _searchTourQuery.isEmpty
-        ? _allTours
-        : _allTours.where((tour) {
-            final tourName = tour.tournamentName.toLowerCase();
-            final eventType = tour.eventType.toLowerCase();
-            final surface = tour.tournamentSurface.toLowerCase();
-            return tourName.contains(_searchTourQuery) ||
-                eventType.contains(_searchTourQuery) ||
-                surface.contains(_searchTourQuery);
-          }).toList();
+  void _onClearFollowingPreferences(ClearFollowingPreferences event, Emitter<FollowingState> emit) {
+    _userId = null;
+    _followedTourIds = {};
+    _followedPlayerIds = {};
+    _preferencesLoaded = false;
+  }
 
-    emit(
-      FetchedTours(
-        tours: filtered,
-        tourImagePaths: _tourImagePaths,
-        tourImageUrls: _tourImageUrls,
-        selectedFollowingType: FollowingType.tours,
-      ),
-    );
+  Future<void> _onFollowTour(FollowTourRequested event, Emitter<FollowingState> emit) async {
+    final userId = _userId;
+
+    if (userId == null || !_preferencesLoaded) return;
+
+    final result = await _followTourUsecase(userId: userId, tourId: event.tourId);
+
+    switch (result) {
+      case Success():
+        _followedTourIds = {..._followedTourIds, event.tourId};
+        _emitCurrentCatalogue(emit);
+
+      case FailureResult():
+    }
+  }
+
+  Future<void> _onUnfollowTour(UnfollowTourRequested event, Emitter<FollowingState> emit) async {
+    final userId = _userId;
+
+    if (userId == null || !_preferencesLoaded) return;
+
+    final result = await _unfollowTourUsecase(userId: userId, tourId: event.tourId);
+
+    switch (result) {
+      case Success():
+        _followedTourIds = {..._followedTourIds}..remove(event.tourId);
+        _emitCurrentCatalogue(emit);
+
+      case FailureResult():
+    }
+  }
+
+  Future<void> _onFollowPlayer(FollowPlayerRequested event, Emitter<FollowingState> emit) async {
+    final userId = _userId;
+
+    if (userId == null || !_preferencesLoaded) return;
+
+    final result = await _followPlayerUsecase(userId: userId, playerId: event.playerId);
+
+    switch (result) {
+      case Success():
+        _followedPlayerIds = {..._followedPlayerIds, event.playerId};
+        _emitCurrentCatalogue(emit);
+
+      case FailureResult():
+    }
+  }
+
+  Future<void> _onUnfollowPlayer(UnfollowPlayerRequested event, Emitter<FollowingState> emit) async {
+    final userId = _userId;
+
+    if (userId == null || !_preferencesLoaded) return;
+
+    final result = await _unfollowPlayerUsecase(userId: userId, playerId: event.playerId);
+
+    switch (result) {
+      case Success():
+        _followedPlayerIds = {..._followedPlayerIds}..remove(event.playerId);
+        _emitCurrentCatalogue(emit);
+
+      case FailureResult():
+    }
+  }
+
+  void _emitCurrentCatalogue(Emitter<FollowingState> emit) {
+    if (state.selectedFollowingType == FollowingType.players) {
+      _filterPlayersAndEmit(emit);
+    } else {
+      _filterToursAndEmit(emit);
+    }
   }
 }
