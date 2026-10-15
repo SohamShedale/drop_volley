@@ -8,7 +8,7 @@ class FetchPlayerProfileDetails {
 
   final PlayerProfileRepository _repository;
 
-  Future<Result<PlayerProfileEntity, Failure>> call() {
-    return _repository.fetchPlayerProfileDetails();
+  Future<Result<PlayerProfileEntity, Failure>> call(int playerId) {
+    return _repository.fetchPlayerProfileDetails(playerId);
   }
 }
