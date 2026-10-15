@@ -307,4 +307,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noTourFound =>
       'We couldn\'t find any tournaments matching your search. Check your spelling or try a different term.';
+
+  @override
+  String get hideAll => 'Hide all';
+
+  @override
+  String get showAll => 'Show all';
 }
