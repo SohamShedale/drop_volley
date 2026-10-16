@@ -15,7 +15,7 @@ import 'package:drop_volley/core/storage/hive_storage_service.dart';
 import 'package:drop_volley/core/storage/shared_preferences_storage.dart';
 import 'package:drop_volley/core/widgets/app_snackbar.dart';
 import 'package:drop_volley/features/auth/di/auth_injection.dart';
-import 'package:drop_volley/features/following/data/di/following_injection.dart';
+import 'package:drop_volley/features/following/di/following_injection.dart';
 import 'package:drop_volley/features/matches/di/matches_injection.dart';
 import 'package:drop_volley/features/rankings/di/rankings_injection.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
