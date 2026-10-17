@@ -322,4 +322,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get age => 'Age';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get tournaments => 'Tournaments';
+
+  @override
+  String get matchesWon => 'Matches Won';
+
+  @override
+  String get matchesLost => 'Matches Lost';
+
+  @override
+  String get matchRecord => 'Match Record';
+
+  @override
+  String get courtRecord => 'Court Record';
+
+  @override
+  String get titles => 'Titles';
+
+  @override
+  String get rank => 'Rank';
+
+  @override
+  String get noStats => 'No statistics available';
+
+  @override
+  String get noTournaments => 'No tournaments available';
+
+  @override
+  String get prizeMoney => 'Prize money';
 }

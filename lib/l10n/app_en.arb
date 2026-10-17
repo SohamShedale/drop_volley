@@ -111,5 +111,16 @@
     "hideAll": "Hide all",
     "showAll": "Show all",
     "playerDetails": "Player Details",
-    "age": "Age"
+    "age": "Age",
+    "stats": "Stats",
+    "tournaments": "Tournaments",
+    "matchesWon": "Matches Won",
+    "matchesLost": "Matches Lost",
+    "matchRecord": "Match Record",
+    "courtRecord": "Court Record",
+    "titles": "Titles",
+    "rank": "Rank",
+    "noStats": "No statistics available",
+    "noTournaments": "No tournaments available",
+    "prizeMoney": "Prize money"
 }

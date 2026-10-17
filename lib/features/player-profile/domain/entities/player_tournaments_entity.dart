@@ -6,14 +6,14 @@ class PlayerTournamentsEntity extends Equatable {
     required this.season,
     required this.type,
     required this.surface,
-    required this.prize,
+    this.prize,
   });
 
   final String name;
   final String season;
   final String type;
   final String surface;
-  final String prize;
+  final String? prize;
 
   @override
   List<Object?> get props => [name, season, type, surface, prize];
