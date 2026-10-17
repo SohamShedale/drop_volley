@@ -8,7 +8,7 @@ class PlayerProfileEntity extends Equatable {
     required this.fullName,
     required this.country,
     required this.birthDate,
-    required this.profileImage,
+    this.profileImage,
     this.stats = const [],
     this.tournaments = const [],
   });
@@ -17,7 +17,7 @@ class PlayerProfileEntity extends Equatable {
   final String fullName;
   final String country;
   final String birthDate;
-  final String profileImage;
+  final String? profileImage;
   final List<PlayerStatsEntity> stats;
   final List<PlayerTournamentsEntity> tournaments;
 

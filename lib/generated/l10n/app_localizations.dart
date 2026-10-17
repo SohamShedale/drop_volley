@@ -683,6 +683,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Player Details'**
   String get playerDetails;
+
+  /// No description provided for @age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get age;
 }
 
 class _AppLocalizationsDelegate

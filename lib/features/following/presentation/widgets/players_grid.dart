@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
@@ -9,6 +11,7 @@ import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/dynamic_country_flag.dart';
 import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
+import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_sheet_helper.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +54,9 @@ class PlayersGrid extends StatelessWidget {
 
           return RepaintBoundary(
             child: GestureDetector(
-              onTap: () {},
+              onTap: () {
+                unawaited(PlayerProfileSheet.show(context: context, playerId: player.playerId));
+              },
               child: Container(
                 padding: EdgeInsets.all(AppSpacing.s12),
                 decoration: BoxDecoration(

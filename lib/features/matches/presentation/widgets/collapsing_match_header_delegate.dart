@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
@@ -12,6 +14,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
 import 'package:drop_volley/features/matches/presentation/helpers/match_status.dart';
+import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_sheet_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -225,7 +228,9 @@ class _HeaderPlayerColumn extends StatelessWidget {
     );
 
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        unawaited(PlayerProfileSheet.show(context: context, playerId: player.playerId));
+      },
       child: SizedBox(
         width: 76.w,
         child: Column(

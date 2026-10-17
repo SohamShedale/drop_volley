@@ -110,5 +110,6 @@
     "noTourFound": "We couldn't find any tournaments matching your search. Check your spelling or try a different term.",
     "hideAll": "Hide all",
     "showAll": "Show all",
-    "playerDetails": "Player Details"
+    "playerDetails": "Player Details",
+    "age": "Age"
 }
