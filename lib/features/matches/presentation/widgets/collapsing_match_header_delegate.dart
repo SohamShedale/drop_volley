@@ -224,41 +224,44 @@ class _HeaderPlayerColumn extends StatelessWidget {
       decoration: isEliminated ? TextDecoration.lineThrough : TextDecoration.none,
     );
 
-    return SizedBox(
-      width: 76,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // 1. Avatar (Both will now align at the exact same Y position)
-          Container(
-            width: AppSpacing.s40,
-            height: AppSpacing.s40,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
-            child: ClipOval(
-              child: CachedNetworkImage(
-                imageUrl: player.photoUrl ?? AppConstants.placeholderImage,
-                fit: BoxFit.cover,
-                errorWidget: (_, _, _) => Icon(Icons.person, color: colors.contentMuted),
+    return GestureDetector(
+      onTap: () {},
+      child: SizedBox(
+        width: 76.w,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // 1. Avatar (Both will now align at the exact same Y position)
+            Container(
+              width: AppSpacing.s40,
+              height: AppSpacing.s40,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
+              child: ClipOval(
+                child: CachedNetworkImage(
+                  imageUrl: player.photoUrl ?? AppConstants.placeholderImage,
+                  fit: BoxFit.cover,
+                  errorWidget: (_, _, _) => Icon(Icons.person, color: colors.contentMuted),
+                ),
               ),
             ),
-          ),
-          SizedBox(height: AppSpacing.xs),
+            SizedBox(height: AppSpacing.xs),
 
-          // 2. Fixed-height Text container sized for exactly 2 lines
-          SizedBox(
-            height: 38, // Reserves space for 2 lines even if only 1 line exists
-            child: Align(
-              alignment: Alignment.topCenter, // Aligns 1-line text to top line
-              child: Text(
-                player.name,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: textStyle,
+            // 2. Fixed-height Text container sized for exactly 2 lines
+            SizedBox(
+              height: 38.w, // Reserves space for 2 lines even if only 1 line exists
+              child: Align(
+                alignment: Alignment.topCenter, // Aligns 1-line text to top line
+                child: Text(
+                  player.name,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textStyle,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

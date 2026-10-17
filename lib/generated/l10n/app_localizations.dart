@@ -677,6 +677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all'**
   String get showAll;
+
+  /// No description provided for @playerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Player Details'**
+  String get playerDetails;
 }
 
 class _AppLocalizationsDelegate

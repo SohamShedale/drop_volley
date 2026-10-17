@@ -313,4 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showAll => 'Show all';
+
+  @override
+  String get playerDetails => 'Player Details';
 }
