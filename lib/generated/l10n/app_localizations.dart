@@ -677,6 +677,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all'**
   String get showAll;
+
+  /// No description provided for @playerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Player Details'**
+  String get playerDetails;
+
+  /// No description provided for @age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get age;
+
+  /// No description provided for @stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get stats;
+
+  /// No description provided for @tournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournaments'**
+  String get tournaments;
+
+  /// No description provided for @matchesWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches Won'**
+  String get matchesWon;
+
+  /// No description provided for @matchesLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches Lost'**
+  String get matchesLost;
+
+  /// No description provided for @matchRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Record'**
+  String get matchRecord;
+
+  /// No description provided for @courtRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Court Record'**
+  String get courtRecord;
+
+  /// No description provided for @titles.
+  ///
+  /// In en, this message translates to:
+  /// **'Titles'**
+  String get titles;
+
+  /// No description provided for @rank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get rank;
+
+  /// No description provided for @noStats.
+  ///
+  /// In en, this message translates to:
+  /// **'No statistics available'**
+  String get noStats;
+
+  /// No description provided for @noTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'No tournaments available'**
+  String get noTournaments;
+
+  /// No description provided for @prizeMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize money'**
+  String get prizeMoney;
 }
 
 class _AppLocalizationsDelegate

@@ -34,4 +34,8 @@ final class AppIcons {
   static const IconData searchOff = Icons.search_off;
   static const IconData close = Icons.close;
   static const IconData image = Icons.image;
+  static const IconData circleCheck = Icons.check_circle_outline_rounded;
+  static const IconData highlightOff = Icons.highlight_off_rounded;
+  static const IconData emojiEvents = Icons.emoji_events_outlined;
+  static const IconData wallet = Icons.account_balance_wallet_outlined;
 }

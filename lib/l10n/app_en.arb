@@ -109,5 +109,18 @@
     "noPlayerFound": "We couldn't find any players matching your search. Check your spelling or try a different term.",
     "noTourFound": "We couldn't find any tournaments matching your search. Check your spelling or try a different term.",
     "hideAll": "Hide all",
-    "showAll": "Show all"
+    "showAll": "Show all",
+    "playerDetails": "Player Details",
+    "age": "Age",
+    "stats": "Stats",
+    "tournaments": "Tournaments",
+    "matchesWon": "Matches Won",
+    "matchesLost": "Matches Lost",
+    "matchRecord": "Match Record",
+    "courtRecord": "Court Record",
+    "titles": "Titles",
+    "rank": "Rank",
+    "noStats": "No statistics available",
+    "noTournaments": "No tournaments available",
+    "prizeMoney": "Prize money"
 }

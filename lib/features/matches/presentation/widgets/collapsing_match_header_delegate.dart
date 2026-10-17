@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
@@ -12,6 +14,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
 import 'package:drop_volley/features/matches/presentation/helpers/match_status.dart';
+import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_sheet_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -224,41 +227,46 @@ class _HeaderPlayerColumn extends StatelessWidget {
       decoration: isEliminated ? TextDecoration.lineThrough : TextDecoration.none,
     );
 
-    return SizedBox(
-      width: 76,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // 1. Avatar (Both will now align at the exact same Y position)
-          Container(
-            width: AppSpacing.s40,
-            height: AppSpacing.s40,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
-            child: ClipOval(
-              child: CachedNetworkImage(
-                imageUrl: player.photoUrl ?? AppConstants.placeholderImage,
-                fit: BoxFit.cover,
-                errorWidget: (_, _, _) => Icon(Icons.person, color: colors.contentMuted),
+    return GestureDetector(
+      onTap: () {
+        unawaited(PlayerProfileSheet.show(context: context, playerId: player.playerId));
+      },
+      child: SizedBox(
+        width: 76.w,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // 1. Avatar (Both will now align at the exact same Y position)
+            Container(
+              width: AppSpacing.s40,
+              height: AppSpacing.s40,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
+              child: ClipOval(
+                child: CachedNetworkImage(
+                  imageUrl: player.photoUrl ?? AppConstants.placeholderImage,
+                  fit: BoxFit.cover,
+                  errorWidget: (_, _, _) => Icon(Icons.person, color: colors.contentMuted),
+                ),
               ),
             ),
-          ),
-          SizedBox(height: AppSpacing.xs),
+            SizedBox(height: AppSpacing.xs),
 
-          // 2. Fixed-height Text container sized for exactly 2 lines
-          SizedBox(
-            height: 38, // Reserves space for 2 lines even if only 1 line exists
-            child: Align(
-              alignment: Alignment.topCenter, // Aligns 1-line text to top line
-              child: Text(
-                player.name,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: textStyle,
+            // 2. Fixed-height Text container sized for exactly 2 lines
+            SizedBox(
+              height: 38.w, // Reserves space for 2 lines even if only 1 line exists
+              child: Align(
+                alignment: Alignment.topCenter, // Aligns 1-line text to top line
+                child: Text(
+                  player.name,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textStyle,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
