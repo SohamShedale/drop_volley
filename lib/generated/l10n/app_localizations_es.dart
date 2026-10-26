@@ -311,47 +311,50 @@ class AppLocalizationsEs extends AppLocalizations {
       'No pudimos encontrar torneos que coincidan con tu búsqueda. Revisa la ortografía o intenta con otro término.';
 
   @override
-  String get hideAll => 'Hide all';
+  String get hideAll => 'Ocultar todo';
 
   @override
-  String get showAll => 'Show all';
+  String get showAll => 'Mostrar todo';
 
   @override
-  String get playerDetails => 'Player Details';
+  String get playerDetails => 'Detalles del jugador';
 
   @override
-  String get age => 'Age';
+  String get age => 'Edad';
 
   @override
-  String get stats => 'Stats';
+  String get stats => 'Estadísticas';
 
   @override
-  String get tournaments => 'Tournaments';
+  String get tournaments => 'Torneos';
 
   @override
-  String get matchesWon => 'Matches Won';
+  String get matchesWon => 'Partidos ganados';
 
   @override
-  String get matchesLost => 'Matches Lost';
+  String get matchesLost => 'Partidos perdidos';
 
   @override
-  String get matchRecord => 'Match Record';
+  String get matchRecord => 'Historial de partidos';
 
   @override
-  String get courtRecord => 'Court Record';
+  String get courtRecord => 'Historial por superficie';
 
   @override
-  String get titles => 'Titles';
+  String get titles => 'Títulos';
 
   @override
-  String get rank => 'Rank';
+  String get rank => 'Puesto';
 
   @override
-  String get noStats => 'No statistics available';
+  String get noStats => 'No hay estadísticas disponibles';
 
   @override
-  String get noTournaments => 'No tournaments available';
+  String get noTournaments => 'No hay torneos disponibles';
 
   @override
-  String get prizeMoney => 'Prize money';
+  String get prizeMoney => 'Premios en metálico';
+
+  @override
+  String get example => 'Ejemplo';
 }

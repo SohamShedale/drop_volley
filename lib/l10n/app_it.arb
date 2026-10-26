@@ -107,5 +107,21 @@
     "searchTournaments": "Cerca tornei...",
     "noResultsFound": "Nessun risultato trovato",
     "noPlayerFound": "Nessun giocatore corrispondente alla ricerca. Controlla l'ortografia o prova un altro termine.",
-    "noTourFound": "Nessun torneo corrispondente alla ricerca. Controlla l'ortografia o prova un altro termine."
+    "noTourFound": "Nessun torneo corrispondente alla ricerca. Controlla l'ortografia o prova un altro termine.",
+    "hideAll": "Nascondi tutto",
+    "showAll": "Mostra tutto",
+    "playerDetails": "Dettagli giocatore",
+    "age": "Età",
+    "stats": "Statistiche",
+    "tournaments": "Tornei",
+    "matchesWon": "Partite vinte",
+    "matchesLost": "Partite perse",
+    "matchRecord": "Bilancio partite",
+    "courtRecord": "Bilancio per superficie",
+    "titles": "Titoli",
+    "rank": "Posizione",
+    "noStats": "Nessuna statistica disponibile",
+    "noTournaments": "Nessun torneo disponibile",
+    "prizeMoney": "Montepremi",
+    "example": "Esempio"
 }

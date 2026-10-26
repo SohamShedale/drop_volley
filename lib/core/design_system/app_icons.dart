@@ -38,4 +38,6 @@ final class AppIcons {
   static const IconData highlightOff = Icons.highlight_off_rounded;
   static const IconData emojiEvents = Icons.emoji_events_outlined;
   static const IconData wallet = Icons.account_balance_wallet_outlined;
+  static const IconData emptyVideo = Icons.video_library_outlined;
+  static const IconData playIcon = Icons.play_arrow_rounded;
 }

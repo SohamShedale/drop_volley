@@ -107,5 +107,21 @@
     "searchTournaments": "Rechercher des tournois...",
     "noResultsFound": "Aucun résultat trouvé",
     "noPlayerFound": "Aucun joueur ne correspond à votre recherche. Vérifiez l'orthographe ou essayez un autre terme.",
-    "noTourFound": "Aucun tournoi ne correspond à votre recherche. Vérifiez l'orthographe ou essayez un autre terme."
+    "noTourFound": "Aucun tournoi ne correspond à votre recherche. Vérifiez l'orthographe ou essayez un autre terme.",
+    "hideAll": "Tout masquer",
+    "showAll": "Tout afficher",
+    "playerDetails": "Détails du joueur",
+    "age": "Âge",
+    "stats": "Statistiques",
+    "tournaments": "Tournois",
+    "matchesWon": "Matchs gagnés",
+    "matchesLost": "Matchs perdus",
+    "matchRecord": "Bilan des matchs",
+    "courtRecord": "Bilan par surface",
+    "titles": "Titres",
+    "rank": "Rang",
+    "noStats": "Aucune statistique disponible",
+    "noTournaments": "Aucun tournoi disponible",
+    "prizeMoney": "Gains en tournoi",
+    "example": "Exemple"
 }

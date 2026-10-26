@@ -755,6 +755,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prize money'**
   String get prizeMoney;
+
+  /// No description provided for @example.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get example;
 }
 
 class _AppLocalizationsDelegate
