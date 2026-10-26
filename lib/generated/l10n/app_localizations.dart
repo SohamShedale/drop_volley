@@ -761,6 +761,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Example'**
   String get example;
+
+  /// No description provided for @youtubeLaunchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open YouTube video'**
+  String get youtubeLaunchError;
 }
 
 class _AppLocalizationsDelegate

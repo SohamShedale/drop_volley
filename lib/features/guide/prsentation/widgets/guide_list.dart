@@ -87,15 +87,14 @@ class GuideList extends StatelessWidget {
                   if (thumbnailUrl != null) ...[
                     SizedBox(height: AppSpacing.md),
 
-                    GestureDetector(
+                    VideoWidget(
+                      thumbnailUrl: thumbnailUrl,
                       onTap: () async {
                         final launched = await YouTubeLauncherService.launch(videoUrl);
                         if (!launched && context.mounted) {
-                          // TODO: Add text in arb file
-                          unawaited(getIt<SnackbarService>().showError(context, 'Could not open YouTube video'));
+                          unawaited(getIt<SnackbarService>().showError(context, locale.youtubeLaunchError));
                         }
                       },
-                      child: VideoWidget(thumbnailUrl: thumbnailUrl),
                     ),
                   ],
                 ],

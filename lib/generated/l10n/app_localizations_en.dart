@@ -355,4 +355,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get example => 'Example';
+
+  @override
+  String get youtubeLaunchError => 'Could not open YouTube video';
 }

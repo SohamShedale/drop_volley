@@ -123,5 +123,6 @@
     "noStats": "No statistics available",
     "noTournaments": "No tournaments available",
     "prizeMoney": "Prize money",
-    "example": "Example"
+    "example": "Example",
+    "youtubeLaunchError": "Could not open YouTube video"
 }
