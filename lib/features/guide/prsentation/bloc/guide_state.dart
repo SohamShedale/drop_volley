@@ -14,12 +14,23 @@ final class LoadingGuide extends GuideState {
 }
 
 final class FetchedGuide extends GuideState {
-  const FetchedGuide({required this.guide});
+  const FetchedGuide({required this.guide, this.selectedCategory});
 
   final GuideEntity guide;
 
+  // null means All is selected.
+  final GuideCategory? selectedCategory;
+
+  List<QuestionEntity> get filteredQuestions {
+    if (selectedCategory == null) {
+      return guide.questions;
+    }
+
+    return guide.questions.where((question) => question.category == selectedCategory).toList();
+  }
+
   @override
-  List<Object> get props => [guide];
+  List<Object> get props => [guide, ?selectedCategory];
 }
 
 final class FetchedGuideFailure extends GuideState {

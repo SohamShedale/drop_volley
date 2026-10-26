@@ -1,6 +1,5 @@
 import 'package:drop_volley/app/router/navigation_shell_scope.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
-import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/guide/prsentation/bloc/guide_bloc.dart';
@@ -42,21 +41,18 @@ class _GuideScreenState extends State<GuideScreen> {
             if (didPop) return;
             NavigationShellScope.of(context).goBranch(0);
           },
-          child: Padding(
-            padding: EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.s12),
-            child: BlocBuilder<GuideBloc, GuideState>(
-              builder: (context, state) {
-                if (state is LoadingGuide) {
-                  return const GuideListShimmer();
-                }
+          child: BlocBuilder<GuideBloc, GuideState>(
+            builder: (context, state) {
+              if (state is LoadingGuide) {
+                return const GuideListShimmer();
+              }
 
-                if (state is FetchedGuide) {
-                  return GuideList(guide: state.guide);
-                }
+              if (state is FetchedGuide) {
+                return GuideList(guideState: state);
+              }
 
-                return SizedBox.shrink();
-              },
-            ),
+              return SizedBox.shrink();
+            },
           ),
         ),
       ),

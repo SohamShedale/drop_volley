@@ -767,6 +767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open YouTube video'**
   String get youtubeLaunchError;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
 }
 
 class _AppLocalizationsDelegate

@@ -13,43 +13,46 @@ class GuideListShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return ListView.builder(
-      itemCount: itemCount,
-      padding: EdgeInsets.zero,
-      itemBuilder: (context, index) {
-        return Container(
-          margin: EdgeInsets.only(bottom: AppSpacing.md),
-          decoration: BoxDecoration(
-            color: colors.surfaceDefault,
-            border: Border.all(color: colors.borderSubtle),
-            borderRadius: BorderRadius.circular(AppRadius.md),
-          ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s12),
-            child: Shimmer.fromColors(
-              baseColor: colors.borderSubtle,
-              highlightColor: colors.surfaceDefault,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _ShimmerLine(width: double.infinity),
-                        SizedBox(height: AppSpacing.sm),
-                        if (index % 3 == 0) _ShimmerLine(width: 180),
-                      ],
+    return Padding(
+      padding: EdgeInsets.only(left: AppSpacing.s12, right: AppSpacing.s12),
+      child: ListView.builder(
+        itemCount: itemCount,
+        padding: EdgeInsets.zero,
+        itemBuilder: (context, index) {
+          return Container(
+            margin: EdgeInsets.only(bottom: AppSpacing.md),
+            decoration: BoxDecoration(
+              color: colors.surfaceDefault,
+              border: Border.all(color: colors.borderSubtle),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(AppSpacing.s12),
+              child: Shimmer.fromColors(
+                baseColor: colors.borderSubtle,
+                highlightColor: colors.surfaceDefault,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _ShimmerLine(width: double.infinity),
+                          SizedBox(height: AppSpacing.sm),
+                          if (index % 3 == 0) _ShimmerLine(width: 180),
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(width: AppSpacing.md),
-                  Icon(Icons.keyboard_arrow_down_rounded, size: 24, color: colors.contentMuted),
-                ],
+                    SizedBox(width: AppSpacing.md),
+                    Icon(Icons.keyboard_arrow_down_rounded, size: 24, color: colors.contentMuted),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
