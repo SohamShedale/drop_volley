@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/services/snackbar_service.dart';
+import 'package:drop_volley/core/services/youtube_launcher_service.dart';
 import 'package:drop_volley/core/utils/get_youtube_video_id.dart';
 import 'package:drop_volley/features/guide/domain/entities/guide_entity.dart';
 import 'package:drop_volley/features/guide/prsentation/widgets/video_widget.dart';
@@ -81,7 +86,17 @@ class GuideList extends StatelessWidget {
 
                   if (thumbnailUrl != null) ...[
                     SizedBox(height: AppSpacing.md),
-                    VideoWidget(thumbnailUrl: thumbnailUrl),
+
+                    GestureDetector(
+                      onTap: () async {
+                        final launched = await YouTubeLauncherService.launch(videoUrl);
+                        if (!launched && context.mounted) {
+                          // TODO: Add text in arb file
+                          unawaited(getIt<SnackbarService>().showError(context, 'Could not open YouTube video'));
+                        }
+                      },
+                      child: VideoWidget(thumbnailUrl: thumbnailUrl),
+                    ),
                   ],
                 ],
               ),
