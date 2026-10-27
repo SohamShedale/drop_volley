@@ -362,4 +362,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get all => 'All';
+
+  @override
+  String get detailsUnavailableTitle => 'Match details unavailable';
+
+  @override
+  String get detailsUnavailableDescription =>
+      'We couldn’t find the details for this match. It may no longer be available, or the match data could not be loaded.';
+
+  @override
+  String get goBack => 'Go back';
 }

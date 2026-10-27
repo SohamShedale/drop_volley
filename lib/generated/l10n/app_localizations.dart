@@ -773,6 +773,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get all;
+
+  /// No description provided for @detailsUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match details unavailable'**
+  String get detailsUnavailableTitle;
+
+  /// No description provided for @detailsUnavailableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t find the details for this match. It may no longer be available, or the match data could not be loaded.'**
+  String get detailsUnavailableDescription;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
 }
 
 class _AppLocalizationsDelegate
