@@ -34,7 +34,6 @@ class TournamentsGrid extends StatelessWidget {
     final locale = context.locale;
     final followingBloc = context.read<FollowingBloc>();
 
-    // TODO: Fix this logic to show only when search result not found
     if (tours.isEmpty) {
       return Expanded(
         child: NotFound(

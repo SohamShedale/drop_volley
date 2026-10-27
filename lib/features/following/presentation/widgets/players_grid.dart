@@ -29,7 +29,6 @@ class PlayersGrid extends StatelessWidget {
     final locale = context.locale;
     final followingBloc = context.read<FollowingBloc>();
 
-    // TODO: Fix this logic to show only when search result not found
     if (players.isEmpty) {
       return Expanded(
         child: NotFound(
