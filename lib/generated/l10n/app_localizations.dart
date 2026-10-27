@@ -821,6 +821,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tournament data is currently unavailable.'**
   String get toursUnavailableDesciption;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDate;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @confirmDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm date'**
+  String get confirmDate;
 }
 
 class _AppLocalizationsDelegate

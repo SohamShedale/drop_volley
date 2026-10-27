@@ -8,6 +8,7 @@ import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/services/custom_calendar_picker.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
@@ -70,7 +71,7 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
     final bloc = context.read<DateSelectionBloc>();
     final initialDate = bloc.state.selectedDate;
 
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await CustomCalendarPicker.show(
       context: context,
       initialDate: initialDate,
       firstDate: DateTime(2020),

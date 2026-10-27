@@ -133,5 +133,8 @@
     "playersUnavailableTitle": "No players data available",
     "playersUnavailableDesciption": "Players data is currently unavailable.",
     "toursUnavailableTitle": "No tournaments available",
-    "toursUnavailableDesciption": "Tournament data is currently unavailable."
+    "toursUnavailableDesciption": "Tournament data is currently unavailable.",
+    "selectDate": "Select date",
+    "close": "Close",
+    "confirmDate": "Confirm date"
 }

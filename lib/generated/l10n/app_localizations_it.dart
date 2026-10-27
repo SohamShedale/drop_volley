@@ -389,4 +389,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get toursUnavailableDesciption =>
       'Tournament data is currently unavailable.';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get confirmDate => 'Confirm date';
 }
