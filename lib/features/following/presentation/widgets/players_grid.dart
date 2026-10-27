@@ -17,10 +17,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PlayersGrid extends StatelessWidget {
-  const PlayersGrid({super.key, required this._scrollController, required this.players});
+  const PlayersGrid({super.key, required this._scrollController, required this.players, required this.isSearching});
 
   final ScrollController _scrollController;
   final List<RankingsEntity> players;
+  final bool isSearching;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,11 @@ class PlayersGrid extends StatelessWidget {
     // TODO: Fix this logic to show only when search result not found
     if (players.isEmpty) {
       return Expanded(
-        child: NotFound(iconData: AppIcons.searchOff, title: locale.noResultsFound, message: locale.noPlayerFound),
+        child: NotFound(
+          iconData: isSearching ? AppIcons.searchOff : AppIcons.errorOutline,
+          title: isSearching ? locale.noResultsFound : locale.playersUnavailableTitle,
+          message: isSearching ? locale.noPlayerFound : locale.playersUnavailableDesciption,
+        ),
       );
     }
 

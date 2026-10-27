@@ -19,12 +19,14 @@ class TournamentsGrid extends StatelessWidget {
     required this.tours,
     required this.tourImagePaths,
     required this.tourImageUrls,
+    required this.isSearching,
   });
 
   final ScrollController _scrollController;
   final List<TournamentEntity> tours;
   final Map<String, String> tourImagePaths;
   final Map<String, String> tourImageUrls;
+  final bool isSearching;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,11 @@ class TournamentsGrid extends StatelessWidget {
     // TODO: Fix this logic to show only when search result not found
     if (tours.isEmpty) {
       return Expanded(
-        child: NotFound(iconData: AppIcons.searchOff, title: locale.noResultsFound, message: locale.noTourFound),
+        child: NotFound(
+          iconData: isSearching ? AppIcons.searchOff : AppIcons.errorOutline,
+          title: isSearching ? locale.noResultsFound : locale.toursUnavailableTitle,
+          message: isSearching ? locale.noTourFound : locale.toursUnavailableDesciption,
+        ),
       );
     }
 
@@ -82,9 +88,8 @@ class TournamentsGrid extends StatelessWidget {
                   SizedBox(height: AppSpacing.xs),
 
                   if (tour.tournamentSurface.isNotEmpty)
-                    // TODO: add to locale
                     Text(
-                      'Surface - ${tour.tournamentSurface}',
+                      '${locale.surface} - ${tour.tournamentSurface}',
                       style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),
                     ),
                   const Spacer(),

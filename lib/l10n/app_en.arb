@@ -127,6 +127,11 @@
     "youtubeLaunchError": "Could not open YouTube video",
     "all": "All",
     "detailsUnavailableTitle": "Match details unavailable",
-    "detailsUnavailableDescription": "We couldn’t find the details for this match. It may no longer be available, or the match data could not be loaded.",
-    "goBack": "Go back"
+    "detailsUnavailableDescription": "We couldn't find the details for this match. It may no longer be available, or the match data could not be loaded.",
+    "goBack": "Go back",
+    "surface": "Surface",
+    "playersUnavailableTitle": "No players data available",
+    "playersUnavailableDesciption": "Players data is currently unavailable.",
+    "toursUnavailableTitle": "No tournaments available",
+    "toursUnavailableDesciption": "Tournament data is currently unavailable."
 }

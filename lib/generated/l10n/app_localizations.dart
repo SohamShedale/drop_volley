@@ -783,7 +783,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailsUnavailableDescription.
   ///
   /// In en, this message translates to:
-  /// **'We couldn’t find the details for this match. It may no longer be available, or the match data could not be loaded.'**
+  /// **'We couldn\'t find the details for this match. It may no longer be available, or the match data could not be loaded.'**
   String get detailsUnavailableDescription;
 
   /// No description provided for @goBack.
@@ -791,6 +791,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go back'**
   String get goBack;
+
+  /// No description provided for @surface.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface'**
+  String get surface;
+
+  /// No description provided for @playersUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No players data available'**
+  String get playersUnavailableTitle;
+
+  /// No description provided for @playersUnavailableDesciption.
+  ///
+  /// In en, this message translates to:
+  /// **'Players data is currently unavailable.'**
+  String get playersUnavailableDesciption;
+
+  /// No description provided for @toursUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tournaments available'**
+  String get toursUnavailableTitle;
+
+  /// No description provided for @toursUnavailableDesciption.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament data is currently unavailable.'**
+  String get toursUnavailableDesciption;
 }
 
 class _AppLocalizationsDelegate
