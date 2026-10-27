@@ -122,5 +122,8 @@
     "rank": "Rank",
     "noStats": "No statistics available",
     "noTournaments": "No tournaments available",
-    "prizeMoney": "Prize money"
+    "prizeMoney": "Prize money",
+    "example": "Example",
+    "youtubeLaunchError": "Could not open YouTube video",
+    "all": "All"
 }

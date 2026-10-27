@@ -310,47 +310,56 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun torneo corrispondente alla ricerca. Controlla l\'ortografia o prova un altro termine.';
 
   @override
-  String get hideAll => 'Hide all';
+  String get hideAll => 'Nascondi tutto';
 
   @override
-  String get showAll => 'Show all';
+  String get showAll => 'Mostra tutto';
 
   @override
-  String get playerDetails => 'Player Details';
+  String get playerDetails => 'Dettagli giocatore';
 
   @override
-  String get age => 'Age';
+  String get age => 'Età';
 
   @override
-  String get stats => 'Stats';
+  String get stats => 'Statistiche';
 
   @override
-  String get tournaments => 'Tournaments';
+  String get tournaments => 'Tornei';
 
   @override
-  String get matchesWon => 'Matches Won';
+  String get matchesWon => 'Partite vinte';
 
   @override
-  String get matchesLost => 'Matches Lost';
+  String get matchesLost => 'Partite perse';
 
   @override
-  String get matchRecord => 'Match Record';
+  String get matchRecord => 'Bilancio partite';
 
   @override
-  String get courtRecord => 'Court Record';
+  String get courtRecord => 'Bilancio per superficie';
 
   @override
-  String get titles => 'Titles';
+  String get titles => 'Titoli';
 
   @override
-  String get rank => 'Rank';
+  String get rank => 'Posizione';
 
   @override
-  String get noStats => 'No statistics available';
+  String get noStats => 'Nessuna statistica disponibile';
 
   @override
-  String get noTournaments => 'No tournaments available';
+  String get noTournaments => 'Nessun torneo disponibile';
 
   @override
-  String get prizeMoney => 'Prize money';
+  String get prizeMoney => 'Montepremi';
+
+  @override
+  String get example => 'Esempio';
+
+  @override
+  String get youtubeLaunchError => 'Could not open YouTube video';
+
+  @override
+  String get all => 'All';
 }

@@ -107,5 +107,21 @@
     "searchTournaments": "Buscar torneos...",
     "noResultsFound": "No se encontraron resultados",
     "noPlayerFound": "No pudimos encontrar jugadores que coincidan con tu búsqueda. Revisa la ortografía o intenta con otro término.",
-    "noTourFound": "No pudimos encontrar torneos que coincidan con tu búsqueda. Revisa la ortografía o intenta con otro término."
+    "noTourFound": "No pudimos encontrar torneos que coincidan con tu búsqueda. Revisa la ortografía o intenta con otro término.",
+    "hideAll": "Ocultar todo",
+    "showAll": "Mostrar todo",
+    "playerDetails": "Detalles del jugador",
+    "age": "Edad",
+    "stats": "Estadísticas",
+    "tournaments": "Torneos",
+    "matchesWon": "Partidos ganados",
+    "matchesLost": "Partidos perdidos",
+    "matchRecord": "Historial de partidos",
+    "courtRecord": "Historial por superficie",
+    "titles": "Títulos",
+    "rank": "Puesto",
+    "noStats": "No hay estadísticas disponibles",
+    "noTournaments": "No hay torneos disponibles",
+    "prizeMoney": "Premios en metálico",
+    "example": "Ejemplo"
 }

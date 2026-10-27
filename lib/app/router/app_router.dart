@@ -10,6 +10,7 @@ import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
 import 'package:drop_volley/features/following/presentation/screens/following_screen.dart';
+import 'package:drop_volley/features/guide/prsentation/screens/guide_screen.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/presentation/screens/match_details_screen.dart';
 import 'package:drop_volley/features/matches/presentation/screens/matches_screen.dart';
@@ -159,7 +160,7 @@ final class AppRouter {
                 _buildRoute(
                   path: AppRoutes.guide,
                   name: RouteNames.guide,
-                  builder: (context, state) => Scaffold(body: Center(child: Text('Guide'))),
+                  builder: (context, state) => const GuideScreen(),
                 ),
               ],
             ),

@@ -7,6 +7,7 @@ import 'package:drop_volley/core/settings/settings_cubit.dart';
 import 'package:drop_volley/core/settings/settings_state.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
+import 'package:drop_volley/features/guide/prsentation/bloc/guide_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
@@ -28,6 +29,7 @@ class App extends StatefulWidget {
     this.fixturesBloc,
     this.rankingsBloc,
     this.followingBloc,
+    this.guideBloc,
     this.liveCubit,
   });
 
@@ -38,6 +40,7 @@ class App extends StatefulWidget {
   final FixturesBloc? fixturesBloc;
   final RankingsBloc? rankingsBloc;
   final FollowingBloc? followingBloc;
+  final GuideBloc? guideBloc;
   final LiveCubit? liveCubit;
 
   @override
@@ -52,6 +55,7 @@ class _AppState extends State<App> {
   late final FixturesBloc _fixturesBloc;
   late final RankingsBloc _rankingsBloc;
   late final FollowingBloc _followingBloc;
+  late final GuideBloc _guideBloc;
   late final bool _ownsRouter;
   late final LiveCubit _liveCubit;
 
@@ -64,6 +68,7 @@ class _AppState extends State<App> {
     _fixturesBloc = widget.fixturesBloc ?? getIt<FixturesBloc>();
     _rankingsBloc = widget.rankingsBloc ?? getIt<RankingsBloc>();
     _followingBloc = widget.followingBloc ?? getIt<FollowingBloc>();
+    _guideBloc = widget.guideBloc ?? getIt<GuideBloc>();
     _liveCubit = widget.liveCubit ?? getIt<LiveCubit>();
 
     final injectedRouter = widget.router;
@@ -94,6 +99,7 @@ class _AppState extends State<App> {
         BlocProvider<FixturesBloc>.value(value: _fixturesBloc),
         BlocProvider<RankingsBloc>.value(value: _rankingsBloc),
         BlocProvider<FollowingBloc>.value(value: _followingBloc),
+        BlocProvider<GuideBloc>.value(value: _guideBloc),
         BlocProvider<LiveCubit>.value(value: _liveCubit),
       ],
       child: ScreenUtilInit(
