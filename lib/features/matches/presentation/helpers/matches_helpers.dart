@@ -1,8 +1,11 @@
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
+import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 ({String status, Color statusColor}) matchStatus({
   required AppLocalizations locale,
@@ -25,4 +28,16 @@ import 'package:flutter/painting.dart';
       : '';
 
   return (status: scheduled, statusColor: colors.contentMuted);
+}
+
+Future<void> handleRefresh(BuildContext context) async {
+  final date = context.read<DateSelectionBloc>().state.selectedDate;
+  final fixtureBloc = context.read<FixturesBloc>();
+
+  final stateFuture = fixtureBloc.stream.firstWhere(
+    (state) => state is FixturesFetched || state is FixturesFetchedError,
+  );
+
+  fixtureBloc.add(FetchFixtures(dateTime: date));
+  await stateFuture.timeout(const Duration(seconds: 10), onTimeout: () => fixtureBloc.state);
 }

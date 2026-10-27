@@ -13,6 +13,7 @@ import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/date_filter/date_selection_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/bloc/fixtures/fixtures_bloc.dart';
 import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart';
+import 'package:drop_volley/features/matches/presentation/helpers/matches_helpers.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/date_fixtures_page.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/horizontal_date_list.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/live_indicator.dart';
@@ -79,18 +80,6 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
     if (picked != null) {
       bloc.add(CustomDatePicked(picked));
     }
-  }
-
-  Future<void> _handleRefresh(BuildContext context) async {
-    final date = context.read<DateSelectionBloc>().state.selectedDate;
-    final fixtureBloc = context.read<FixturesBloc>();
-
-    final stateFuture = fixtureBloc.stream.firstWhere(
-      (state) => state is FixturesFetched || state is FixturesFetchedError,
-    );
-
-    fixtureBloc.add(FetchFixtures(dateTime: date));
-    await stateFuture.timeout(const Duration(seconds: 10), onTimeout: () => fixtureBloc.state);
   }
 
   void _deactivateLiveIfActive() {
@@ -202,7 +191,7 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
                       itemBuilder: (context, index) {
                         final pageDate = dateState.windowDates[index];
 
-                        return DateFixturesPage(date: pageDate, onRefresh: () => _handleRefresh(context));
+                        return DateFixturesPage(date: pageDate, onRefresh: () => handleRefresh(context));
                       },
                     );
                   },
