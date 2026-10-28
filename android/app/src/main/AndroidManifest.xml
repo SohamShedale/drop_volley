@@ -10,7 +10,7 @@
     </queries>
 <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Drop Volley"
+        android:label="DropVolley"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 
