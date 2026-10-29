@@ -1,6 +1,5 @@
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/failure.dart';
-import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/network/result.dart';
 import 'package:drop_volley/core/network/safe_call.dart';
 import 'package:drop_volley/features/rankings/data/datasource/rankings_local_datasource.dart';
@@ -15,12 +14,15 @@ class RankingsRepositoryImpl implements RankingsRepository {
   final RankingsRemoteDatasource _remoteDatasource;
   final RankingsLocalDatasource _localDatasource;
 
+  static const _rankingsCacheTtl = Duration(hours: 24);
+
   @override
   Future<Result<List<RankingsEntity>, Failure>> fetchRankings(EventType type) {
     final eventType = type.name.toUpperCase();
 
     return safeCall(() async {
       final cached = await _localDatasource.getRankings(eventType);
+
       if (cached != null && !_isExpired(cached.cachedAt)) {
         return cached.rankings.map((rank) => rank.toEntity()).toList();
       }
@@ -36,14 +38,6 @@ class RankingsRepositoryImpl implements RankingsRepository {
   }
 
   bool _isExpired(DateTime cachedAt) {
-    final now = DateTime.now();
-    final lastMonday = _getMonday(now);
-    return cachedAt.isBefore(lastMonday);
-  }
-
-  DateTime _getMonday(DateTime date) {
-    final dateOnly = date.dateOnly;
-
-    return dateOnly.subtract(Duration(days: dateOnly.weekday - DateTime.monday));
+    return DateTime.now().difference(cachedAt) >= _rankingsCacheTtl;
   }
 }
