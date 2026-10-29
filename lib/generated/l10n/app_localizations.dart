@@ -839,6 +839,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm date'**
   String get confirmDate;
+
+  /// No description provided for @dataNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Data not available'**
+  String get dataNotAvailable;
 }
 
 class _AppLocalizationsDelegate

@@ -400,4 +400,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get confirmDate => 'Confirm date';
+
+  @override
+  String get dataNotAvailable => 'Data not available';
 }
