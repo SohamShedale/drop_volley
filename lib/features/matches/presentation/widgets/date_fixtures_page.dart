@@ -96,7 +96,6 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
                     child: Scrollbar(
                       controller: _scrollController,
                       interactive: true,
-                      thumbVisibility: true,
                       child: CustomScrollView(
                         key: WidgetKeys.fixturesDate(date),
                         controller: _scrollController,
