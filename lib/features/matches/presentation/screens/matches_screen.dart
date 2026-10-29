@@ -157,7 +157,8 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
                 ],
               ),
               actions: [
-                IconButton(onPressed: () {}, icon: const Icon(AppIcons.searchOutline), style: iconButtonStyle),
+                // TODO: Add search functionality
+                // IconButton(onPressed: () {}, icon: const Icon(AppIcons.searchOutline), style: iconButtonStyle),
                 IconButton(
                   onPressed: () => _openCalendarPicker(context),
                   icon: const Icon(AppIcons.calendarMonthOutline),
