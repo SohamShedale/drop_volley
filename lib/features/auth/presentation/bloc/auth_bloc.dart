@@ -31,6 +31,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   StreamSubscription<UserEntity?>? _subscription;
   bool _isDeletingAccount = false;
+  bool _accountDeleted = false;
 
   Future<void> _onAuthStarted(AuthStarted event, Emitter<AuthState> emit) async {
     await _subscription?.cancel();
@@ -42,10 +43,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   void _onAuthUserChanged(AuthUserChanged event, Emitter<AuthState> emit) {
     if (_isDeletingAccount) return;
+    if (_accountDeleted && event.user == null) return;
 
     if (event.user == null) {
       emit(const AuthUnauthenticated());
     } else {
+      _accountDeleted = false;
       emit(AuthAuthenticated(event.user!));
     }
   }
@@ -64,7 +67,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onSignOutRequested(SignOutRequested event, Emitter<AuthState> emit) async {
-    await _signOutUsecase();
+    final result = await _signOutUsecase();
+
+    switch (result) {
+      case Success():
+        emit(const AuthUnauthenticated());
+      case FailureResult(:final failure):
+        emit(AuthFailure(failure));
+    }
   }
 
   Future<void> _onDeleteAccountRequested(DeleteAccountRequested event, Emitter<AuthState> emit) async {
@@ -75,6 +85,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     switch (result) {
       case Success():
         _isDeletingAccount = false;
+        _accountDeleted = true;
         emit(const AuthAccountDeleted());
       case FailureResult(:final failure):
         _isDeletingAccount = false;

@@ -65,6 +65,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   Set<int> _followedTourIds = {};
   Set<int> _followedPlayerIds = {};
   bool _preferencesLoaded = false;
+  int _sessionGeneration = 0;
 
   void _filterPlayersAndEmit(Emitter<FollowingState> emit) {
     final filtered = _searchPlayerQuery.isEmpty
@@ -171,6 +172,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onGetAllPlayers(GetAllPlayers event, Emitter<FollowingState> emit) async {
+    final generation = _sessionGeneration;
     emit(
       Loading(
         selectedFollowingType: FollowingType.players,
@@ -181,6 +183,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
     );
 
     final result = await _getFollowingPlayersUseCase();
+    if (generation != _sessionGeneration) return;
 
     switch (result) {
       case Success(:final data):
@@ -201,6 +204,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onGetAllTours(GetAllTours event, Emitter<FollowingState> emit) async {
+    final generation = _sessionGeneration;
     emit(
       Loading(
         selectedFollowingType: FollowingType.tours,
@@ -211,12 +215,14 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
     );
 
     final result = await _fetchAllToursUsecase();
+    if (generation != _sessionGeneration) return;
 
     switch (result) {
       case Success(:final data):
         _allTours = data;
 
         final imageResult = await _getTourImagePathsUseCase();
+        if (generation != _sessionGeneration) return;
 
         switch (imageResult) {
           case Success(:final data):
@@ -261,6 +267,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onLoadTourImage(LoadTourImage event, Emitter<FollowingState> emit) async {
+    final generation = _sessionGeneration;
     final tourId = event.tourId;
 
     if (_tourImageUrls.containsKey(tourId)) return;
@@ -273,6 +280,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
       if (imagePath == null || imagePath.isEmpty) return;
 
       final result = await _getTourImageUrlUseCase(imagePath);
+      if (generation != _sessionGeneration) return;
 
       switch (result) {
         case Success(:final data):
@@ -290,16 +298,19 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
 
   Future<void> _onLoadFollowingPreferences(LoadFollowingPreferences event, Emitter<FollowingState> emit) async {
     if (_userId != event.userId) {
+      _sessionGeneration++;
       _followedTourIds = {};
       _followedPlayerIds = {};
       _preferencesLoaded = false;
+      _emitPreferencesSnapshot(emit);
     }
 
     _userId = event.userId;
+    final generation = _sessionGeneration;
 
     final result = await _loadFollowingPreferencesUseCase(userId: event.userId);
 
-    if (_userId != event.userId) return;
+    if (generation != _sessionGeneration || _userId != event.userId) return;
 
     switch (result) {
       case Success(:final data):
@@ -328,10 +339,14 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   void _onClearFollowingPreferences(ClearFollowingPreferences event, Emitter<FollowingState> emit) {
+    _sessionGeneration++;
     _userId = null;
     _followedTourIds = {};
     _followedPlayerIds = {};
     _preferencesLoaded = false;
+    _loadingTourImageIds.clear();
+    _searchPlayerQuery = '';
+    _searchTourQuery = '';
 
     emit(
       FollowingInitial(
@@ -345,10 +360,12 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
 
   Future<void> _onFollowTour(FollowTourRequested event, Emitter<FollowingState> emit) async {
     final userId = _userId;
+    final generation = _sessionGeneration;
 
     if (userId == null || !_preferencesLoaded) return;
 
     final result = await _followTourUsecase(userId: userId, tourId: event.tourId);
+    if (generation != _sessionGeneration || _userId != userId) return;
 
     switch (result) {
       case Success():
@@ -361,10 +378,12 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
 
   Future<void> _onUnfollowTour(UnfollowTourRequested event, Emitter<FollowingState> emit) async {
     final userId = _userId;
+    final generation = _sessionGeneration;
 
     if (userId == null || !_preferencesLoaded) return;
 
     final result = await _unfollowTourUsecase(userId: userId, tourId: event.tourId);
+    if (generation != _sessionGeneration || _userId != userId) return;
 
     switch (result) {
       case Success():
@@ -377,10 +396,12 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
 
   Future<void> _onFollowPlayer(FollowPlayerRequested event, Emitter<FollowingState> emit) async {
     final userId = _userId;
+    final generation = _sessionGeneration;
 
     if (userId == null || !_preferencesLoaded) return;
 
     final result = await _followPlayerUsecase(userId: userId, playerId: event.playerId);
+    if (generation != _sessionGeneration || _userId != userId) return;
 
     switch (result) {
       case Success():
@@ -393,10 +414,12 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
 
   Future<void> _onUnfollowPlayer(UnfollowPlayerRequested event, Emitter<FollowingState> emit) async {
     final userId = _userId;
+    final generation = _sessionGeneration;
 
     if (userId == null || !_preferencesLoaded) return;
 
     final result = await _unfollowPlayerUsecase(userId: userId, playerId: event.playerId);
+    if (generation != _sessionGeneration || _userId != userId) return;
 
     switch (result) {
       case Success():

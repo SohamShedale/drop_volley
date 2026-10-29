@@ -101,6 +101,46 @@ void main() {
     );
   });
 
+  group('SignOutRequested', () {
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthUnauthenticated] when sign out succeeds.',
+
+      build: () {
+        when(() => signOutUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(const SignOutRequested()),
+
+      expect: () => const <AuthState>[AuthUnauthenticated()],
+
+      verify: (_) {
+        verify(() => signOutUsecase()).called(1);
+        verifyNoMoreInteractions(signOutUsecase);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthFailure] when sign out fails.',
+
+      build: () {
+        when(() => signOutUsecase()).thenAnswer((_) async => const Result<void, Failure>.failure(ServerFailure()));
+
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(const SignOutRequested()),
+
+      expect: () => const <AuthState>[AuthFailure(ServerFailure())],
+
+      verify: (_) {
+        verify(() => signOutUsecase()).called(1);
+        verifyNoMoreInteractions(signOutUsecase);
+      },
+    );
+  });
+
   group('DeleteAccountRequested', () {
     late Completer<Result<void, Failure>> completer;
 
@@ -145,6 +185,20 @@ void main() {
         verify(() => deleteAccountUsecase()).called(1);
         verifyNoMoreInteractions(deleteAccountUsecase);
       },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'ignores a late unauthenticated auth event after successful account deletion',
+      build: () {
+        when(() => deleteAccountUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+        return createBloc();
+      },
+      act: (bloc) async {
+        bloc.add(const DeleteAccountRequested());
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const AuthUserChanged(null));
+      },
+      expect: () => const <AuthState>[AuthAccountDeleted()],
     );
 
     blocTest<AuthBloc, AuthState>(

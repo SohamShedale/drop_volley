@@ -573,6 +573,18 @@ void main() {
       verifyNoMoreInteractions(facebookAuth);
       verifyNoMoreInteractions(firebaseAuth);
     });
+
+    test('still signs out of Firebase when a provider SDK sign-out fails', () async {
+      when(() => googleSignIn.signOut()).thenThrow(Exception('provider unavailable'));
+      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
+      when(() => firebaseAuth.signOut()).thenAnswer((_) async {});
+
+      await datasource.signOut();
+
+      verify(() => googleSignIn.signOut()).called(1);
+      verify(() => facebookAuth.logOut()).called(1);
+      verify(() => firebaseAuth.signOut()).called(1);
+    });
   });
 
   group('deleteAccount', () {
@@ -587,47 +599,194 @@ void main() {
       verifyNoMoreInteractions(firebaseAuth);
     });
 
-    test('deletes firestore document and firebase user successfully', () async {
+    test('deletes firestore subcollections, parent document and firebase user successfully', () async {
       // Arrange
       final user = MockUser();
+      final uid = TestData.userModel.id;
 
       when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
+      when(() => user.delete()).thenAnswer((_) async {});
+      when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
 
-      when(() => user.uid).thenReturn(TestData.userModel.id);
+      // Seed user profile document
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
 
+      // Seed followed tours subcollection
+      await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .doc('101')
+          .set({'id': 101});
+
+      // Seed followed players subcollection
+      await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingPlayersCollection)
+          .doc('201')
+          .set({'id': 201});
+
+      // Act
+      await datasource.deleteAccount();
+
+      // Assert — parent document deleted
+      final userSnapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).get();
+      expect(userSnapshot.exists, false);
+
+      // Assert — followingTours subcollection deleted
+      final toursSnapshot = await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .get();
+      expect(toursSnapshot.docs, isEmpty);
+
+      // Assert — followingPlayers subcollection deleted
+      final playersSnapshot = await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingPlayersCollection)
+          .get();
+      expect(playersSnapshot.docs, isEmpty);
+
+      verify(() => firebaseAuth.currentUser).called(1);
+      verify(() => user.delete()).called(1);
+      verify(() => googleSignIn.signOut()).called(1);
+      verify(() => facebookAuth.logOut()).called(1);
+    });
+
+    test('deletes subcollections even when parent document does not exist', () async {
+      // Arrange
+      final user = MockUser();
+      final uid = TestData.userModel.id;
+
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
 
-      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).set({
-        'name': 'Soham',
+      // Seed only the subcollection, no parent document
+      await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .doc('101')
+          .set({'id': 101});
+
+      // Act — must not throw even though parent document does not exist
+      await expectLater(datasource.deleteAccount(), completes);
+
+      // Assert — subcollection deleted
+      final toursSnapshot = await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .get();
+      expect(toursSnapshot.docs, isEmpty);
+    });
+
+    test('public documents are NOT deleted during account deletion', () async {
+      // Arrange — seed public shared resources that must NOT be touched
+      final user = MockUser();
+      final uid = TestData.userModel.id;
+
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
+      when(() => user.delete()).thenAnswer((_) async {});
+
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
+
+      // Public tour image mapping document — must survive
+      await firestore
+          .collection(FirebaseCollectionNames.tourImageCollection)
+          .doc(FirebaseCollectionNames.mappingDocument)
+          .set({
+            'images': {'1': 'path/to/image.png'},
+          });
+
+      // Public guide article — must survive
+      await firestore.collection(FirebaseCollectionNames.guideCollection).doc('q1').set({
+        'question': 'What is a drop shot?',
       });
 
       // Act
       await datasource.deleteAccount();
 
-      // Assert
-      final snapshot = await firestore
-          .collection(FirebaseCollectionNames.usersCollection)
-          .doc(TestData.userModel.id)
+      // Assert — public data preserved
+      final tourImageSnapshot = await firestore
+          .collection(FirebaseCollectionNames.tourImageCollection)
+          .doc(FirebaseCollectionNames.mappingDocument)
           .get();
+      expect(tourImageSnapshot.exists, true);
 
-      expect(snapshot.exists, false);
-
-      verify(() => firebaseAuth.currentUser).called(1);
-      verify(() => user.uid).called(1);
-      verify(() => user.delete()).called(1);
-
-      verifyNoMoreInteractions(firebaseAuth);
-      verifyNoMoreInteractions(user);
+      final guideSnapshot = await firestore.collection(FirebaseCollectionNames.guideCollection).doc('q1').get();
+      expect(guideSnapshot.exists, true);
     });
 
-    test('throws mapped exception when firebase delete throws FirebaseAuthException', () async {
+    test('second user data is not affected when first user deletes account', () async {
+      // Arrange
+      final user1 = MockUser();
+      const uid1 = 'user_1';
+      const uid2 = 'user_2';
+
+      when(() => firebaseAuth.currentUser).thenReturn(user1);
+      when(() => user1.uid).thenReturn(uid1);
+      when(() => user1.delete()).thenAnswer((_) async {});
+
+      // Seed user 1 data
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid1).set({'name': 'User 1'});
+      await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid1)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .doc('10')
+          .set({'id': 10});
+
+      // Seed user 2 data
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid2).set({'name': 'User 2'});
+      await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid2)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .doc('20')
+          .set({'id': 20});
+
+      // Act — delete user 1 account
+      await datasource.deleteAccount();
+
+      // Assert — user 1 data deleted
+      final user1Snapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid1).get();
+      expect(user1Snapshot.exists, false);
+
+      final user1ToursSnapshot = await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid1)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .get();
+      expect(user1ToursSnapshot.docs, isEmpty);
+
+      // Assert — user 2 data untouched
+      final user2Snapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid2).get();
+      expect(user2Snapshot.exists, true);
+      expect(user2Snapshot.data()?['name'], 'User 2');
+
+      final user2ToursSnapshot = await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid2)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .get();
+      expect(user2ToursSnapshot.docs.length, 1);
+      expect(user2ToursSnapshot.docs.first.id, '20');
+    });
+
+    test('throws SessionExpiredException when firebase delete throws requires-recent-login', () async {
       // Arrange
       final user = MockUser();
 
       when(() => firebaseAuth.currentUser).thenReturn(user);
-
       when(() => user.uid).thenReturn(TestData.userModel.id);
-
       when(() => user.delete()).thenThrow(FirebaseAuthException(code: 'requires-recent-login'));
 
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).set({
@@ -638,7 +797,6 @@ void main() {
       await expectLater(datasource.deleteAccount, throwsA(isA<SessionExpiredException>()));
 
       verify(() => firebaseAuth.currentUser).called(1);
-      verify(() => user.uid).called(1);
       verify(() => user.delete()).called(1);
     });
 
@@ -647,9 +805,7 @@ void main() {
       final user = MockUser();
 
       when(() => firebaseAuth.currentUser).thenReturn(user);
-
       when(() => user.uid).thenReturn(TestData.userModel.id);
-
       when(() => user.delete()).thenThrow(Exception('Unexpected'));
 
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).set({
@@ -660,7 +816,6 @@ void main() {
       await expectLater(datasource.deleteAccount, throwsA(isA<ServerException>()));
 
       verify(() => firebaseAuth.currentUser).called(1);
-      verify(() => user.uid).called(1);
       verify(() => user.delete()).called(1);
     });
   });

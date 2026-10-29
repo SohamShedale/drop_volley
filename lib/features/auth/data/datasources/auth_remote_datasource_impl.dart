@@ -50,9 +50,22 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   @override
   Future<void> signOut() async {
-    await _googleSignIn.signOut();
-    await _facebookAuth.logOut();
+    await _signOutProviders();
     await _firebaseAuth.signOut();
+  }
+
+  Future<void> _signOutProviders() async {
+    try {
+      await _googleSignIn.signOut();
+    } catch (e, stackTrace) {
+      _logger.warning('Google provider sign-out failed', error: e, stackTrace: stackTrace);
+    }
+
+    try {
+      await _facebookAuth.logOut();
+    } catch (e, stackTrace) {
+      _logger.warning('Facebook provider sign-out failed', error: e, stackTrace: stackTrace);
+    }
   }
 
   @override
@@ -67,14 +80,55 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     final uid = user.uid;
 
     try {
+      // Delete user-owned subcollections first (Firestore does not cascade-delete
+      // subcollections when the parent document is deleted).
+      await _deleteSubcollection(uid: uid, subcollection: FirebaseCollectionNames.followingToursCollection);
+      await _deleteSubcollection(uid: uid, subcollection: FirebaseCollectionNames.followingPlayersCollection);
+
+      // Delete the parent user document.
       await _firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).delete();
+
+      // Delete the Firebase Authentication account last so the user remains
+      // authenticated long enough to authorise the Firestore operations above.
       await user.delete();
+      await _signOutProviders();
+
+      _logger.info('Account and known user-owned Firestore data deleted');
     } on FirebaseAuthException catch (e, stackTrace) {
       _logger.error(e.message ?? e.code, stackTrace: stackTrace);
       throw mapFirebaseAuthException(e);
     } catch (e, stackTrace) {
-      _logger.error('Unexpected error: $e', stackTrace: stackTrace);
+      _logger.error('Unexpected error during account deletion: $e', stackTrace: stackTrace);
       throw const ServerException();
+    }
+  }
+
+  /// Deletes all documents in [subcollection] under `users/{uid}` using
+  /// paginated batched writes to handle an arbitrary number of documents safely.
+  Future<void> _deleteSubcollection({required String uid, required String subcollection}) async {
+    const int batchSize = 100;
+
+    final collectionRef = _firestore
+        .collection(FirebaseCollectionNames.usersCollection)
+        .doc(uid)
+        .collection(subcollection);
+
+    while (true) {
+      final snapshot = await collectionRef.limit(batchSize).get();
+
+      if (snapshot.docs.isEmpty) break;
+
+      final batch = _firestore.batch();
+      for (final doc in snapshot.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+
+      _logger.info('Deleted ${snapshot.docs.length} docs from $subcollection for UID: $uid');
+
+      // If fewer documents than the batch size were returned, we have reached
+      // the end of the collection.
+      if (snapshot.docs.length < batchSize) break;
     }
   }
 
