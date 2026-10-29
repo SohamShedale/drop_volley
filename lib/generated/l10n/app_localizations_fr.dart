@@ -360,47 +360,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String get example => 'Exemple';
 
   @override
-  String get youtubeLaunchError => 'Could not open YouTube video';
+  String get youtubeLaunchError => 'Impossible d\'ouvrir la vidéo YouTube';
 
   @override
-  String get all => 'All';
+  String get all => 'Tous';
 
   @override
-  String get detailsUnavailableTitle => 'Match details unavailable';
+  String get detailsUnavailableTitle => 'Détails du match indisponibles';
 
   @override
   String get detailsUnavailableDescription =>
-      'We couldn\'t find the details for this match. It may no longer be available, or the match data could not be loaded.';
+      'Nous n\'avons pas pu trouver les détails de ce match. Il se peut qu\'il ne soit plus disponible ou que les données n\'aient pas pu être chargées.';
 
   @override
-  String get goBack => 'Go back';
+  String get goBack => 'Retour';
 
   @override
   String get surface => 'Surface';
 
   @override
-  String get playersUnavailableTitle => 'No players data available';
+  String get playersUnavailableTitle => 'Aucune donnée de joueur disponible';
 
   @override
   String get playersUnavailableDesciption =>
-      'Players data is currently unavailable.';
+      'Les données des joueurs ne sont pas disponibles pour le moment.';
 
   @override
-  String get toursUnavailableTitle => 'No tournaments available';
+  String get toursUnavailableTitle => 'Aucun tournoi disponible';
 
   @override
   String get toursUnavailableDesciption =>
-      'Tournament data is currently unavailable.';
+      'Les données des tournois ne sont pas disponibles pour le moment.';
 
   @override
-  String get selectDate => 'Select date';
+  String get selectDate => 'Sélectionner une date';
 
   @override
-  String get close => 'Close';
+  String get close => 'Fermer';
 
   @override
-  String get confirmDate => 'Confirm date';
+  String get confirmDate => 'Confirmer la date';
 
   @override
-  String get dataNotAvailable => 'Data not available';
+  String get dataNotAvailable => 'Données non disponibles';
+
+  @override
+  String get guideEnglishOnlyNotice =>
+      'Le contenu du guide est actuellement disponible uniquement en anglais.';
 }

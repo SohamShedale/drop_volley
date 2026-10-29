@@ -400,4 +400,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataNotAvailable => 'Data not available';
+
+  @override
+  String get guideEnglishOnlyNotice =>
+      'Guide content is currently available in English only.';
 }

@@ -123,5 +123,20 @@
     "noStats": "Aucune statistique disponible",
     "noTournaments": "Aucun tournoi disponible",
     "prizeMoney": "Gains en tournoi",
-    "example": "Exemple"
+    "example": "Exemple",
+    "youtubeLaunchError": "Impossible d'ouvrir la vidéo YouTube",
+    "all": "Tous",
+    "detailsUnavailableTitle": "Détails du match indisponibles",
+    "detailsUnavailableDescription": "Nous n'avons pas pu trouver les détails de ce match. Il se peut qu'il ne soit plus disponible ou que les données n'aient pas pu être chargées.",
+    "goBack": "Retour",
+    "surface": "Surface",
+    "playersUnavailableTitle": "Aucune donnée de joueur disponible",
+    "playersUnavailableDesciption": "Les données des joueurs ne sont pas disponibles pour le moment.",
+    "toursUnavailableTitle": "Aucun tournoi disponible",
+    "toursUnavailableDesciption": "Les données des tournois ne sont pas disponibles pour le moment.",
+    "selectDate": "Sélectionner une date",
+    "close": "Fermer",
+    "confirmDate": "Confirmer la date",
+    "dataNotAvailable": "Données non disponibles",
+    "guideEnglishOnlyNotice": "Le contenu du guide est actuellement disponible uniquement en anglais."
 }

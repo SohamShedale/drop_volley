@@ -845,6 +845,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data not available'**
   String get dataNotAvailable;
+
+  /// No description provided for @guideEnglishOnlyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide content is currently available in English only.'**
+  String get guideEnglishOnlyNotice;
 }
 
 class _AppLocalizationsDelegate

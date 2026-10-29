@@ -137,5 +137,6 @@
     "selectDate": "Select date",
     "close": "Close",
     "confirmDate": "Confirm date",
-    "dataNotAvailable": "Data not available"
+    "dataNotAvailable": "Data not available",
+    "guideEnglishOnlyNotice": "Guide content is currently available in English only."
 }

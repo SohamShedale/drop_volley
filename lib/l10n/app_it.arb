@@ -123,5 +123,20 @@
     "noStats": "Nessuna statistica disponibile",
     "noTournaments": "Nessun torneo disponibile",
     "prizeMoney": "Montepremi",
-    "example": "Esempio"
+    "example": "Esempio",
+    "youtubeLaunchError": "Impossibile aprire il video di YouTube",
+    "all": "Tutti",
+    "detailsUnavailableTitle": "Dettagli partita non disponibili",
+    "detailsUnavailableDescription": "Non è stato possibile trovare i dettagli di questa partita. Potrebbe non essere più disponibile o non è stato possibile caricare i dati della partita.",
+    "goBack": "Torna indietro",
+    "surface": "Superficie",
+    "playersUnavailableTitle": "Nessun dato sui giocatori disponibile",
+    "playersUnavailableDesciption": "I dati sui giocatori non sono al momento disponibili.",
+    "toursUnavailableTitle": "Nessun torneo disponibile",
+    "toursUnavailableDesciption": "I dati sui tornei non sono al momento disponibili.",
+    "selectDate": "Seleziona data",
+    "close": "Chiudi",
+    "confirmDate": "Conferma data",
+    "dataNotAvailable": "Dati non disponibili",
+    "guideEnglishOnlyNotice": "I contenuti della guida sono attualmente disponibili solo in lingua inglese."
 }
