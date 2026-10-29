@@ -156,7 +156,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
 
   Future<void> _onChangeFollowingType(ChangeFollowingType event, Emitter<FollowingState> emit) async {
     emit(
-      FollowingInitial(
+      Loading(
         selectedFollowingType: event.type,
         followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
         followedTourIds: Set<int>.unmodifiable(_followedTourIds),

@@ -79,6 +79,7 @@ class _FollowingScreenState extends State<FollowingScreen> {
                 final isSearching = isFollowingTypeTour
                     ? _searchTourController.text.trim().isNotEmpty
                     : _searchPlayerController.text.trim().isNotEmpty;
+                final isPlayersTab = state.selectedFollowingType == FollowingType.players;
 
                 return Column(
                   spacing: AppSpacing.lg,
@@ -100,16 +101,20 @@ class _FollowingScreenState extends State<FollowingScreen> {
                       },
                     ),
 
-                    if (state is Loading) GridShimmer(scrollController: _scrollController),
+                    if (isPlayersTab && state is! FetchedPlayers && state is! FetchingError)
+                      GridShimmer(scrollController: _scrollController),
 
-                    if (state is FetchedPlayers && state.selectedFollowingType == FollowingType.players)
+                    if (!isPlayersTab && state is! FetchedTours && state is! FetchingError)
+                      GridShimmer(scrollController: _scrollController),
+
+                    if (state is FetchedPlayers && isPlayersTab)
                       PlayersGrid(
                         scrollController: _scrollController,
                         players: state.players,
                         isSearching: isSearching,
                       ),
 
-                    if (state is FetchedTours && state.selectedFollowingType == FollowingType.tours)
+                    if (state is FetchedTours && !isPlayersTab)
                       TournamentsGrid(
                         scrollController: _scrollController,
                         tours: state.tours,
