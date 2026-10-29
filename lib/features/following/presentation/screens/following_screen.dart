@@ -102,14 +102,14 @@ class _FollowingScreenState extends State<FollowingScreen> {
 
                     if (state is Loading) GridShimmer(scrollController: _scrollController),
 
-                    if (state is FetchedPlayers)
+                    if (state is FetchedPlayers && state.selectedFollowingType == FollowingType.players)
                       PlayersGrid(
                         scrollController: _scrollController,
                         players: state.players,
                         isSearching: isSearching,
                       ),
 
-                    if (state is FetchedTours)
+                    if (state is FetchedTours && state.selectedFollowingType == FollowingType.tours)
                       TournamentsGrid(
                         scrollController: _scrollController,
                         tours: state.tours,

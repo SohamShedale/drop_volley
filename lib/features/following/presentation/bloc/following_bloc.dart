@@ -80,7 +80,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
         followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
         followedTourIds: Set<int>.unmodifiable(_followedTourIds),
         preferencesLoaded: _preferencesLoaded,
-        selectedFollowingType: FollowingType.players,
+        selectedFollowingType: state.selectedFollowingType,
       ),
     );
   }
@@ -106,7 +106,7 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
         followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
         followedTourIds: Set<int>.unmodifiable(_followedTourIds),
         preferencesLoaded: _preferencesLoaded,
-        selectedFollowingType: FollowingType.tours,
+        selectedFollowingType: state.selectedFollowingType,
       ),
     );
   }
@@ -221,7 +221,9 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
         switch (imageResult) {
           case Success(:final data):
             _tourImagePaths = data;
-            _filterToursAndEmit(emit);
+            if (state.selectedFollowingType == FollowingType.tours) {
+              _filterToursAndEmit(emit);
+            }
 
           case FailureResult(:final failure):
             emit(
