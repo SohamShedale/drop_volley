@@ -3,14 +3,24 @@ import 'package:drop_volley/app/config/app_initializer.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_local_datasource.dart';
-import 'package:drop_volley/firebase_options.dart';
+import 'package:drop_volley/firebase/firebase_options_dev.dart' as dev_firebase;
+import 'package:drop_volley/firebase/firebase_options_prod.dart' as prod_firebase;
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final flavor = appFlavor;
+
+  final firebaseOptions = switch (flavor) {
+    'dev' => dev_firebase.DefaultFirebaseOptions.currentPlatform,
+    'prod' => prod_firebase.DefaultFirebaseOptions.currentPlatform,
+    _ => throw StateError('Unknown app flavor: $flavor. Use --flavor dev or --flavor prod.'),
+  };
+
+  await Firebase.initializeApp(options: firebaseOptions);
 
   await AppInitializer.initialize();
 

@@ -1,0 +1,72 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DropVolley DEV - Debug",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--flavor",
+        "dev"
+      ],
+      "flutterMode": "debug"
+    },
+    {
+      "name": "DropVolley PROD - Debug",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--flavor",
+        "prod"
+      ],
+      "flutterMode": "debug"
+    },
+    {
+      "name": "DropVolley DEV - Profile",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--flavor",
+        "dev"
+      ],
+      "flutterMode": "profile"
+    },
+    {
+      "name": "DropVolley PROD - Profile",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--flavor",
+        "prod"
+      ],
+      "flutterMode": "profile"
+    },
+    {
+      "name": "DropVolley DEV - Release",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--flavor",
+        "dev"
+      ],
+      "flutterMode": "release"
+    },
+    {
+      "name": "DropVolley PROD - Release",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--flavor",
+        "prod"
+      ],
+      "flutterMode": "release"
+    }
+  ]
+}
