@@ -62,7 +62,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       case Success():
         break;
       case FailureResult(:final failure):
-        emit(AuthFailure(failure));
+        if (failure is AccountLinkRequiredFailure) {
+          emit(AuthLinkRequired(attemptedProvider: event.provider, email: failure.email));
+        } else {
+          emit(AuthFailure(failure));
+        }
     }
   }
 

@@ -42,6 +42,7 @@
     "sessionExpiredError": "Your session has expired. Please sign in again.",
     "invalidCredentialError": "Invalid credentials.",
     "accountExistsError": "Account already exists.",
+    "accountLinkRequiredError": "This email is already associated with another sign-in method. Sign in using your original method.",
     "preferences": "Preferences",
     "app": "App",
     "supportAndPrivacy": "Support & Privacy",

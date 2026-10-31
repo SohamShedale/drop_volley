@@ -102,6 +102,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountExistsError => 'La cuenta ya existe.';
 
   @override
+  String get accountLinkRequiredError =>
+      'This email is already associated with another sign-in method. Sign in using your original method.';
+
+  @override
   String get preferences => 'Preferencias';
 
   @override

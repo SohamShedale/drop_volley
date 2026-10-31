@@ -45,3 +45,13 @@ final class AuthFailure extends AuthState {
   @override
   List<Object> get props => [failure];
 }
+
+final class AuthLinkRequired extends AuthState {
+  const AuthLinkRequired({required this.attemptedProvider, this.email});
+
+  final AuthProviderType attemptedProvider;
+  final String? email;
+
+  @override
+  List<Object> get props => [attemptedProvider, ?email];
+}

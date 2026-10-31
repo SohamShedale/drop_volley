@@ -30,6 +30,8 @@ Future<Result<T, Failure>> safeCall<T>(Future<T> Function() apiCall) async {
     return const Result.failure(UserCancelledFailure());
   } on SessionExpiredException {
     return const Result.failure(SessionExpiredFailure());
+  } on AccountLinkRequiredException catch (error) {
+    return Result.failure(AccountLinkRequiredFailure(email: error.email));
   } on AppException {
     return const Result.failure(ServerFailure());
   } catch (e, stackTrace) {

@@ -65,3 +65,12 @@ final class InvalidCredentialFailure extends Failure {
 final class AccountExistsFailure extends Failure {
   const AccountExistsFailure();
 }
+
+final class AccountLinkRequiredFailure extends Failure {
+  const AccountLinkRequiredFailure({this.email});
+
+  final String? email;
+
+  @override
+  List<Object?> get props => [email];
+}

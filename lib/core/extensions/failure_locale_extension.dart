@@ -15,6 +15,7 @@ extension FailureLocaleExtension on Failure {
       SessionExpiredFailure() => locale.sessionExpiredError,
       InvalidCredentialFailure() => locale.invalidCredentialError,
       AccountExistsFailure() => locale.accountExistsError,
+      AccountLinkRequiredFailure() => locale.accountLinkRequiredError,
     };
   }
 }

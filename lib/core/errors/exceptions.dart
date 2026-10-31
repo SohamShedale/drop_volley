@@ -56,3 +56,9 @@ final class InvalidCredentialException extends AppException {
 final class AccountExistsException extends AppException {
   const AccountExistsException();
 }
+
+final class AccountLinkRequiredException extends AppException {
+  const AccountLinkRequiredException({this.email});
+
+  final String? email;
+}

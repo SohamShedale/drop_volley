@@ -30,16 +30,28 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   final AppleSignInService _appleSignInService;
   final FirebaseFirestore _firestore;
   final AppLogger _logger;
+  AuthCredential? _pendingLinkCredential;
+  String? _pendingLinkEmail;
 
   @override
   Future<UserModel> signIn(AuthProviderType provider) async {
-    switch (provider) {
-      case AuthProviderType.google:
-        return _signInWithGoogle();
-      case AuthProviderType.apple:
-        return _signInWithApple();
-      case AuthProviderType.facebook:
-        return _signInWithFacebook();
+    try {
+      final user = switch (provider) {
+        AuthProviderType.google => await _signInWithGoogle(),
+        AuthProviderType.apple => await _signInWithApple(),
+        AuthProviderType.facebook => await _signInWithFacebook(),
+      };
+
+      return user;
+    } on FirebaseAuthException catch (error, stackTrace) {
+      if (error.code == 'account-exists-with-different-credential' && error.credential != null) {
+        _pendingLinkCredential = error.credential;
+        _pendingLinkEmail = error.email;
+
+        throw AccountLinkRequiredException(email: error.email);
+      }
+
+      _handleSignInException(error, stackTrace);
     }
   }
 
@@ -50,6 +62,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   @override
   Future<void> signOut() async {
+    _pendingLinkCredential = null;
+    _pendingLinkEmail = null;
     await _signOutProviders();
     await _firebaseAuth.signOut();
   }
@@ -140,19 +154,41 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     _logger.info('Firestore user profile synced for UID: ${user.id}');
   }
 
-  Future<UserModel> _finalizeSignIn(UserCredential userCredential, {User? firebaseUser}) async {
-    final user = firebaseUser ?? userCredential.user;
+  Future<UserModel> _finalizeSignIn(UserCredential userCredential) async {
+    var credentialToFinalize = userCredential;
 
+    final pendingCredential = _pendingLinkCredential;
+    final pendingEmail = _pendingLinkEmail;
+    final signedInUser = userCredential.user;
+
+    if (pendingCredential != null && signedInUser != null) {
+      final signedInEmail = signedInUser.email;
+
+      // Avoid linking the pending credential to a different email account.
+      if (pendingEmail != null && signedInEmail != null && pendingEmail.toLowerCase() != signedInEmail.toLowerCase()) {
+        throw AccountLinkRequiredException(email: pendingEmail);
+      }
+
+      final linkedCredential = await signedInUser.linkWithCredential(pendingCredential);
+
+      credentialToFinalize = linkedCredential;
+
+      // Clear only after linking succeeds.
+      _pendingLinkCredential = null;
+      _pendingLinkEmail = null;
+    }
+
+    final user = credentialToFinalize.user;
     if (user == null) {
-      _logger.error('Firebase returned null user');
       throw const ServerException();
     }
 
     final userModel = UserModel.fromFirebaseUser(user);
 
-    final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
-
-    await _saveOrUpdateUserInFirestore(userModel, isNewUser: isNewUser);
+    await _saveOrUpdateUserInFirestore(
+      userModel,
+      isNewUser: credentialToFinalize.additionalUserInfo?.isNewUser ?? false,
+    );
 
     return userModel;
   }
@@ -163,6 +199,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         Error.throwWithStackTrace(error, stackTrace);
 
       case FirebaseAuthException():
+        if (error.code == 'account-exists-with-different-credential' && error.credential != null) {
+          _pendingLinkCredential = error.credential;
+          _pendingLinkEmail = error.email;
+          throw AccountLinkRequiredException(email: error.email);
+        }
         _logger.error(error.message ?? error.code, stackTrace: stackTrace);
         throw mapFirebaseAuthException(error);
 
@@ -229,8 +270,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         }
       }
 
-      final updatedUser = _firebaseAuth.currentUser ?? firebaseUser;
-      final userModel = await _finalizeSignIn(userCredential, firebaseUser: updatedUser);
+      // final updatedUser = _firebaseAuth.currentUser ?? firebaseUser;
+      final userModel = await _finalizeSignIn(userCredential);
 
       _logger.info('Sign-in with apple successful. User: ${userModel.id}');
 

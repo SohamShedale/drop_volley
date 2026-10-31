@@ -270,6 +270,12 @@ abstract class AppLocalizations {
   /// **'Account already exists.'**
   String get accountExistsError;
 
+  /// No description provided for @accountLinkRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already associated with another sign-in method. Sign in using your original method.'**
+  String get accountLinkRequiredError;
+
   /// No description provided for @preferences.
   ///
   /// In en, this message translates to:

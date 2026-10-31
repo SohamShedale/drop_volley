@@ -73,6 +73,8 @@ class LoginScreen extends StatelessWidget {
                               unawaited(appSnackbar.showSuccess(context, locale.loggedInSuccessfully));
                             } else if (state is AuthFailure) {
                               unawaited(appSnackbar.showError(context, state.failure.localized(locale)));
+                            } else if (state is AuthLinkRequired) {
+                              unawaited(appSnackbar.showError(context, locale.accountLinkRequiredError));
                             }
                           },
                           builder: (context, state) {
