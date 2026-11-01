@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drop_volley/app/app.dart';
 import 'package:drop_volley/app/config/app_initializer.dart';
 import 'package:drop_volley/core/di/injection.dart';
@@ -6,6 +8,8 @@ import 'package:drop_volley/features/matches/data/datasource/matches_local_datas
 import 'package:drop_volley/firebase/firebase_options_dev.dart' as dev_firebase;
 import 'package:drop_volley/firebase/firebase_options_prod.dart' as prod_firebase;
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -21,6 +25,13 @@ Future<void> bootstrap() async {
   };
 
   await Firebase.initializeApp(options: firebaseOptions);
+
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+  PlatformDispatcher.instance.onError = (error, stackTrace) {
+    unawaited(FirebaseCrashlytics.instance.recordError(error, stackTrace, fatal: true));
+    return true;
+  };
 
   await AppInitializer.initialize();
 

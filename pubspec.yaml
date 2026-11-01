@@ -46,6 +46,7 @@ dependencies:
   country_picker: ^2.0.28
   firebase_storage: ^13.6.0
   flutter_timezone: ^5.1.1
+  firebase_crashlytics: ^5.4.1
 
 dev_dependencies:
   flutter_test:
