@@ -12,7 +12,20 @@
           "package_name": "com.dropvolley.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "617594907506-76s5d8rrt8sl3em3u6qu74tn5qugutc8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dropvolley.app",
+            "certificate_hash": "8aa3eb5a011275d850daeed88068eba614a0ec3f"
+          }
+        },
+        {
+          "client_id": "617594907506-5qrm33plknvvr109rl998hi035uvcqes.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBGadCVJ6-EEtNJ4npohgp_45CLyC_fhVI"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "617594907506-5qrm33plknvvr109rl998hi035uvcqes.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "617594907506-n48pr41r8vhjhm58788ff1ui2jc8jjph.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.dropvolley.app"
+              }
+            }
+          ]
         }
       }
     }
