@@ -42,6 +42,7 @@
     "sessionExpiredError": "Votre session a expiré. Veuillez vous reconnecter.",
     "invalidCredentialError": "Identifiants non valides.",
     "accountExistsError": "Ce compte existe déjà.",
+    "accountLinkRequiredError": "Cette adresse e-mail est déjà associée à un autre mode de connexion. Connectez-vous avec votre méthode d'origine.",
     "preferences": "Préférences",
     "app": "Application",
     "supportAndPrivacy": "Assistance et confidentialité",

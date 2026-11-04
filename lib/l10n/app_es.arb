@@ -42,6 +42,7 @@
     "sessionExpiredError": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
     "invalidCredentialError": "Credenciales no válidas.",
     "accountExistsError": "La cuenta ya existe.",
+    "accountLinkRequiredError": "Este correo ya está asociado a otro método de inicio de sesión. Inicia sesión con tu método original.",
     "preferences": "Preferencias",
     "app": "Aplicación",
     "supportAndPrivacy": "Soporte y privacidad",

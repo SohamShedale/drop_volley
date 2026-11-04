@@ -42,6 +42,7 @@
     "sessionExpiredError": "La sessione è scaduta. Effettua nuovamente l'accesso.",
     "invalidCredentialError": "Credenziali non valide.",
     "accountExistsError": "L'account esiste già.",
+    "accountLinkRequiredError": "Questa email è già associata a un altro metodo di accesso. Accedi utilizzando il metodo originale.",
     "preferences": "Preferenze",
     "app": "App",
     "supportAndPrivacy": "Supporto e privacy",

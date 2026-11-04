@@ -103,7 +103,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accountLinkRequiredError =>
-      'This email is already associated with another sign-in method. Sign in using your original method.';
+      'Este correo ya está asociado a otro método de inicio de sesión. Inicia sesión con tu método original.';
 
   @override
   String get preferences => 'Preferencias';
