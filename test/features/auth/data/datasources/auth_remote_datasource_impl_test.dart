@@ -1,4 +1,3 @@
-import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/firebase/firebase_auth_error_codes.dart';
@@ -91,7 +90,7 @@ void main() {
       expect(snapshot.exists, true);
       expect(snapshot.data()?['email'], TestData.userModel.email);
 
-      verify(() => googleSignIn.initialize(serverClientId: AppConstants.googleServerClientId)).called(1);
+      verify(() => googleSignIn.initialize()).called(1);
       verify(() => googleSignIn.authenticate()).called(1);
       verify(() => firebaseAuth.signInWithCredential(any())).called(1);
     });
@@ -158,9 +157,7 @@ void main() {
 
     test('throws ServerException when unexpected exception occurs', () async {
       // Arrange
-      when(
-        () => googleSignIn.initialize(serverClientId: AppConstants.googleServerClientId),
-      ).thenThrow(Exception('Unexpected'));
+      when(() => googleSignIn.initialize()).thenThrow(Exception('Unexpected'));
 
       // Act & Assert
       await expectLater(() => datasource.signIn(AuthProviderType.google), throwsA(isA<ServerException>()));

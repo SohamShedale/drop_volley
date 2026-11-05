@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/firebase/firebase_auth_error_mapper.dart';
@@ -253,7 +252,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   Future<UserModel> _signInWithGoogle() async {
     try {
-      await _googleSignIn.initialize(serverClientId: AppConstants.googleServerClientId);
+      await _googleSignIn.initialize();
 
       final GoogleSignInAccount account = await _googleSignIn.authenticate();
 
