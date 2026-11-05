@@ -1,5 +1,9 @@
+import 'dart:async';
+
+import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
+import 'package:drop_volley/core/utils/launch_web_page.dart';
 import 'package:flutter/material.dart';
 
 class LegalFooter extends StatelessWidget {
@@ -37,7 +41,9 @@ class LegalFooter extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             TextButton(
-              onPressed: () {},
+              onPressed: () {
+                unawaited(launchWebPage(context, AppConstants.termsOfServiceWebPageUrl));
+              },
               style: linkButtonStyle,
               child: Text(terms, style: linkStyle),
             ),
@@ -47,7 +53,9 @@ class LegalFooter extends StatelessWidget {
               decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle),
             ),
             TextButton(
-              onPressed: () {},
+              onPressed: () {
+                unawaited(launchWebPage(context, AppConstants.privacyPolicyWebPageUrl));
+              },
               style: linkButtonStyle,
               child: Text(privacy, style: linkStyle),
             ),
