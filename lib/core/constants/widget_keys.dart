@@ -20,6 +20,13 @@ abstract final class WidgetKeys {
   // Loading Indicators
   static const authLoadingIndicator = Key('auth_loading_indicator');
 
+  // Reviewer Access
+  static const reviewerAccessButton = Key('reviewer_access_button');
+  static const reviewerBottomSheet = Key('reviewer_bottom_sheet');
+  static const reviewerEmailField = Key('reviewer_email_field');
+  static const reviewerPasswordField = Key('reviewer_password_field');
+  static const reviewerSubmitButton = Key('reviewer_submit_button');
+
   // Matches screen
   static const matchesScreen = Key('matches');
   static PageStorageKey<String> fixturesDate(String date) => PageStorageKey<String>('fixtures_scroll_$date');

@@ -30,6 +30,16 @@ final class SignInRequested extends AuthEvent {
   List<Object> get props => [provider];
 }
 
+final class SignInWithEmailRequested extends AuthEvent {
+  const SignInWithEmailRequested({required this.email, required this.password});
+
+  final String email;
+  final String password;
+
+  @override
+  List<Object> get props => [email, password];
+}
+
 final class SignOutRequested extends AuthEvent {
   const SignOutRequested();
 }

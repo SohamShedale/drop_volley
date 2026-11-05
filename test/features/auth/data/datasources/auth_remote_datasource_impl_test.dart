@@ -507,6 +507,121 @@ void main() {
     });
   });
 
+  group('signInWithEmailAndPassword', () {
+    const testEmail = 'reviewer@dropvolley.com';
+    const testPassword = 'Password123!';
+
+    test('returns UserModel and updates existing Firestore doc when credentials match', () async {
+      // Arrange
+      final firebaseUser = MockUser();
+      final metadata = MockUserMetadata();
+      final provider = MockUserInfo();
+      final userCredential = MockUserCredential();
+
+      FirebaseUserStub.stub(user: firebaseUser, metadata: metadata, provider: provider, model: TestData.userModel);
+
+      when(() => userCredential.user).thenReturn(firebaseUser);
+      when(
+        () => firebaseAuth.signInWithEmailAndPassword(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenAnswer((_) async => userCredential);
+
+      // Seed existing Firestore reviewer document
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).set({
+        'id': TestData.userModel.id,
+        'email': testEmail,
+        'displayName': 'Reviewer',
+        'providerId': 'password',
+        'isEmailVerified': true,
+        'createdAtMillis': 12345678,
+      });
+
+      // Act
+      final result = await datasource.signInWithEmailAndPassword(email: testEmail, password: testPassword);
+
+      // Assert
+      expect(result.id, TestData.userModel.id);
+      expect(result.email, testEmail);
+
+      final doc = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).get();
+      expect(doc.exists, true);
+      expect(doc.data()?['lastLoginAtMillis'], isNotNull);
+
+      verify(() => firebaseAuth.signInWithEmailAndPassword(email: testEmail, password: testPassword)).called(1);
+    });
+
+    test('signs out and throws AuthenticationException if user does not exist in Firestore', () async {
+      // Arrange
+      final firebaseUser = MockUser();
+      final metadata = MockUserMetadata();
+      final provider = MockUserInfo();
+      final userCredential = MockUserCredential();
+
+      FirebaseUserStub.stub(user: firebaseUser, metadata: metadata, provider: provider, model: TestData.userModel);
+
+      when(() => userCredential.user).thenReturn(firebaseUser);
+      when(
+        () => firebaseAuth.signInWithEmailAndPassword(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenAnswer((_) async => userCredential);
+      when(() => firebaseAuth.signOut()).thenAnswer((_) async {});
+
+      // Do NOT seed Firestore. User document does NOT exist.
+
+      // Act & Assert
+      await expectLater(
+        () => datasource.signInWithEmailAndPassword(email: testEmail, password: testPassword),
+        throwsA(isA<AuthenticationException>()),
+      );
+
+      // Verify sign out was called to ensure no dangling session
+      verify(() => firebaseAuth.signOut()).called(1);
+
+      // Verify no document was created in Firestore
+      final doc = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).get();
+      expect(doc.exists, false);
+    });
+
+    test('throws InvalidCredentialException when firebase returns invalid-credential', () async {
+      // Arrange
+      when(
+        () => firebaseAuth.signInWithEmailAndPassword(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenThrow(FirebaseAuthException(code: FirebaseAuthErrorCodes.invalidCredential));
+
+      // Act & Assert
+      await expectLater(
+        () => datasource.signInWithEmailAndPassword(email: testEmail, password: testPassword),
+        throwsA(isA<InvalidCredentialException>()),
+      );
+    });
+
+    test('throws ServerException when firebase user is null', () async {
+      // Arrange
+      final userCredential = MockUserCredential();
+      when(() => userCredential.user).thenReturn(null);
+
+      when(
+        () => firebaseAuth.signInWithEmailAndPassword(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenAnswer((_) async => userCredential);
+
+      // Act & Assert
+      await expectLater(
+        () => datasource.signInWithEmailAndPassword(email: testEmail, password: testPassword),
+        throwsA(isA<ServerException>()),
+      );
+    });
+  });
+
   group('authStateChanges', () {
     test('emits UserModel when Firebase emits User', () async {
       // Arrange

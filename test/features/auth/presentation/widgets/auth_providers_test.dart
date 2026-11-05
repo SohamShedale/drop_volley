@@ -31,10 +31,26 @@ void main() {
 
       expect(find.byKey(const Key('facebook')), findsOneWidget);
     });
+
+    testWidgets('shows reviewer button when provided', (tester) async {
+      // Arrange
+      await tester.pumpWidget(createProviders(reviewerButton: const Text('Reviewer', key: Key('reviewer'))).pumpApp());
+
+      // Assert
+      expect(find.byKey(const Key('reviewer')), findsOneWidget);
+    });
+
+    testWidgets('does not show reviewer button when null', (tester) async {
+      // Arrange
+      await tester.pumpWidget(createProviders(reviewerButton: null).pumpApp());
+
+      // Assert
+      expect(find.byKey(const Key('reviewer')), findsNothing);
+    });
   });
 }
 
-Widget createProviders({bool showApple = true}) {
+Widget createProviders({bool showApple = true, Widget? reviewerButton}) {
   return AuthProviders(
     dividerLabel: 'OR',
     dividerStyle: const TextStyle(),
@@ -43,5 +59,6 @@ Widget createProviders({bool showApple = true}) {
     appleButton: const Text('Apple', key: Key('apple')),
     googleButton: const Text('Google', key: Key('google')),
     facebookButton: const Text('Facebook', key: Key('facebook')),
+    reviewerButton: reviewerButton,
   );
 }

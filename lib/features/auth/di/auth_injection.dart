@@ -9,6 +9,7 @@ import 'package:drop_volley/features/auth/domain/repositories/auth_repository.da
 import 'package:drop_volley/features/auth/domain/usecases/auth_state_changes_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_in_usecase.dart';
+import 'package:drop_volley/features/auth/domain/usecases/sign_in_with_email_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -37,9 +38,12 @@ void registerAuthDependencies(GetIt getIt) {
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt()))
     // Register usecases
     ..registerLazySingleton<SignInUsecase>(() => SignInUsecase(getIt()))
+    ..registerLazySingleton<SignInWithEmailUsecase>(() => SignInWithEmailUsecase(getIt()))
     ..registerLazySingleton<AuthStateChangesUsecase>(() => AuthStateChangesUsecase(getIt()))
     ..registerLazySingleton<SignOutUsecase>(() => SignOutUsecase(getIt()))
     ..registerLazySingleton<DeleteAccountUsecase>(() => DeleteAccountUsecase(getIt()))
     // Register bloc
-    ..registerLazySingleton<AuthBloc>(() => AuthBloc(getIt(), getIt(), getIt(), getIt())..add(const AuthStarted()));
+    ..registerLazySingleton<AuthBloc>(
+      () => AuthBloc(getIt(), getIt(), getIt(), getIt(), getIt())..add(const AuthStarted()),
+    );
 }

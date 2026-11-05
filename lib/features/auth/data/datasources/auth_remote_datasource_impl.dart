@@ -40,6 +40,9 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         AuthProviderType.google => await _signInWithGoogle(),
         AuthProviderType.apple => await _signInWithApple(),
         AuthProviderType.facebook => await _signInWithFacebook(),
+        AuthProviderType.email => throw UnsupportedError(
+          'Email provider requires email and password. Use signInWithEmailAndPassword instead.',
+        ),
       };
 
       return user;
@@ -52,6 +55,41 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       }
 
       _handleSignInException(error, stackTrace);
+    }
+  }
+
+  @override
+  Future<UserModel> signInWithEmailAndPassword({required String email, required String password}) async {
+    try {
+      final userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email.trim(), password: password);
+
+      final user = userCredential.user;
+      if (user == null) {
+        throw const ServerException();
+      }
+
+      final userDocRef = _firestore.collection(FirebaseCollectionNames.usersCollection).doc(user.uid);
+      final docSnapshot = await userDocRef.get();
+
+      if (!docSnapshot.exists) {
+        _logger.error('Reviewer user ${user.uid} does not exist in Firestore. Aborting sign in.');
+        await _firebaseAuth.signOut();
+        throw const AuthenticationException();
+      }
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      await userDocRef.update({'lastLoginAtMillis': now, 'updatedAtMillis': now});
+
+      final userModel = UserModel.fromFirestore(docSnapshot.data()!, user.uid);
+      _logger.info('Sign-in with email successful for existing reviewer: ${userModel.id}');
+      return userModel;
+    } on FirebaseAuthException catch (error, stackTrace) {
+      _logger.error(error.message ?? error.code, stackTrace: stackTrace);
+      throw mapFirebaseAuthException(error);
+    } catch (e, stackTrace) {
+      if (e is AppException) rethrow;
+      _logger.error('Unexpected error during email sign in: $e', stackTrace: stackTrace);
+      throw const ServerException();
     }
   }
 

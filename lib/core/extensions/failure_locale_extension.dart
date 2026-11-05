@@ -3,6 +3,11 @@ import 'package:drop_volley/generated/l10n/app_localizations.dart';
 
 extension FailureLocaleExtension on Failure {
   String localized(AppLocalizations locale) {
+    final customMessage = message?.trim();
+    if (customMessage != null && customMessage.isNotEmpty) {
+      return customMessage;
+    }
+
     return switch (this) {
       NetworkFailure() => locale.networkError,
       ServerFailure() => locale.serverError,

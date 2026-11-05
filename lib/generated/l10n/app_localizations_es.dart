@@ -410,4 +410,33 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guideEnglishOnlyNotice =>
       'El contenido de la guía solo está disponible en inglés actualmente.';
+
+  @override
+  String get reviewerAccess => 'Acceso de revisor';
+
+  @override
+  String get reviewerSignInTitle => 'Iniciar sesión de revisor';
+
+  @override
+  String get reviewerSignInSubtitle =>
+      'Inicia sesión con tu cuenta de prueba para revisores.';
+
+  @override
+  String get email => 'Correo electrónico';
+
+  @override
+  String get password => 'Contraseña';
+
+  @override
+  String get signIn => 'Iniciar sesión';
+
+  @override
+  String get emailRequired => 'El correo electrónico es obligatorio.';
+
+  @override
+  String get passwordRequired => 'La contraseña es obligatoria.';
+
+  @override
+  String get invalidEmail =>
+      'Introduce una dirección de correo electrónico válida.';
 }

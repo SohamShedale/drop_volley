@@ -408,4 +408,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideEnglishOnlyNotice =>
       'Guide content is currently available in English only.';
+
+  @override
+  String get reviewerAccess => 'Reviewer Access';
+
+  @override
+  String get reviewerSignInTitle => 'Reviewer Sign In';
+
+  @override
+  String get reviewerSignInSubtitle =>
+      'Sign in with your test reviewer account.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get emailRequired => 'Email is required.';
+
+  @override
+  String get passwordRequired => 'Password is required.';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email address.';
 }

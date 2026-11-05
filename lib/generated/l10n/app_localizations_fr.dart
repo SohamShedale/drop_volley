@@ -411,4 +411,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideEnglishOnlyNotice =>
       'Le contenu du guide est actuellement disponible uniquement en anglais.';
+
+  @override
+  String get reviewerAccess => 'Accès réviseur';
+
+  @override
+  String get reviewerSignInTitle => 'Connexion réviseur';
+
+  @override
+  String get reviewerSignInSubtitle =>
+      'Connectez-vous avec votre compte de test réviseur.';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Mot de passe';
+
+  @override
+  String get signIn => 'Se connecter';
+
+  @override
+  String get emailRequired => 'L\'e-mail est requis.';
+
+  @override
+  String get passwordRequired => 'Le mot de passe est requis.';
+
+  @override
+  String get invalidEmail => 'Veuillez saisir une adresse e-mail valide.';
 }

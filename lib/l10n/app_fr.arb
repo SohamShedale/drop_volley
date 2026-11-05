@@ -139,5 +139,14 @@
     "close": "Fermer",
     "confirmDate": "Confirmer la date",
     "dataNotAvailable": "Données non disponibles",
-    "guideEnglishOnlyNotice": "Le contenu du guide est actuellement disponible uniquement en anglais."
+    "guideEnglishOnlyNotice": "Le contenu du guide est actuellement disponible uniquement en anglais.",
+    "reviewerAccess": "Accès réviseur",
+    "reviewerSignInTitle": "Connexion réviseur",
+    "reviewerSignInSubtitle": "Connectez-vous avec votre compte de test réviseur.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "emailRequired": "L'e-mail est requis.",
+    "passwordRequired": "Le mot de passe est requis.",
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide."
 }

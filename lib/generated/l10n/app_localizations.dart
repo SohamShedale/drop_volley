@@ -857,6 +857,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guide content is currently available in English only.'**
   String get guideEnglishOnlyNotice;
+
+  /// No description provided for @reviewerAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer Access'**
+  String get reviewerAccess;
+
+  /// No description provided for @reviewerSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer Sign In'**
+  String get reviewerSignInTitle;
+
+  /// No description provided for @reviewerSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your test reviewer account.'**
+  String get reviewerSignInSubtitle;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required.'**
+  String get emailRequired;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required.'**
+  String get passwordRequired;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get invalidEmail;
 }
 
 class _AppLocalizationsDelegate

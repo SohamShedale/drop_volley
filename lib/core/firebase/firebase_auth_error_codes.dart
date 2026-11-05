@@ -18,4 +18,6 @@ abstract final class FirebaseAuthErrorCodes {
   static const operationNotAllowed = 'operation-not-allowed';
 
   static const requiresRecentLogin = 'requires-recent-login';
+
+  static const wrongPassword = 'wrong-password';
 }

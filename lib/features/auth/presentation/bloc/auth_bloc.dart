@@ -7,6 +7,7 @@ import 'package:drop_volley/features/auth/domain/entities/user_entity.dart';
 import 'package:drop_volley/features/auth/domain/usecases/auth_state_changes_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_in_usecase.dart';
+import 'package:drop_volley/features/auth/domain/usecases/sign_in_with_email_usecase.dart';
 import 'package:drop_volley/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,16 +16,23 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc(this._signInUsecase, this._authStateChangesUsecase, this._signOutUsecase, this._deleteAccountUsecase)
-    : super(const AuthInitial()) {
+  AuthBloc(
+    this._signInUsecase,
+    this._signInWithEmailUsecase,
+    this._authStateChangesUsecase,
+    this._signOutUsecase,
+    this._deleteAccountUsecase,
+  ) : super(const AuthInitial()) {
     on<AuthStarted>(_onAuthStarted);
     on<AuthUserChanged>(_onAuthUserChanged);
     on<SignInRequested>(_onSignInRequested);
+    on<SignInWithEmailRequested>(_onSignInWithEmailRequested);
     on<SignOutRequested>(_onSignOutRequested);
     on<DeleteAccountRequested>(_onDeleteAccountRequested);
   }
 
   final SignInUsecase _signInUsecase;
+  final SignInWithEmailUsecase _signInWithEmailUsecase;
   final AuthStateChangesUsecase _authStateChangesUsecase;
   final SignOutUsecase _signOutUsecase;
   final DeleteAccountUsecase _deleteAccountUsecase;
@@ -67,6 +75,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         } else {
           emit(AuthFailure(failure));
         }
+    }
+  }
+
+  Future<void> _onSignInWithEmailRequested(SignInWithEmailRequested event, Emitter<AuthState> emit) async {
+    emit(const AuthLoading(AuthProviderType.email));
+
+    final result = await _signInWithEmailUsecase(email: event.email, password: event.password);
+
+    switch (result) {
+      case Success():
+        break;
+      case FailureResult(:final failure):
+        emit(AuthFailure(failure));
     }
   }
 

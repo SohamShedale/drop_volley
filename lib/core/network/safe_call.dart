@@ -12,28 +12,32 @@ Future<Result<T, Failure>> safeCall<T>(Future<T> Function() apiCall) async {
   try {
     final response = await apiCall();
     return Result.success(response);
-  } on RateLimitExceededException {
-    return const Result.failure(RateLimitFailure());
-  } on NetworkTimeoutException {
-    return const Result.failure(NetworkFailure());
-  } on NoInternetException {
-    return const Result.failure(NetworkFailure());
-  } on NotFoundException {
-    return const Result.failure(NotFoundFailure());
-  } on BadRequestException {
-    return const Result.failure(BadRequestFailure());
-  } on ServerException {
-    return const Result.failure(ServerFailure());
-  } on AuthenticationException {
-    return const Result.failure(AuthenticationFailure());
-  } on UserCancelledException {
-    return const Result.failure(UserCancelledFailure());
-  } on SessionExpiredException {
-    return const Result.failure(SessionExpiredFailure());
+  } on RateLimitExceededException catch (error) {
+    return Result.failure(RateLimitFailure(message: error.message));
+  } on NetworkTimeoutException catch (error) {
+    return Result.failure(NetworkFailure(message: error.message));
+  } on NoInternetException catch (error) {
+    return Result.failure(NetworkFailure(message: error.message));
+  } on NotFoundException catch (error) {
+    return Result.failure(NotFoundFailure(message: error.message));
+  } on BadRequestException catch (error) {
+    return Result.failure(BadRequestFailure(message: error.message));
+  } on ServerException catch (error) {
+    return Result.failure(ServerFailure(message: error.message));
+  } on InvalidCredentialException catch (error) {
+    return Result.failure(InvalidCredentialFailure(message: error.message));
+  } on AccountExistsException catch (error) {
+    return Result.failure(AccountExistsFailure(message: error.message));
+  } on AuthenticationException catch (error) {
+    return Result.failure(AuthenticationFailure(message: error.message));
+  } on UserCancelledException catch (error) {
+    return Result.failure(UserCancelledFailure(message: error.message));
+  } on SessionExpiredException catch (error) {
+    return Result.failure(SessionExpiredFailure(message: error.message));
   } on AccountLinkRequiredException catch (error) {
-    return Result.failure(AccountLinkRequiredFailure(email: error.email));
-  } on AppException {
-    return const Result.failure(ServerFailure());
+    return Result.failure(AccountLinkRequiredFailure(email: error.email, message: error.message));
+  } on AppException catch (error) {
+    return Result.failure(ServerFailure(message: error.message));
   } catch (e, stackTrace) {
     getIt<AppLogger>().debug('Error', error: e, stackTrace: stackTrace);
     return const Result.failure(UnexpectedFailure());

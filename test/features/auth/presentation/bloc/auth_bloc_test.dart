@@ -13,23 +13,32 @@ import '../../../../helpers/test_data.dart';
 import '../../../../mocks/auth/mock_auth_state_changes_usecase.dart';
 import '../../../../mocks/auth/mock_delete_account_usecase.dart';
 import '../../../../mocks/auth/mock_sign_in_usecase.dart';
+import '../../../../mocks/auth/mock_sign_in_with_email_usecase.dart';
 import '../../../../mocks/auth/mock_sign_out_usecase.dart';
 
 void main() {
   late MockSignInUsecase signInUsecase;
+  late MockSignInWithEmailUsecase signInWithEmailUsecase;
   late MockAuthStateChangesUsecase authStateChangesUsecase;
   late MockSignOutUsecase signOutUsecase;
   late MockDeleteAccountUsecase deleteAccountUsecase;
 
   setUp(() {
     signInUsecase = MockSignInUsecase();
+    signInWithEmailUsecase = MockSignInWithEmailUsecase();
     authStateChangesUsecase = MockAuthStateChangesUsecase();
     signOutUsecase = MockSignOutUsecase();
     deleteAccountUsecase = MockDeleteAccountUsecase();
   });
 
   AuthBloc createBloc() {
-    return AuthBloc(signInUsecase, authStateChangesUsecase, signOutUsecase, deleteAccountUsecase);
+    return AuthBloc(
+      signInUsecase,
+      signInWithEmailUsecase,
+      authStateChangesUsecase,
+      signOutUsecase,
+      deleteAccountUsecase,
+    );
   }
 
   group('SignInRequested', () {
@@ -72,6 +81,45 @@ void main() {
       verify: (bloc) {
         verify(() => signInUsecase(AuthProviderType.google)).called(1);
         verifyNoMoreInteractions(signInUsecase);
+      },
+    );
+  });
+
+  group('SignInWithEmailRequested', () {
+    const testEmail = 'reviewer@dropvolley.com';
+    const testPassword = 'Password123!';
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthLoading] when email sign in succeeds.',
+      build: () {
+        when(
+          () => signInWithEmailUsecase(email: testEmail, password: testPassword),
+        ).thenAnswer((_) async => Success<UserEntity, Failure>(TestData.user));
+
+        return createBloc();
+      },
+      act: (bloc) => bloc.add(const SignInWithEmailRequested(email: testEmail, password: testPassword)),
+      expect: () => const <AuthState>[AuthLoading(AuthProviderType.email)],
+      verify: (_) {
+        verify(() => signInWithEmailUsecase(email: testEmail, password: testPassword)).called(1);
+        verifyNoMoreInteractions(signInWithEmailUsecase);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthLoading, AuthFailure] when email sign in fails.',
+      build: () {
+        when(
+          () => signInWithEmailUsecase(email: testEmail, password: testPassword),
+        ).thenAnswer((_) async => const FailureResult<UserEntity, Failure>(InvalidCredentialFailure()));
+
+        return createBloc();
+      },
+      act: (bloc) => bloc.add(const SignInWithEmailRequested(email: testEmail, password: testPassword)),
+      expect: () => const <AuthState>[AuthLoading(AuthProviderType.email), AuthFailure(InvalidCredentialFailure())],
+      verify: (_) {
+        verify(() => signInWithEmailUsecase(email: testEmail, password: testPassword)).called(1);
+        verifyNoMoreInteractions(signInWithEmailUsecase);
       },
     );
   });

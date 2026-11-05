@@ -139,5 +139,14 @@
     "close": "Close",
     "confirmDate": "Confirm date",
     "dataNotAvailable": "Data not available",
-    "guideEnglishOnlyNotice": "Guide content is currently available in English only."
+    "guideEnglishOnlyNotice": "Guide content is currently available in English only.",
+    "reviewerAccess": "Reviewer Access",
+    "reviewerSignInTitle": "Reviewer Sign In",
+    "reviewerSignInSubtitle": "Sign in with your test reviewer account.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign In",
+    "emailRequired": "Email is required.",
+    "passwordRequired": "Password is required.",
+    "invalidEmail": "Please enter a valid email address."
 }
