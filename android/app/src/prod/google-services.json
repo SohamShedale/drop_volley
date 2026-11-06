@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "617594907506-euqrgh8faqq5slo035tt4mmlk41jmk9b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dropvolley.app",
+            "certificate_hash": "8611ba7bd8f9f0a15352f4dffc27e88516dc28f5"
+          }
+        },
+        {
           "client_id": "617594907506-5qrm33plknvvr109rl998hi035uvcqes.apps.googleusercontent.com",
           "client_type": 3
         }

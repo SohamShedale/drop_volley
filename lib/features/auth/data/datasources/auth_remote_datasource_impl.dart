@@ -267,8 +267,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       _logger.info('Sign-in with google successful. User: ${userModel.id}');
 
       return userModel;
-    } on GoogleSignInException catch (_, stackTrace) {
-      _logger.error('User cancelled sign-in', stackTrace: stackTrace);
+    } on GoogleSignInException catch (e, stackTrace) {
+      _logger.error(
+        'User cancelled sign-in, code=${e.code} description=${e.description} details=${e.details}',
+        stackTrace: stackTrace,
+      );
       throw const UserCancelledException();
     } catch (e, stackTrace) {
       _handleSignInException(e, stackTrace);

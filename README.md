@@ -197,6 +197,64 @@ dart run build_runner watch --delete-conflicting-outputs
 
 ---
 
+## Build Commands
+
+DropVolley supports multiple flavors (`dev` and `prod`). Use the following commands to generate platform-specific release and development binaries.
+
+### Android Builds
+
+- **Production App Bundle (Google Play Store)**
+  Builds an Android App Bundle (`.aab`) for production. This format is optimized for Google Play Store publishing with dynamic feature delivery and smaller download sizes.
+  ```bash
+  flutter build appbundle --flavor prod
+  ```
+
+- **Production Release APK (Direct Distribution / Production Testing)**
+  Builds a standalone release APK (`.apk`) using the production flavor. Useful for local testing of release builds, manual device verification, or direct sideloading.
+  ```bash
+  flutter build apk --release --flavor prod
+  ```
+
+- **Development Release APK (QA / Staging Testing)**
+  Builds a release-mode APK configured with the development flavor. Recommended for QA testers and internal stakeholders to test realistic release-mode performance against dev services.
+  ```bash
+  flutter build apk --release --flavor dev
+  ```
+
+- **Development Debug APK (Local Testing / Troubleshooting)**
+  Builds a debug-mode APK configured with the development flavor. Allows installing and inspecting a development build directly on physical test devices without an active IDE session.
+  ```bash
+  flutter build apk --debug --flavor dev
+  ```
+
+### iOS Builds
+
+- **Production App Store Package (IPA)**
+  Generates an iOS App Store archive and `.ipa` file using the production flavor, suitable for App Store submission or TestFlight distribution.
+  ```bash
+  flutter build ipa --flavor prod
+  ```
+
+- **Production App Store Package with Custom Export Options**
+  Builds the production `.ipa` utilizing a custom export options plist (`ios/ExportOptions.plist`) for specific signing identities, provisioning profiles, or distribution methods (e.g. ad-hoc, enterprise, or App Store).
+  ```bash
+  flutter build ipa --flavor prod --export-options-plist=ios/ExportOptions.plist
+  ```
+
+- **Development IPA (Internal Testing / TestFlight Dev)**
+  Generates an `.ipa` package using the development flavor for distributing dev builds via TestFlight or internal testing channels.
+  ```bash
+  flutter build ipa --flavor dev
+  ```
+
+- **Production iOS Build without Code Signing (CI/CD Pipelines)**
+  Compiles the iOS release `.app` bundle for the production flavor without performing code signing. Typically used in CI/CD environments where signing is handled in a downstream step (e.g., via Fastlane or custom signing certificates).
+  ```bash
+  flutter build ios --flavor prod --no-codesign
+  ```
+
+---
+
 ## Useful Commands
 
 ### Analyze Project
