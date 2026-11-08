@@ -34,8 +34,7 @@ class SupportAndPrivacySettings extends StatelessWidget {
           },
         ),
 
-        SettingsTile(icon: AppIcons.helpOutline, title: locale.faq, onTap: () {}),
-
+        // SettingsTile(icon: AppIcons.helpOutline, title: locale.faq, onTap: () {}),
         SettingsTile(
           icon: AppIcons.emailOutline,
           title: locale.contactUs,
