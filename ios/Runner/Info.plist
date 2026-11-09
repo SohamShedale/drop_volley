@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>drop_volley</string>
+	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -26,7 +26,13 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>mailto</string>
+	    <string>mailto</string>
+	    <string>https</string>
+	    <string>http</string>
+	    <string>fbapi</string>
+	    <string>fb-messenger-share-api</string>
+	    <string>fbauth2</string>
+	    <string>fbshareextension</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -70,10 +76,26 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>LSApplicationQueriesSchemes</key>
+	<key>FacebookDisplayName</key>
+	<string>$(FACEBOOK_DISPLAY_NAME)</string>
+	<key>FacebookAppID</key>
+	<string>28771190515819782</string>
+	<key>FacebookClientToken</key>
+	<string>cac50b2b078c701f824c0f3fe42b99fc</string>
+	<key>CFBundleURLTypes</key>
 	<array>
-  		<string>https</string>
-  		<string>http</string>
+	    <dict>
+	        <key>CFBundleURLSchemes</key>
+	        <array>
+	            <string>$(GOOGLE_REVERSED_CLIENT_ID)</string>
+	        </array>
+	    </dict>
+		<dict>
+        	<key>CFBundleURLSchemes</key>
+        	<array>
+            	<string>fb28771190515819782</string>
+        	</array>
+    	</dict>
 	</array>
 </dict>
 </plist>
