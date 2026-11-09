@@ -1,10 +1,12 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/firebase/firebase_auth_error_mapper.dart';
 import 'package:drop_volley/core/firebase/firebase_collection_names.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
-import 'package:drop_volley/core/utils/apple_auth_utils.dart';
+import 'package:drop_volley/core/utils/auth_utils.dart';
 import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:drop_volley/features/auth/data/models/user_model.dart';
 import 'package:drop_volley/features/auth/data/services/apple_sign_in_service.dart';
@@ -280,7 +282,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   Future<UserModel> _signInWithApple() async {
     try {
-      final rawNonce = generateNonceForApple();
+      final rawNonce = generateNoncee();
       final hashedNonce = sha256ofString(rawNonce);
 
       final appleCredential = await _appleSignInService.getCredential(
@@ -326,29 +328,65 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   Future<UserModel> _signInWithFacebook() async {
     try {
-      final LoginResult loginResult = await _facebookAuth.login();
+      late final OAuthCredential credential;
 
-      if (loginResult.status == LoginStatus.cancelled) {
-        throw const UserCancelledException();
+      if (Platform.isIOS) {
+        // Generate raw nonce and its SHA-256 hash.
+        final rawNonce = generateNoncee();
+        final hashedNonce = sha256ofString(rawNonce);
+
+        // Facebook Limited Login.
+        final LoginResult loginResult = await _facebookAuth.login(
+          permissions: ['public_profile', 'email'],
+          loginTracking: LoginTracking.limited,
+          nonce: hashedNonce,
+        );
+
+        if (loginResult.status == LoginStatus.cancelled) {
+          throw const UserCancelledException();
+        }
+
+        if (loginResult.status != LoginStatus.success) {
+          _logger.error('Facebook Limited Login failed: ${loginResult.message}');
+          throw const ServerException();
+        }
+
+        final AccessToken? accessToken = loginResult.accessToken;
+
+        if (accessToken == null || accessToken is! LimitedToken) {
+          _logger.error('Facebook did not return a valid Limited Login token');
+          throw const ServerException();
+        }
+
+        credential = OAuthProvider('facebook.com').credential(idToken: accessToken.tokenString, rawNonce: rawNonce);
+      } else {
+        // Android: Classic Facebook Login.
+        final LoginResult loginResult = await _facebookAuth.login(permissions: ['public_profile', 'email']);
+
+        if (loginResult.status == LoginStatus.cancelled) {
+          throw const UserCancelledException();
+        }
+
+        if (loginResult.status != LoginStatus.success) {
+          _logger.error('Facebook login failed: ${loginResult.message}');
+          throw const ServerException();
+        }
+
+        final AccessToken? accessToken = loginResult.accessToken;
+
+        if (accessToken == null) {
+          _logger.error('Facebook returned null access token');
+          throw const ServerException();
+        }
+
+        credential = FacebookAuthProvider.credential(accessToken.tokenString);
       }
-
-      if (loginResult.status == LoginStatus.failed) {
-        throw const ServerException();
-      }
-
-      final AccessToken? accessToken = loginResult.accessToken;
-      if (accessToken == null) {
-        _logger.error('Facebook returned null access token');
-        throw const ServerException();
-      }
-
-      final OAuthCredential credential = FacebookAuthProvider.credential(accessToken.tokenString);
 
       final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
 
-      final userModel = await _finalizeSignIn(userCredential);
+      final UserModel userModel = await _finalizeSignIn(userCredential);
 
-      _logger.info('Sign-in with facebook successful. User: ${userModel.id}');
+      _logger.info('Sign-in with Facebook successful. User: ${userModel.id}');
 
       return userModel;
     } catch (e, stackTrace) {

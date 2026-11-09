@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 
 /// Helper to generate a cryptographically secure random nonce string
-String generateNonceForApple([int length = 32]) {
+String generateNoncee([int length = 32]) {
   const charset = '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
   final random = Random.secure();
   return List.generate(length, (_) => charset[random.nextInt(charset.length)]).join();
