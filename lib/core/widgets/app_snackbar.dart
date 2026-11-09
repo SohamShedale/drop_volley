@@ -119,10 +119,12 @@ class __TopSnackbarState extends State<_TopSnackbar> {
     final mediaQuery = MediaQuery.of(context);
 
     return Positioned(
-      top: mediaQuery.padding.top,
+      top: mediaQuery.padding.top + AppSpacing.sm,
       left: AppSpacing.md,
       right: AppSpacing.md,
       child: SafeArea(
+        top: false,
+        bottom: false,
         child: AnimatedSlide(
           offset: _isVisible ? Offset.zero : const Offset(0, -0.35),
           duration: const Duration(milliseconds: 300),
