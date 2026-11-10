@@ -139,7 +139,6 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
     final canGoPrevious = monthStart.isAfter(firstAllowedMonth);
     final canGoNext = monthStart.isBefore(lastAllowedMonth);
 
-    final navigationBarHeight = AppSpacing.s72;
     final bottomInset = media.viewPadding.bottom;
 
     return Align(
@@ -151,12 +150,7 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
           clipBehavior: Clip.antiAlias,
           borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.lg)),
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.sm,
-              AppSpacing.lg,
-              AppSpacing.lg + navigationBarHeight + bottomInset,
-            ),
+            padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.lg + bottomInset),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

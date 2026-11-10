@@ -207,14 +207,11 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
             final isToday = state.selectedDate == DateTime.now().dateOnly;
             if (isToday) return const SizedBox.shrink();
 
-            return Padding(
-              padding: EdgeInsets.only(bottom: AppSpacing.xxxl),
-              child: AppButton(
-                backgroundColor: colors.primary,
-                textStyle: AppFontStyle.labelMedium.copyWith(color: colors.onPrimary),
-                onTap: () => context.read<DateSelectionBloc>().add(TodayPressed()),
-                text: locale.today,
-              ),
+            return AppButton(
+              backgroundColor: colors.primary,
+              textStyle: AppFontStyle.labelMedium.copyWith(color: colors.onPrimary),
+              onTap: () => context.read<DateSelectionBloc>().add(TodayPressed()),
+              text: locale.today,
             );
           },
         ),
