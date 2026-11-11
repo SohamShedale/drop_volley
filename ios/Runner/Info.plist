@@ -79,9 +79,9 @@
 	<key>FacebookDisplayName</key>
 	<string>$(FACEBOOK_DISPLAY_NAME)</string>
 	<key>FacebookAppID</key>
-	<string>28771190515819782</string>
+	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookClientToken</key>
-	<string>cac50b2b078c701f824c0f3fe42b99fc</string>
+	<string>$(FACEBOOK_CLIENT_TOKEN)</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 	    <dict>
@@ -93,7 +93,7 @@
 		<dict>
         	<key>CFBundleURLSchemes</key>
         	<array>
-            	<string>fb28771190515819782</string>
+            	<string>fb$(FACEBOOK_APP_ID)</string>
         	</array>
     	</dict>
 	</array>

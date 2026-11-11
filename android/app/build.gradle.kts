@@ -15,6 +15,27 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+
+if (localPropertiesFile.exists()) {
+    localProperties.load(FileInputStream(localPropertiesFile))
+}
+
+val facebookAppId: String = (
+    keystoreProperties.getProperty("facebookAppId")
+        ?: localProperties.getProperty("facebookAppId")
+        ?: System.getenv("FACEBOOK_APP_ID")
+        ?: ""
+)
+
+val facebookClientToken: String = (
+    keystoreProperties.getProperty("facebookClientToken")
+        ?: localProperties.getProperty("facebookClientToken")
+        ?: System.getenv("FACEBOOK_CLIENT_TOKEN")
+        ?: ""
+)
+
 android {
     namespace = "com.example.drop_volley"
     compileSdk = 37
@@ -30,6 +51,13 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        resValue("string", "facebook_app_id", facebookAppId)
+        resValue("string", "facebook_client_token", facebookClientToken)
+    }
+
+    buildFeatures {
+        resValues = true
     }
 
     flavorDimensions += "environment"

@@ -50,3 +50,11 @@ app.*.map.json
 
 # Ignore all Flutter golden test failure outputs and baselines at any depth
 **/failures/
+
+# Secret / local build configuration
+android/key.properties
+ios/Flutter/Secrets.xcconfig
+*.env
+*.env.*
+!*.env.example
+
