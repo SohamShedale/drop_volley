@@ -48,12 +48,7 @@ class ProfileDetails extends StatelessWidget {
 
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(
-                left: AppSpacing.sm,
-                top: AppSpacing.sm,
-                right: AppSpacing.sm,
-                bottom: AppSpacing.s80,
-              ),
+              padding: EdgeInsets.all(AppSpacing.sm),
               child: TabBarView(
                 children: [
                   PlayerStats(stats: player.stats),
