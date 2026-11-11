@@ -49,6 +49,7 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: ListView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: pointsList.length,
               itemBuilder: (context, index) {
