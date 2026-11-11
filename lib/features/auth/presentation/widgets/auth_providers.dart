@@ -11,6 +11,7 @@ class AuthProviders extends StatelessWidget {
     required this.appleButton,
     required this.googleButton,
     required this.facebookButton,
+    this.reviewerButton,
   });
 
   final String dividerLabel;
@@ -20,6 +21,7 @@ class AuthProviders extends StatelessWidget {
   final Widget appleButton;
   final Widget googleButton;
   final Widget facebookButton;
+  final Widget? reviewerButton;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +42,7 @@ class AuthProviders extends StatelessWidget {
         if (showApple) appleButton,
         googleButton,
         facebookButton,
+        ?reviewerButton,
       ],
     );
   }

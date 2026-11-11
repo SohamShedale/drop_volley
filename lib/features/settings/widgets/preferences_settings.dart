@@ -56,7 +56,7 @@ class PreferencesSettings extends StatelessWidget {
           },
         ),
 
-        SettingsTile(icon: AppIcons.notificationsActiveOutlined, title: locale.notification, onTap: () {}),
+        // SettingsTile(icon: AppIcons.notificationsActiveOutlined, title: locale.notification, onTap: () {}),
       ],
     );
   }

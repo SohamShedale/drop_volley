@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:drop_volley/app/router/route_names.dart';
+import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/utils/launch_web_page.dart';
 import 'package:drop_volley/features/settings/widgets/settings_menu_container.dart';
 import 'package:drop_volley/features/settings/widgets/settings_tile.dart';
 import 'package:flutter/material.dart';
@@ -24,10 +26,15 @@ class SupportAndPrivacySettings extends StatelessWidget {
           style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted),
         ),
 
-        SettingsTile(icon: AppIcons.privacyTipOutline, title: locale.privacyPolicy, onTap: () {}),
+        SettingsTile(
+          icon: AppIcons.privacyTipOutline,
+          title: locale.privacyPolicy,
+          onTap: () {
+            unawaited(launchWebPage(context, AppConstants.privacyPolicyWebPageUrl));
+          },
+        ),
 
-        SettingsTile(icon: AppIcons.helpOutline, title: locale.faq, onTap: () {}),
-
+        // SettingsTile(icon: AppIcons.helpOutline, title: locale.faq, onTap: () {}),
         SettingsTile(
           icon: AppIcons.emailOutline,
           title: locale.contactUs,

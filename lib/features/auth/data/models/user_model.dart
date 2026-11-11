@@ -82,6 +82,7 @@ class UserModel extends Equatable {
         'google.com' => AuthProviderType.google,
         'apple.com' => AuthProviderType.apple,
         'facebook.com' => AuthProviderType.facebook,
+        'password' => AuthProviderType.email,
         _ => AuthProviderType.google,
       },
       createdAt: DateTime.fromMillisecondsSinceEpoch(createdAtMillis),

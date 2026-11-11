@@ -60,6 +60,53 @@ void main() {
     });
   });
 
+  group('signInWithEmailAndPassword', () {
+    const testEmail = 'reviewer@dropvolley.com';
+    const testPassword = 'Password123!';
+
+    test('should return Success<UserEntity> when datasource returns UserModel', () async {
+      // Arrange
+      when(
+        () => remoteDatasource.signInWithEmailAndPassword(email: testEmail, password: testPassword),
+      ).thenAnswer((_) async => TestData.userModel);
+
+      // Act
+      final result = await repository.signInWithEmailAndPassword(email: testEmail, password: testPassword);
+
+      // Assert
+      expect(result, isA<Success<UserEntity, Failure>>());
+
+      final success = result as Success<UserEntity, Failure>;
+
+      expect(success.data, TestData.user);
+
+      verify(() => remoteDatasource.signInWithEmailAndPassword(email: testEmail, password: testPassword)).called(1);
+
+      verifyNoMoreInteractions(remoteDatasource);
+    });
+
+    test('should return InvalidCredentialFailure when datasource throws InvalidCredentialException', () async {
+      // Arrange
+      when(
+        () => remoteDatasource.signInWithEmailAndPassword(email: testEmail, password: testPassword),
+      ).thenThrow(const InvalidCredentialException());
+
+      // Act
+      final result = await repository.signInWithEmailAndPassword(email: testEmail, password: testPassword);
+
+      // Assert
+      expect(result, isA<FailureResult<UserEntity, Failure>>());
+
+      final failureResult = result as FailureResult<UserEntity, Failure>;
+
+      expect(failureResult.failure, const InvalidCredentialFailure());
+
+      verify(() => remoteDatasource.signInWithEmailAndPassword(email: testEmail, password: testPassword)).called(1);
+
+      verifyNoMoreInteractions(remoteDatasource);
+    });
+  });
+
   group('authStateChanges', () {
     test('should map UserModel stream UserEntity stream', () async {
       // Arrange

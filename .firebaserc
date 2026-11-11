@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "dev": "drop-volley-dev",
+    "prod": "drop-volley-prod",
+    "default": "drop-volley-prod"
+  },
+  "targets": {},
+  "etags": {}
+}

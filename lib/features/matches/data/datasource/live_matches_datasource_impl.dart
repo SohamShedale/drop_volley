@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:drop_volley/core/constants/remote_config_keys.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/services/remote_config_service.dart';
+import 'package:drop_volley/core/utils/timezone_helper.dart';
 import 'package:drop_volley/features/matches/data/datasource/live_matches_datasource.dart';
 import 'package:drop_volley/features/matches/data/models/match_model.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -38,13 +39,15 @@ class LiveMatchesDatasourceImpl implements LiveMatchesDatasource {
 
     _manualDisconnect = false;
 
+    final timezone = await TimezoneHelper.getDeviceTimezone();
+
     final uri = Uri(
       scheme: 'wss',
       host: 'wss.api-tennis.com',
       path: '/live',
       queryParameters: {
         'APIkey': _remoteConfigService.getString(RemoteConfigKeys.apiKey),
-        'timezone': 'Asia/Kolkata',
+        'timezone': timezone,
         'tournament_key': ?tournamentKey,
         'match_key': ?matchKey,
         'player_key': ?playerKey,

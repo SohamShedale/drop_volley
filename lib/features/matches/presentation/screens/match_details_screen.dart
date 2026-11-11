@@ -10,6 +10,7 @@ import 'package:drop_volley/features/matches/presentation/widgets/collapsing_mat
 import 'package:drop_volley/features/matches/presentation/widgets/match_info.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_overview.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_points_tab.dart';
+import 'package:drop_volley/features/matches/presentation/widgets/match_unavailable_view.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/pinned_tabs_delegate.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -52,9 +53,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
     final tabs = _gettabs(locale);
     final topPadding = MediaQuery.of(context).padding.top;
 
-    // TODO: add different screen for null data
     if (widget.matchEntity == null) {
-      return const SizedBox.shrink();
+      return const MatchUnavailableView();
     }
 
     return Scaffold(

@@ -3,6 +3,7 @@ import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
 import 'package:drop_volley/core/network/api_client.dart';
 import 'package:drop_volley/core/network/api_endpoints.dart';
+import 'package:drop_volley/core/utils/timezone_helper.dart';
 import 'package:drop_volley/features/matches/data/datasource/matches_remote_datasource.dart';
 import 'package:drop_volley/features/matches/data/models/match_response_model.dart';
 
@@ -15,12 +16,14 @@ class MatchesRemoteDatasourceImpl implements MatchesRemoteDatasource {
   @override
   Future<MatchResponseModel> getFixturesByDate(DateTime date) async {
     try {
+      final timezone = await TimezoneHelper.getDeviceTimezone();
+
       final result = await _apiClient.get<Map<String, dynamic>>(
         ApiEndpoints.fixtures,
         queryParameters: {
           ApiEndpoints.dateStart: date.yyyyMmDd,
           ApiEndpoints.dateStop: date.yyyyMmDd,
-          ApiEndpoints.timezone: 'Asia/Kolkata',
+          ApiEndpoints.timezone: timezone,
         },
       );
       final response = MatchResponseModel.fromJson(result);

@@ -5,21 +5,23 @@ import 'package:firebase_auth/firebase_auth.dart';
 AppException mapFirebaseAuthException(FirebaseAuthException e) {
   switch (e.code) {
     case FirebaseAuthErrorCodes.network:
-      return const NoInternetException();
+      return NoInternetException(message: e.message);
 
     case FirebaseAuthErrorCodes.invalidCredential:
-      return const InvalidCredentialException();
+    case FirebaseAuthErrorCodes.userNotFound:
+    case FirebaseAuthErrorCodes.wrongPassword:
+      return InvalidCredentialException(message: e.message);
 
     case FirebaseAuthErrorCodes.accountExists:
-      return const AccountExistsException();
+      return AccountExistsException(message: e.message);
 
     case FirebaseAuthErrorCodes.userDisabled:
-      return const AuthenticationException();
+      return AuthenticationException(message: e.message);
 
     case FirebaseAuthErrorCodes.requiresRecentLogin:
-      return const SessionExpiredException();
+      return SessionExpiredException(message: e.message);
 
     default:
-      return const AuthenticationException();
+      return AuthenticationException(message: e.message);
   }
 }

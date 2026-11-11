@@ -13,23 +13,32 @@ import '../../../../helpers/test_data.dart';
 import '../../../../mocks/auth/mock_auth_state_changes_usecase.dart';
 import '../../../../mocks/auth/mock_delete_account_usecase.dart';
 import '../../../../mocks/auth/mock_sign_in_usecase.dart';
+import '../../../../mocks/auth/mock_sign_in_with_email_usecase.dart';
 import '../../../../mocks/auth/mock_sign_out_usecase.dart';
 
 void main() {
   late MockSignInUsecase signInUsecase;
+  late MockSignInWithEmailUsecase signInWithEmailUsecase;
   late MockAuthStateChangesUsecase authStateChangesUsecase;
   late MockSignOutUsecase signOutUsecase;
   late MockDeleteAccountUsecase deleteAccountUsecase;
 
   setUp(() {
     signInUsecase = MockSignInUsecase();
+    signInWithEmailUsecase = MockSignInWithEmailUsecase();
     authStateChangesUsecase = MockAuthStateChangesUsecase();
     signOutUsecase = MockSignOutUsecase();
     deleteAccountUsecase = MockDeleteAccountUsecase();
   });
 
   AuthBloc createBloc() {
-    return AuthBloc(signInUsecase, authStateChangesUsecase, signOutUsecase, deleteAccountUsecase);
+    return AuthBloc(
+      signInUsecase,
+      signInWithEmailUsecase,
+      authStateChangesUsecase,
+      signOutUsecase,
+      deleteAccountUsecase,
+    );
   }
 
   group('SignInRequested', () {
@@ -76,6 +85,45 @@ void main() {
     );
   });
 
+  group('SignInWithEmailRequested', () {
+    const testEmail = 'reviewer@dropvolley.com';
+    const testPassword = 'Password123!';
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthLoading] when email sign in succeeds.',
+      build: () {
+        when(
+          () => signInWithEmailUsecase(email: testEmail, password: testPassword),
+        ).thenAnswer((_) async => Success<UserEntity, Failure>(TestData.user));
+
+        return createBloc();
+      },
+      act: (bloc) => bloc.add(const SignInWithEmailRequested(email: testEmail, password: testPassword)),
+      expect: () => const <AuthState>[AuthLoading(AuthProviderType.email)],
+      verify: (_) {
+        verify(() => signInWithEmailUsecase(email: testEmail, password: testPassword)).called(1);
+        verifyNoMoreInteractions(signInWithEmailUsecase);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthLoading, AuthFailure] when email sign in fails.',
+      build: () {
+        when(
+          () => signInWithEmailUsecase(email: testEmail, password: testPassword),
+        ).thenAnswer((_) async => const FailureResult<UserEntity, Failure>(InvalidCredentialFailure()));
+
+        return createBloc();
+      },
+      act: (bloc) => bloc.add(const SignInWithEmailRequested(email: testEmail, password: testPassword)),
+      expect: () => const <AuthState>[AuthLoading(AuthProviderType.email), AuthFailure(InvalidCredentialFailure())],
+      verify: (_) {
+        verify(() => signInWithEmailUsecase(email: testEmail, password: testPassword)).called(1);
+        verifyNoMoreInteractions(signInWithEmailUsecase);
+      },
+    );
+  });
+
   group('AuthUserChanged', () {
     blocTest<AuthBloc, AuthState>(
       'emits [AuthAuthenticated] when user is not null.',
@@ -98,6 +146,46 @@ void main() {
       act: (bloc) => bloc.add(AuthUserChanged(null)),
 
       expect: () => const <AuthState>[AuthUnauthenticated()],
+    );
+  });
+
+  group('SignOutRequested', () {
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthUnauthenticated] when sign out succeeds.',
+
+      build: () {
+        when(() => signOutUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(const SignOutRequested()),
+
+      expect: () => const <AuthState>[AuthUnauthenticated()],
+
+      verify: (_) {
+        verify(() => signOutUsecase()).called(1);
+        verifyNoMoreInteractions(signOutUsecase);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'emits [AuthFailure] when sign out fails.',
+
+      build: () {
+        when(() => signOutUsecase()).thenAnswer((_) async => const Result<void, Failure>.failure(ServerFailure()));
+
+        return createBloc();
+      },
+
+      act: (bloc) => bloc.add(const SignOutRequested()),
+
+      expect: () => const <AuthState>[AuthFailure(ServerFailure())],
+
+      verify: (_) {
+        verify(() => signOutUsecase()).called(1);
+        verifyNoMoreInteractions(signOutUsecase);
+      },
     );
   });
 
@@ -145,6 +233,20 @@ void main() {
         verify(() => deleteAccountUsecase()).called(1);
         verifyNoMoreInteractions(deleteAccountUsecase);
       },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'ignores a late unauthenticated auth event after successful account deletion',
+      build: () {
+        when(() => deleteAccountUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+        return createBloc();
+      },
+      act: (bloc) async {
+        bloc.add(const DeleteAccountRequested());
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const AuthUserChanged(null));
+      },
+      expect: () => const <AuthState>[AuthAccountDeleted()],
     );
 
     blocTest<AuthBloc, AuthState>(

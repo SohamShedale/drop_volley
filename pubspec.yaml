@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # In Android, build-name is used as versionName while build-number used as versionCode.
 # In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.12.2
@@ -45,6 +45,8 @@ dependencies:
   web_socket_channel: ^3.0.3
   country_picker: ^2.0.28
   firebase_storage: ^13.6.0
+  flutter_timezone: ^5.1.1
+  firebase_crashlytics: ^5.4.1
 
 dev_dependencies:
   flutter_test:

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:drop_volley/core/constants/app_assets.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
+import 'package:drop_volley/core/constants/remote_config_keys.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
@@ -11,23 +12,34 @@ import 'package:drop_volley/core/extensions/auth_provider_extension.dart';
 import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
+import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_provider_button.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/auth_providers.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/header_widget.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/legal_footer.dart';
+import 'package:drop_volley/features/auth/presentation/widgets/reviewer_sign_in_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
 class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.remoteConfigService});
+
+  final RemoteConfigService? remoteConfigService;
+
+  bool _isReviewAccessEnabled() {
+    final service =
+        remoteConfigService ?? (getIt.isRegistered<RemoteConfigService>() ? getIt<RemoteConfigService>() : null);
+    return service?.getBool(RemoteConfigKeys.reviewerAccessEnabled) ?? false;
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final reviewAccessEnabled = _isReviewAccessEnabled();
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -73,6 +85,8 @@ class LoginScreen extends StatelessWidget {
                               unawaited(appSnackbar.showSuccess(context, locale.loggedInSuccessfully));
                             } else if (state is AuthFailure) {
                               unawaited(appSnackbar.showError(context, state.failure.localized(locale)));
+                            } else if (state is AuthLinkRequired) {
+                              unawaited(appSnackbar.showError(context, locale.accountLinkRequiredError));
                             }
                           },
                           builder: (context, state) {
@@ -123,6 +137,42 @@ class LoginScreen extends StatelessWidget {
                                 backgroundColor: colors.surfaceDefault,
                                 textColor: colors.contentPrimary,
                               ),
+                              reviewerButton: reviewAccessEnabled
+                                  ? Center(
+                                      child: TextButton(
+                                        key: WidgetKeys.reviewerAccessButton,
+                                        onPressed: loadingProvider != null
+                                            ? null
+                                            : () {
+                                                unawaited(ReviewerSignInBottomSheet.show(context: context));
+                                              },
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: colors.primary,
+                                          minimumSize: Size.zero,
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.md,
+                                            vertical: AppSpacing.sm,
+                                          ),
+                                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                        ),
+                                        child: loadingProvider == AuthProviderType.email
+                                            ? SizedBox(
+                                                height: AppSpacing.s20,
+                                                width: AppSpacing.s20,
+                                                child: CircularProgressIndicator(
+                                                  key: WidgetKeys.authLoadingIndicator,
+                                                  strokeWidth: 2.5,
+                                                  valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
+                                                ),
+                                              )
+                                            : Text(
+                                                key: WidgetKeys.authProviderLabel,
+                                                locale.reviewerAccess,
+                                                style: AppFontStyle.labelLarge.copyWith(color: colors.primary),
+                                              ),
+                                      ),
+                                    )
+                                  : null,
                             );
                           },
                         ),

@@ -16,7 +16,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_by_tournament_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
-import 'package:drop_volley/features/matches/presentation/helpers/match_status.dart';
+import 'package:drop_volley/features/matches/presentation/helpers/matches_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';

@@ -20,6 +20,14 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Result<UserEntity, Failure>> signInWithEmailAndPassword({required String email, required String password}) {
+    return safeCall(() async {
+      final userModel = await _remoteDatasource.signInWithEmailAndPassword(email: email, password: password);
+      return userModel.toEntity();
+    });
+  }
+
+  @override
   Stream<UserEntity?> authStateChanges() {
     return _remoteDatasource.authStateChanges().map((userModel) => userModel?.toEntity());
   }

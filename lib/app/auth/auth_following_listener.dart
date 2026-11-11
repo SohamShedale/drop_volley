@@ -36,10 +36,12 @@ class _AuthFollowingListenerState extends State<AuthFollowingListener> {
       _lastRequestedUserId = userId;
 
       followingBloc.add(LoadFollowingPreferences(userId: userId));
-    } else if (state is AuthUnauthenticated) {
+    } else if (state is AuthUnauthenticated || state is AuthAccountDeleted) {
       _lastRequestedUserId = null;
       followingBloc.add(const ClearFollowingPreferences());
-    } else if (state is AuthFailure) {}
+    } else if (state is AuthFailure) {
+      _lastRequestedUserId = null;
+    }
   }
 
   @override

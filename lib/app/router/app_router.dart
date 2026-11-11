@@ -79,7 +79,8 @@ final class AppRouter {
           return AppRoutes.matches;
         }
 
-        if ((authState is AuthUnauthenticated || authState is AuthFailure) && !isLogin) {
+        if ((authState is AuthUnauthenticated || authState is AuthAccountDeleted || authState is AuthFailure) &&
+            !isLogin) {
           return AppRoutes.login;
         }
 

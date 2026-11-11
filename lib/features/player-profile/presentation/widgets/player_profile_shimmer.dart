@@ -25,12 +25,7 @@ class PlayerProfileShimmer extends StatelessWidget {
           // Statistics cards skeleton.
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(
-                left: AppSpacing.sm,
-                top: AppSpacing.sm,
-                right: AppSpacing.sm,
-                bottom: AppSpacing.s80,
-              ),
+              padding: EdgeInsets.all(AppSpacing.sm),
               child: GridView.builder(
                 padding: EdgeInsets.zero,
                 physics: const NeverScrollableScrollPhysics(),

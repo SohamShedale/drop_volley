@@ -111,7 +111,7 @@ class _AppState extends State<App> {
             return AuthFollowingListener(
               child: MaterialApp.router(
                 debugShowCheckedModeBanner: false,
-                title: 'Drop Volley',
+                title: 'DropVolley',
                 theme: AppTheme.light(),
                 darkTheme: AppTheme.dark(),
                 themeMode: settingsState.themeMode,

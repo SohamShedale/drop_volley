@@ -102,6 +102,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountExistsError => 'Ce compte existe déjà.';
 
   @override
+  String get accountLinkRequiredError =>
+      'Cette adresse e-mail est déjà associée à un autre mode de connexion. Connectez-vous avec votre méthode d\'origine.';
+
+  @override
   String get preferences => 'Préférences';
 
   @override
@@ -360,8 +364,79 @@ class AppLocalizationsFr extends AppLocalizations {
   String get example => 'Exemple';
 
   @override
-  String get youtubeLaunchError => 'Could not open YouTube video';
+  String get youtubeLaunchError => 'Impossible d\'ouvrir la vidéo YouTube';
 
   @override
-  String get all => 'All';
+  String get all => 'Tous';
+
+  @override
+  String get detailsUnavailableTitle => 'Détails du match indisponibles';
+
+  @override
+  String get detailsUnavailableDescription =>
+      'Nous n\'avons pas pu trouver les détails de ce match. Il se peut qu\'il ne soit plus disponible ou que les données n\'aient pas pu être chargées.';
+
+  @override
+  String get goBack => 'Retour';
+
+  @override
+  String get surface => 'Surface';
+
+  @override
+  String get playersUnavailableTitle => 'Aucune donnée de joueur disponible';
+
+  @override
+  String get playersUnavailableDesciption =>
+      'Les données des joueurs ne sont pas disponibles pour le moment.';
+
+  @override
+  String get toursUnavailableTitle => 'Aucun tournoi disponible';
+
+  @override
+  String get toursUnavailableDesciption =>
+      'Les données des tournois ne sont pas disponibles pour le moment.';
+
+  @override
+  String get selectDate => 'Sélectionner une date';
+
+  @override
+  String get close => 'Fermer';
+
+  @override
+  String get confirmDate => 'Confirmer la date';
+
+  @override
+  String get dataNotAvailable => 'Données non disponibles';
+
+  @override
+  String get guideEnglishOnlyNotice =>
+      'Le contenu du guide est actuellement disponible uniquement en anglais.';
+
+  @override
+  String get reviewerAccess => 'Accès réviseur';
+
+  @override
+  String get reviewerSignInTitle => 'Connexion réviseur';
+
+  @override
+  String get reviewerSignInSubtitle =>
+      'Connectez-vous avec votre compte de test réviseur.';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Mot de passe';
+
+  @override
+  String get signIn => 'Se connecter';
+
+  @override
+  String get emailRequired => 'L\'e-mail est requis.';
+
+  @override
+  String get passwordRequired => 'Le mot de passe est requis.';
+
+  @override
+  String get invalidEmail => 'Veuillez saisir une adresse e-mail valide.';
 }

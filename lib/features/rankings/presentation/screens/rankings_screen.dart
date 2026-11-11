@@ -143,7 +143,6 @@ class _RankingsScreenState extends State<RankingsScreen> {
                           child: Scrollbar(
                             controller: _scrollController,
                             interactive: true,
-                            thumbVisibility: true,
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                               child: ListView.builder(

@@ -270,6 +270,12 @@ abstract class AppLocalizations {
   /// **'Account already exists.'**
   String get accountExistsError;
 
+  /// No description provided for @accountLinkRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already associated with another sign-in method. Sign in using your original method.'**
+  String get accountLinkRequiredError;
+
   /// No description provided for @preferences.
   ///
   /// In en, this message translates to:
@@ -773,6 +779,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get all;
+
+  /// No description provided for @detailsUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match details unavailable'**
+  String get detailsUnavailableTitle;
+
+  /// No description provided for @detailsUnavailableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find the details for this match. It may no longer be available, or the match data could not be loaded.'**
+  String get detailsUnavailableDescription;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @surface.
+  ///
+  /// In en, this message translates to:
+  /// **'Surface'**
+  String get surface;
+
+  /// No description provided for @playersUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No players data available'**
+  String get playersUnavailableTitle;
+
+  /// No description provided for @playersUnavailableDesciption.
+  ///
+  /// In en, this message translates to:
+  /// **'Players data is currently unavailable.'**
+  String get playersUnavailableDesciption;
+
+  /// No description provided for @toursUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tournaments available'**
+  String get toursUnavailableTitle;
+
+  /// No description provided for @toursUnavailableDesciption.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament data is currently unavailable.'**
+  String get toursUnavailableDesciption;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDate;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @confirmDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm date'**
+  String get confirmDate;
+
+  /// No description provided for @dataNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Data not available'**
+  String get dataNotAvailable;
+
+  /// No description provided for @guideEnglishOnlyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide content is currently available in English only.'**
+  String get guideEnglishOnlyNotice;
+
+  /// No description provided for @reviewerAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer Access'**
+  String get reviewerAccess;
+
+  /// No description provided for @reviewerSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer Sign In'**
+  String get reviewerSignInTitle;
+
+  /// No description provided for @reviewerSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your test reviewer account.'**
+  String get reviewerSignInSubtitle;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @emailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required.'**
+  String get emailRequired;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required.'**
+  String get passwordRequired;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get invalidEmail;
 }
 
 class _AppLocalizationsDelegate

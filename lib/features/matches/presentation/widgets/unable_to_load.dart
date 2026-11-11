@@ -4,6 +4,7 @@ import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
+import 'package:drop_volley/features/matches/presentation/helpers/matches_helpers.dart';
 import 'package:flutter/widgets.dart';
 
 class UnableToLoad extends StatelessWidget {
@@ -29,8 +30,9 @@ class UnableToLoad extends StatelessWidget {
           SizedBox(height: AppSpacing.md),
 
           AppButton(
-            // TODO: add ontap function
-            onTap: () {},
+            onTap: () async {
+              await handleRefresh(context);
+            },
             text: locale.tryAgain,
             icon: Icon(AppIcons.refresh, color: colors.onPrimary),
             backgroundColor: colors.primary,

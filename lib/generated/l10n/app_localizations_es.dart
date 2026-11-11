@@ -102,6 +102,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountExistsError => 'La cuenta ya existe.';
 
   @override
+  String get accountLinkRequiredError =>
+      'Este correo ya está asociado a otro método de inicio de sesión. Inicia sesión con tu método original.';
+
+  @override
   String get preferences => 'Preferencias';
 
   @override
@@ -359,8 +363,80 @@ class AppLocalizationsEs extends AppLocalizations {
   String get example => 'Ejemplo';
 
   @override
-  String get youtubeLaunchError => 'Could not open YouTube video';
+  String get youtubeLaunchError => 'No se pudo abrir el vídeo de YouTube';
 
   @override
-  String get all => 'All';
+  String get all => 'Todos';
+
+  @override
+  String get detailsUnavailableTitle => 'Detalles del partido no disponibles';
+
+  @override
+  String get detailsUnavailableDescription =>
+      'No pudimos encontrar los detalles de este partido. Es posible que ya no esté disponible o que no se hayan podido cargar sus datos.';
+
+  @override
+  String get goBack => 'Volver';
+
+  @override
+  String get surface => 'Superficie';
+
+  @override
+  String get playersUnavailableTitle => 'No hay datos de jugadores disponibles';
+
+  @override
+  String get playersUnavailableDesciption =>
+      'La información de los jugadores no está disponible en este momento.';
+
+  @override
+  String get toursUnavailableTitle => 'No hay torneos disponibles';
+
+  @override
+  String get toursUnavailableDesciption =>
+      'La información de los torneos no está disponible en este momento.';
+
+  @override
+  String get selectDate => 'Seleccionar fecha';
+
+  @override
+  String get close => 'Cerrar';
+
+  @override
+  String get confirmDate => 'Confirmar fecha';
+
+  @override
+  String get dataNotAvailable => 'Datos no disponibles';
+
+  @override
+  String get guideEnglishOnlyNotice =>
+      'El contenido de la guía solo está disponible en inglés actualmente.';
+
+  @override
+  String get reviewerAccess => 'Acceso de revisor';
+
+  @override
+  String get reviewerSignInTitle => 'Iniciar sesión de revisor';
+
+  @override
+  String get reviewerSignInSubtitle =>
+      'Inicia sesión con tu cuenta de prueba para revisores.';
+
+  @override
+  String get email => 'Correo electrónico';
+
+  @override
+  String get password => 'Contraseña';
+
+  @override
+  String get signIn => 'Iniciar sesión';
+
+  @override
+  String get emailRequired => 'El correo electrónico es obligatorio.';
+
+  @override
+  String get passwordRequired => 'La contraseña es obligatoria.';
+
+  @override
+  String get invalidEmail =>
+      'Introduce una dirección de correo electrónico válida.';
 }

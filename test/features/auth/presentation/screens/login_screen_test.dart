@@ -1,11 +1,14 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
+import 'package:drop_volley/core/constants/remote_config_keys.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/errors/failure.dart';
+import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -14,14 +17,30 @@ import '../../../../fakes/fake_build_context.dart';
 import '../../../../helpers/pump_app.dart';
 import '../../../../helpers/test_data.dart';
 import '../../../../mocks/auth/mock_auth_bloc.dart';
+import '../../../../mocks/core/mock_remote_config_service.dart';
 import '../../../../mocks/core/mock_snackbar_service.dart';
 
 void main() {
   late MockAuthBloc authBloc;
   late MockSnackbarService snackbarService;
+  late MockRemoteConfigService remoteConfigService;
 
-  Future<void> pumpLoginScreen(WidgetTester tester, AuthBloc authBloc) async {
-    await tester.pumpWidget(BlocProvider<AuthBloc>.value(value: authBloc, child: const LoginScreen().pumpApp()));
+  Future<void> pumpLoginScreen(
+    WidgetTester tester,
+    AuthBloc authBloc, {
+    RemoteConfigService? remoteConfigService,
+  }) async {
+    tester.view.physicalSize = const Size(800, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      BlocProvider<AuthBloc>.value(
+        value: authBloc,
+        child: LoginScreen(remoteConfigService: remoteConfigService).pumpApp(),
+      ),
+    );
   }
 
   setUpAll(() {
@@ -30,14 +49,15 @@ void main() {
 
   setUp(() {
     authBloc = MockAuthBloc();
-
     snackbarService = MockSnackbarService();
+    remoteConfigService = MockRemoteConfigService();
 
     getIt.registerSingleton<SnackbarService>(snackbarService);
 
     when(() => authBloc.state).thenReturn(const AuthInitial());
-
     whenListen(authBloc, const Stream<AuthState>.empty(), initialState: const AuthInitial());
+
+    when(() => remoteConfigService.getBool(RemoteConfigKeys.reviewerAccessEnabled)).thenReturn(false);
   });
 
   tearDown(() async {
@@ -53,6 +73,7 @@ void main() {
       expect(find.byKey(WidgetKeys.loginLogo), findsOneWidget);
       expect(find.byKey(WidgetKeys.authProviders), findsOneWidget);
       expect(find.byKey(WidgetKeys.legalFooter), findsOneWidget);
+      expect(find.byKey(WidgetKeys.reviewerAccessButton), findsNothing);
     });
 
     testWidgets('dispatches SignInRequested when google button is tapped', (tester) async {
@@ -119,6 +140,89 @@ void main() {
 
       // Assert
       verify(() => snackbarService.showError(any(), any())).called(1);
+    });
+
+    testWidgets('shows error snackbar with specific message when failure contains descriptive message', (tester) async {
+      // Arrange
+      const customError = 'The supplied auth credential is incorrect, malformed or has expired.';
+      when(() => authBloc.state).thenReturn(const AuthInitial());
+
+      whenListen(
+        authBloc,
+        Stream.fromIterable([const AuthFailure(InvalidCredentialFailure(message: customError))]),
+        initialState: const AuthInitial(),
+      );
+
+      when(() => snackbarService.showError(any(), customError)).thenAnswer((_) async {});
+
+      await pumpLoginScreen(tester, authBloc);
+
+      await tester.pump();
+
+      // Assert
+      verify(() => snackbarService.showError(any(), customError)).called(1);
+    });
+
+    testWidgets('does not show reviewer access button when reviewerAccessEnabled is false', (tester) async {
+      // Arrange
+      when(() => remoteConfigService.getBool(RemoteConfigKeys.reviewerAccessEnabled)).thenReturn(false);
+
+      await pumpLoginScreen(tester, authBloc, remoteConfigService: remoteConfigService);
+
+      // Assert
+      expect(find.byKey(WidgetKeys.reviewerAccessButton), findsNothing);
+    });
+
+    testWidgets('shows reviewer access button when reviewerAccessEnabled is true', (tester) async {
+      // Arrange
+      when(() => remoteConfigService.getBool(RemoteConfigKeys.reviewerAccessEnabled)).thenReturn(true);
+
+      await pumpLoginScreen(tester, authBloc, remoteConfigService: remoteConfigService);
+
+      // Assert
+      expect(find.byKey(WidgetKeys.reviewerAccessButton), findsOneWidget);
+    });
+
+    testWidgets('opens reviewer bottom sheet when reviewer access button is tapped', (tester) async {
+      // Arrange
+      when(() => remoteConfigService.getBool(RemoteConfigKeys.reviewerAccessEnabled)).thenReturn(true);
+
+      await pumpLoginScreen(tester, authBloc, remoteConfigService: remoteConfigService);
+
+      // Act
+      await tester.tap(find.byKey(WidgetKeys.reviewerAccessButton));
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(find.byKey(WidgetKeys.reviewerBottomSheet), findsOneWidget);
+      expect(find.byKey(WidgetKeys.reviewerEmailField), findsOneWidget);
+      expect(find.byKey(WidgetKeys.reviewerPasswordField), findsOneWidget);
+      expect(find.byKey(WidgetKeys.reviewerSubmitButton), findsOneWidget);
+    });
+
+    testWidgets('submits SignInWithEmailRequested when reviewer form is submitted with valid credentials', (
+      tester,
+    ) async {
+      // Arrange
+      when(() => remoteConfigService.getBool(RemoteConfigKeys.reviewerAccessEnabled)).thenReturn(true);
+
+      await pumpLoginScreen(tester, authBloc, remoteConfigService: remoteConfigService);
+
+      await tester.tap(find.byKey(WidgetKeys.reviewerAccessButton));
+      await tester.pumpAndSettle();
+
+      // Act
+      await tester.enterText(find.byKey(WidgetKeys.reviewerEmailField), 'reviewer@dropvolley.app');
+      await tester.enterText(find.byKey(WidgetKeys.reviewerPasswordField), 'ValidPassword123!');
+      await tester.tap(find.byKey(WidgetKeys.reviewerSubmitButton));
+      await tester.pump();
+
+      // Assert
+      verify(
+        () => authBloc.add(
+          const SignInWithEmailRequested(email: 'reviewer@dropvolley.app', password: 'ValidPassword123!'),
+        ),
+      ).called(1);
     });
   });
 }

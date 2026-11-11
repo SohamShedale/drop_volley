@@ -94,6 +94,7 @@ class _TopSnackbar extends StatefulWidget {
 
 class __TopSnackbarState extends State<_TopSnackbar> {
   bool _isVisible = false;
+  Timer? _dismissTimer;
 
   @override
   void initState() {
@@ -104,7 +105,7 @@ class __TopSnackbarState extends State<_TopSnackbar> {
         widget.onVisible();
       }
     });
-    Future.delayed(const Duration(seconds: 3), () async {
+    _dismissTimer = Timer(const Duration(seconds: 3), () async {
       if (!mounted) return;
       setState(() => _isVisible = false);
       await Future<void>.delayed(const Duration(milliseconds: 250));
@@ -115,14 +116,22 @@ class __TopSnackbarState extends State<_TopSnackbar> {
   }
 
   @override
+  void dispose() {
+    _dismissTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
 
     return Positioned(
-      top: mediaQuery.padding.top,
+      top: mediaQuery.padding.top + AppSpacing.sm,
       left: AppSpacing.md,
       right: AppSpacing.md,
       child: SafeArea(
+        top: false,
+        bottom: false,
         child: AnimatedSlide(
           offset: _isVisible ? Offset.zero : const Offset(0, -0.35),
           duration: const Duration(milliseconds: 300),

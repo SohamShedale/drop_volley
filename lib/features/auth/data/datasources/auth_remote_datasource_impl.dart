@@ -1,11 +1,12 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
 import 'package:drop_volley/core/firebase/firebase_auth_error_mapper.dart';
 import 'package:drop_volley/core/firebase/firebase_collection_names.dart';
 import 'package:drop_volley/core/logger/app_logger.dart';
-import 'package:drop_volley/core/utils/apple_auth_utils.dart';
+import 'package:drop_volley/core/utils/auth_utils.dart';
 import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:drop_volley/features/auth/data/models/user_model.dart';
 import 'package:drop_volley/features/auth/data/services/apple_sign_in_service.dart';
@@ -30,16 +31,66 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   final AppleSignInService _appleSignInService;
   final FirebaseFirestore _firestore;
   final AppLogger _logger;
+  AuthCredential? _pendingLinkCredential;
+  String? _pendingLinkEmail;
 
   @override
   Future<UserModel> signIn(AuthProviderType provider) async {
-    switch (provider) {
-      case AuthProviderType.google:
-        return _signInWithGoogle();
-      case AuthProviderType.apple:
-        return _signInWithApple();
-      case AuthProviderType.facebook:
-        return _signInWithFacebook();
+    try {
+      final user = switch (provider) {
+        AuthProviderType.google => await _signInWithGoogle(),
+        AuthProviderType.apple => await _signInWithApple(),
+        AuthProviderType.facebook => await _signInWithFacebook(),
+        AuthProviderType.email => throw UnsupportedError(
+          'Email provider requires email and password. Use signInWithEmailAndPassword instead.',
+        ),
+      };
+
+      return user;
+    } on FirebaseAuthException catch (error, stackTrace) {
+      if (error.code == 'account-exists-with-different-credential' && error.credential != null) {
+        _pendingLinkCredential = error.credential;
+        _pendingLinkEmail = error.email;
+
+        throw AccountLinkRequiredException(email: error.email);
+      }
+
+      _handleSignInException(error, stackTrace);
+    }
+  }
+
+  @override
+  Future<UserModel> signInWithEmailAndPassword({required String email, required String password}) async {
+    try {
+      final userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email.trim(), password: password);
+
+      final user = userCredential.user;
+      if (user == null) {
+        throw const ServerException();
+      }
+
+      final userDocRef = _firestore.collection(FirebaseCollectionNames.usersCollection).doc(user.uid);
+      final docSnapshot = await userDocRef.get();
+
+      if (!docSnapshot.exists) {
+        _logger.error('Reviewer user ${user.uid} does not exist in Firestore. Aborting sign in.');
+        await _firebaseAuth.signOut();
+        throw const AuthenticationException();
+      }
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      await userDocRef.update({'lastLoginAtMillis': now, 'updatedAtMillis': now});
+
+      final userModel = UserModel.fromFirestore(docSnapshot.data()!, user.uid);
+      _logger.info('Sign-in with email successful for existing reviewer: ${userModel.id}');
+      return userModel;
+    } on FirebaseAuthException catch (error, stackTrace) {
+      _logger.error(error.message ?? error.code, stackTrace: stackTrace);
+      throw mapFirebaseAuthException(error);
+    } catch (e, stackTrace) {
+      if (e is AppException) rethrow;
+      _logger.error('Unexpected error during email sign in: $e', stackTrace: stackTrace);
+      throw const ServerException();
     }
   }
 
@@ -50,9 +101,24 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   @override
   Future<void> signOut() async {
-    await _googleSignIn.signOut();
-    await _facebookAuth.logOut();
+    _pendingLinkCredential = null;
+    _pendingLinkEmail = null;
+    await _signOutProviders();
     await _firebaseAuth.signOut();
+  }
+
+  Future<void> _signOutProviders() async {
+    try {
+      await _googleSignIn.signOut();
+    } catch (e, stackTrace) {
+      _logger.warning('Google provider sign-out failed', error: e, stackTrace: stackTrace);
+    }
+
+    try {
+      await _facebookAuth.logOut();
+    } catch (e, stackTrace) {
+      _logger.warning('Facebook provider sign-out failed', error: e, stackTrace: stackTrace);
+    }
   }
 
   @override
@@ -67,14 +133,55 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     final uid = user.uid;
 
     try {
+      // Delete user-owned subcollections first (Firestore does not cascade-delete
+      // subcollections when the parent document is deleted).
+      await _deleteSubcollection(uid: uid, subcollection: FirebaseCollectionNames.followingToursCollection);
+      await _deleteSubcollection(uid: uid, subcollection: FirebaseCollectionNames.followingPlayersCollection);
+
+      // Delete the parent user document.
       await _firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).delete();
+
+      // Delete the Firebase Authentication account last so the user remains
+      // authenticated long enough to authorise the Firestore operations above.
       await user.delete();
+      await _signOutProviders();
+
+      _logger.info('Account and known user-owned Firestore data deleted');
     } on FirebaseAuthException catch (e, stackTrace) {
       _logger.error(e.message ?? e.code, stackTrace: stackTrace);
       throw mapFirebaseAuthException(e);
     } catch (e, stackTrace) {
-      _logger.error('Unexpected error: $e', stackTrace: stackTrace);
+      _logger.error('Unexpected error during account deletion: $e', stackTrace: stackTrace);
       throw const ServerException();
+    }
+  }
+
+  /// Deletes all documents in [subcollection] under `users/{uid}` using
+  /// paginated batched writes to handle an arbitrary number of documents safely.
+  Future<void> _deleteSubcollection({required String uid, required String subcollection}) async {
+    const int batchSize = 100;
+
+    final collectionRef = _firestore
+        .collection(FirebaseCollectionNames.usersCollection)
+        .doc(uid)
+        .collection(subcollection);
+
+    while (true) {
+      final snapshot = await collectionRef.limit(batchSize).get();
+
+      if (snapshot.docs.isEmpty) break;
+
+      final batch = _firestore.batch();
+      for (final doc in snapshot.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+
+      _logger.info('Deleted ${snapshot.docs.length} docs from $subcollection for UID: $uid');
+
+      // If fewer documents than the batch size were returned, we have reached
+      // the end of the collection.
+      if (snapshot.docs.length < batchSize) break;
     }
   }
 
@@ -86,19 +193,41 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     _logger.info('Firestore user profile synced for UID: ${user.id}');
   }
 
-  Future<UserModel> _finalizeSignIn(UserCredential userCredential, {User? firebaseUser}) async {
-    final user = firebaseUser ?? userCredential.user;
+  Future<UserModel> _finalizeSignIn(UserCredential userCredential) async {
+    var credentialToFinalize = userCredential;
 
+    final pendingCredential = _pendingLinkCredential;
+    final pendingEmail = _pendingLinkEmail;
+    final signedInUser = userCredential.user;
+
+    if (pendingCredential != null && signedInUser != null) {
+      final signedInEmail = signedInUser.email;
+
+      // Avoid linking the pending credential to a different email account.
+      if (pendingEmail != null && signedInEmail != null && pendingEmail.toLowerCase() != signedInEmail.toLowerCase()) {
+        throw AccountLinkRequiredException(email: pendingEmail);
+      }
+
+      final linkedCredential = await signedInUser.linkWithCredential(pendingCredential);
+
+      credentialToFinalize = linkedCredential;
+
+      // Clear only after linking succeeds.
+      _pendingLinkCredential = null;
+      _pendingLinkEmail = null;
+    }
+
+    final user = credentialToFinalize.user;
     if (user == null) {
-      _logger.error('Firebase returned null user');
       throw const ServerException();
     }
 
     final userModel = UserModel.fromFirebaseUser(user);
 
-    final isNewUser = userCredential.additionalUserInfo?.isNewUser ?? false;
-
-    await _saveOrUpdateUserInFirestore(userModel, isNewUser: isNewUser);
+    await _saveOrUpdateUserInFirestore(
+      userModel,
+      isNewUser: credentialToFinalize.additionalUserInfo?.isNewUser ?? false,
+    );
 
     return userModel;
   }
@@ -109,6 +238,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         Error.throwWithStackTrace(error, stackTrace);
 
       case FirebaseAuthException():
+        if (error.code == 'account-exists-with-different-credential' && error.credential != null) {
+          _pendingLinkCredential = error.credential;
+          _pendingLinkEmail = error.email;
+          throw AccountLinkRequiredException(email: error.email);
+        }
         _logger.error(error.message ?? error.code, stackTrace: stackTrace);
         throw mapFirebaseAuthException(error);
 
@@ -120,7 +254,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   Future<UserModel> _signInWithGoogle() async {
     try {
-      await _googleSignIn.initialize(serverClientId: AppConstants.googleServerClientId);
+      await _googleSignIn.initialize();
 
       final GoogleSignInAccount account = await _googleSignIn.authenticate();
 
@@ -135,8 +269,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       _logger.info('Sign-in with google successful. User: ${userModel.id}');
 
       return userModel;
-    } on GoogleSignInException catch (_, stackTrace) {
-      _logger.error('User cancelled sign-in', stackTrace: stackTrace);
+    } on GoogleSignInException catch (e, stackTrace) {
+      _logger.error(
+        'User cancelled sign-in, code=${e.code} description=${e.description} details=${e.details}',
+        stackTrace: stackTrace,
+      );
       throw const UserCancelledException();
     } catch (e, stackTrace) {
       _handleSignInException(e, stackTrace);
@@ -145,7 +282,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   Future<UserModel> _signInWithApple() async {
     try {
-      final rawNonce = generateNonceForApple();
+      final rawNonce = generateNoncee();
       final hashedNonce = sha256ofString(rawNonce);
 
       final appleCredential = await _appleSignInService.getCredential(
@@ -175,8 +312,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         }
       }
 
-      final updatedUser = _firebaseAuth.currentUser ?? firebaseUser;
-      final userModel = await _finalizeSignIn(userCredential, firebaseUser: updatedUser);
+      // final updatedUser = _firebaseAuth.currentUser ?? firebaseUser;
+      final userModel = await _finalizeSignIn(userCredential);
 
       _logger.info('Sign-in with apple successful. User: ${userModel.id}');
 
@@ -191,29 +328,65 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   Future<UserModel> _signInWithFacebook() async {
     try {
-      final LoginResult loginResult = await _facebookAuth.login();
+      late final OAuthCredential credential;
 
-      if (loginResult.status == LoginStatus.cancelled) {
-        throw const UserCancelledException();
+      if (Platform.isIOS) {
+        // Generate raw nonce and its SHA-256 hash.
+        final rawNonce = generateNoncee();
+        final hashedNonce = sha256ofString(rawNonce);
+
+        // Facebook Limited Login.
+        final LoginResult loginResult = await _facebookAuth.login(
+          permissions: ['public_profile', 'email'],
+          loginTracking: LoginTracking.limited,
+          nonce: hashedNonce,
+        );
+
+        if (loginResult.status == LoginStatus.cancelled) {
+          throw const UserCancelledException();
+        }
+
+        if (loginResult.status != LoginStatus.success) {
+          _logger.error('Facebook Limited Login failed: ${loginResult.message}');
+          throw const ServerException();
+        }
+
+        final AccessToken? accessToken = loginResult.accessToken;
+
+        if (accessToken == null || accessToken is! LimitedToken) {
+          _logger.error('Facebook did not return a valid Limited Login token');
+          throw const ServerException();
+        }
+
+        credential = OAuthProvider('facebook.com').credential(idToken: accessToken.tokenString, rawNonce: rawNonce);
+      } else {
+        // Android: Classic Facebook Login.
+        final LoginResult loginResult = await _facebookAuth.login(permissions: ['public_profile', 'email']);
+
+        if (loginResult.status == LoginStatus.cancelled) {
+          throw const UserCancelledException();
+        }
+
+        if (loginResult.status != LoginStatus.success) {
+          _logger.error('Facebook login failed: ${loginResult.message}');
+          throw const ServerException();
+        }
+
+        final AccessToken? accessToken = loginResult.accessToken;
+
+        if (accessToken == null) {
+          _logger.error('Facebook returned null access token');
+          throw const ServerException();
+        }
+
+        credential = FacebookAuthProvider.credential(accessToken.tokenString);
       }
-
-      if (loginResult.status == LoginStatus.failed) {
-        throw const ServerException();
-      }
-
-      final AccessToken? accessToken = loginResult.accessToken;
-      if (accessToken == null) {
-        _logger.error('Facebook returned null access token');
-        throw const ServerException();
-      }
-
-      final OAuthCredential credential = FacebookAuthProvider.credential(accessToken.tokenString);
 
       final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
 
-      final userModel = await _finalizeSignIn(userCredential);
+      final UserModel userModel = await _finalizeSignIn(userCredential);
 
-      _logger.info('Sign-in with facebook successful. User: ${userModel.id}');
+      _logger.info('Sign-in with Facebook successful. User: ${userModel.id}');
 
       return userModel;
     } catch (e, stackTrace) {

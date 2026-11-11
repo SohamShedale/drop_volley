@@ -101,6 +101,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountExistsError => 'Account already exists.';
 
   @override
+  String get accountLinkRequiredError =>
+      'This email is already associated with another sign-in method. Sign in using your original method.';
+
+  @override
   String get preferences => 'Preferences';
 
   @override
@@ -361,4 +365,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get all => 'All';
+
+  @override
+  String get detailsUnavailableTitle => 'Match details unavailable';
+
+  @override
+  String get detailsUnavailableDescription =>
+      'We couldn\'t find the details for this match. It may no longer be available, or the match data could not be loaded.';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get surface => 'Surface';
+
+  @override
+  String get playersUnavailableTitle => 'No players data available';
+
+  @override
+  String get playersUnavailableDesciption =>
+      'Players data is currently unavailable.';
+
+  @override
+  String get toursUnavailableTitle => 'No tournaments available';
+
+  @override
+  String get toursUnavailableDesciption =>
+      'Tournament data is currently unavailable.';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get confirmDate => 'Confirm date';
+
+  @override
+  String get dataNotAvailable => 'Data not available';
+
+  @override
+  String get guideEnglishOnlyNotice =>
+      'Guide content is currently available in English only.';
+
+  @override
+  String get reviewerAccess => 'Reviewer Access';
+
+  @override
+  String get reviewerSignInTitle => 'Reviewer Sign In';
+
+  @override
+  String get reviewerSignInSubtitle =>
+      'Sign in with your test reviewer account.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get emailRequired => 'Email is required.';
+
+  @override
+  String get passwordRequired => 'Password is required.';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email address.';
 }

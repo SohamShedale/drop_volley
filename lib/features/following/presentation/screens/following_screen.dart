@@ -35,7 +35,15 @@ class _FollowingScreenState extends State<FollowingScreen> {
   void initState() {
     super.initState();
     followingBloc = context.read<FollowingBloc>();
-    followingBloc.add(const GetAllTours());
+    if (followingBloc.state.selectedFollowingType == FollowingType.players) {
+      if (followingBloc.state is! FetchedPlayers) {
+        followingBloc.add(const GetAllPlayers());
+      }
+    } else {
+      if (followingBloc.state is! FetchedTours) {
+        followingBloc.add(const GetAllTours());
+      }
+    }
 
     _scrollController = ScrollController();
     _searchTourController = TextEditingController();
@@ -76,6 +84,10 @@ class _FollowingScreenState extends State<FollowingScreen> {
               },
               builder: (context, state) {
                 final isFollowingTypeTour = state.selectedFollowingType == FollowingType.tours;
+                final isSearching = isFollowingTypeTour
+                    ? _searchTourController.text.trim().isNotEmpty
+                    : _searchPlayerController.text.trim().isNotEmpty;
+                final isPlayersTab = state.selectedFollowingType == FollowingType.players;
 
                 return Column(
                   spacing: AppSpacing.lg,
@@ -97,17 +109,26 @@ class _FollowingScreenState extends State<FollowingScreen> {
                       },
                     ),
 
-                    if (state is Loading) GridShimmer(scrollController: _scrollController),
+                    if (isPlayersTab && state is! FetchedPlayers && state is! FetchingError)
+                      GridShimmer(scrollController: _scrollController),
 
-                    if (state is FetchedPlayers)
-                      PlayersGrid(scrollController: _scrollController, players: state.players),
+                    if (!isPlayersTab && state is! FetchedTours && state is! FetchingError)
+                      GridShimmer(scrollController: _scrollController),
 
-                    if (state is FetchedTours)
+                    if (state is FetchedPlayers && isPlayersTab)
+                      PlayersGrid(
+                        scrollController: _scrollController,
+                        players: state.players,
+                        isSearching: isSearching,
+                      ),
+
+                    if (state is FetchedTours && !isPlayersTab)
                       TournamentsGrid(
                         scrollController: _scrollController,
                         tours: state.tours,
                         tourImagePaths: state.tourImagePaths,
                         tourImageUrls: state.tourImageUrls,
+                        isSearching: isSearching,
                       ),
                   ],
                 );
