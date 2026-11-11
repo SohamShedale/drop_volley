@@ -1,0 +1,7 @@
+storePassword=your_store_password
+keyPassword=your_key_password
+keyAlias=your_key_alias
+storeFile=../dropvolley-upload-key.jks
+facebookAppId=your_facebook_app_id
+facebookClientToken=your_facebook_client_token
+
