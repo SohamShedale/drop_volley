@@ -32,6 +32,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(AuthCredential(providerId: '', signInMethod: ''));
+    registerFallbackValue(LoginTracking.enabled);
   });
 
   setUp(() {
@@ -191,7 +192,13 @@ void main() {
 
       when(() => additionalUserInfo.isNewUser).thenReturn(true);
 
-      when(() => facebookAuth.login()).thenAnswer((_) async => loginResult);
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => loginResult);
 
       when(() => firebaseAuth.signInWithCredential(any())).thenAnswer((_) async => userCredential);
 
@@ -208,7 +215,13 @@ void main() {
 
       expect(snapshot.exists, true);
 
-      verify(() => facebookAuth.login()).called(1);
+      verify(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).called(1);
 
       verify(() => firebaseAuth.signInWithCredential(any())).called(1);
     });
@@ -219,12 +232,24 @@ void main() {
 
       when(() => loginResult.status).thenReturn(LoginStatus.cancelled);
 
-      when(() => facebookAuth.login()).thenAnswer((_) async => loginResult);
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => loginResult);
 
       // Act & Assert
       await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<UserCancelledException>()));
 
-      verify(() => facebookAuth.login()).called(1);
+      verify(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).called(1);
 
       verifyNever(() => firebaseAuth.signInWithCredential(any()));
     });
@@ -235,7 +260,13 @@ void main() {
 
       when(() => loginResult.status).thenReturn(LoginStatus.failed);
 
-      when(() => facebookAuth.login()).thenAnswer((_) async => loginResult);
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => loginResult);
 
       // Act & Assert
       await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));
@@ -249,7 +280,13 @@ void main() {
 
       when(() => loginResult.accessToken).thenReturn(null);
 
-      when(() => facebookAuth.login()).thenAnswer((_) async => loginResult);
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => loginResult);
 
       // Act & Assert
       await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));
@@ -268,7 +305,13 @@ void main() {
 
       when(() => accessToken.tokenString).thenReturn('facebook-token');
 
-      when(() => facebookAuth.login()).thenAnswer((_) async => loginResult);
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => loginResult);
 
       when(
         () => firebaseAuth.signInWithCredential(any()),
@@ -290,7 +333,13 @@ void main() {
 
       when(() => accessToken.tokenString).thenReturn('facebook-token');
 
-      when(() => facebookAuth.login()).thenAnswer((_) async => loginResult);
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenAnswer((_) async => loginResult);
 
       when(() => userCredential.user).thenReturn(null);
 
@@ -302,7 +351,13 @@ void main() {
 
     test('throws ServerException when unexpected exception occurs', () async {
       // Arrange
-      when(() => facebookAuth.login()).thenThrow(Exception('Unexpected'));
+      when(
+        () => facebookAuth.login(
+          permissions: any(named: 'permissions'),
+          loginTracking: any(named: 'loginTracking'),
+          nonce: any(named: 'nonce'),
+        ),
+      ).thenThrow(Exception('Unexpected'));
 
       // Act & Assert
       await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));

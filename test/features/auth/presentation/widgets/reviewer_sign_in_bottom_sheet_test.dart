@@ -17,6 +17,10 @@ import '../../../../mocks/auth/mock_auth_bloc.dart';
 void main() {
   late MockAuthBloc authBloc;
 
+  setUpAll(() {
+    registerFallbackValue(const SignOutRequested());
+  });
+
   setUp(() {
     authBloc = MockAuthBloc();
     when(() => authBloc.state).thenReturn(const AuthInitial());
@@ -46,7 +50,7 @@ void main() {
       await tester.tap(find.byKey(WidgetKeys.reviewerSubmitButton));
       await tester.pump();
 
-      expect(find.text('Email is required'), findsOneWidget);
+      expect(find.text('Email is required.'), findsOneWidget);
       verifyNever(() => authBloc.add(any()));
     });
 
@@ -58,7 +62,7 @@ void main() {
       await tester.tap(find.byKey(WidgetKeys.reviewerSubmitButton));
       await tester.pump();
 
-      expect(find.text('Enter a valid email address'), findsOneWidget);
+      expect(find.text('Please enter a valid email address.'), findsOneWidget);
       verifyNever(() => authBloc.add(any()));
     });
 
@@ -69,7 +73,7 @@ void main() {
       await tester.tap(find.byKey(WidgetKeys.reviewerSubmitButton));
       await tester.pump();
 
-      expect(find.text('Password is required'), findsOneWidget);
+      expect(find.text('Password is required.'), findsOneWidget);
       verifyNever(() => authBloc.add(any()));
     });
 
@@ -119,21 +123,22 @@ void main() {
     });
 
     testWidgets('pops dialog when state becomes AuthAuthenticated', (tester) async {
+      final authStreamController = StreamController<AuthState>.broadcast();
+      addTearDown(authStreamController.close);
+
       when(() => authBloc.state).thenReturn(const AuthInitial());
-      whenListen(authBloc, Stream.fromIterable([AuthAuthenticated(TestData.user)]), initialState: const AuthInitial());
+      whenListen(authBloc, authStreamController.stream, initialState: const AuthInitial());
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) {
-              return ElevatedButton(
-                onPressed: () {
-                  unawaited(ReviewerSignInBottomSheet.show(context: context, authBloc: authBloc));
-                },
-                child: const Text('Open'),
-              );
-            },
-          ),
+        Builder(
+          builder: (context) {
+            return ElevatedButton(
+              onPressed: () {
+                unawaited(ReviewerSignInBottomSheet.show(context: context, authBloc: authBloc));
+              },
+              child: const Text('Open'),
+            );
+          },
         ).pumpApp(),
       );
 
@@ -142,7 +147,7 @@ void main() {
 
       expect(find.byKey(WidgetKeys.reviewerBottomSheet), findsOneWidget);
 
-      await tester.pump();
+      authStreamController.add(AuthAuthenticated(TestData.user));
       await tester.pumpAndSettle();
 
       expect(find.byKey(WidgetKeys.reviewerBottomSheet), findsNothing);

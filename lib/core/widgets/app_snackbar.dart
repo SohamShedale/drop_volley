@@ -94,6 +94,7 @@ class _TopSnackbar extends StatefulWidget {
 
 class __TopSnackbarState extends State<_TopSnackbar> {
   bool _isVisible = false;
+  Timer? _dismissTimer;
 
   @override
   void initState() {
@@ -104,7 +105,7 @@ class __TopSnackbarState extends State<_TopSnackbar> {
         widget.onVisible();
       }
     });
-    Future.delayed(const Duration(seconds: 3), () async {
+    _dismissTimer = Timer(const Duration(seconds: 3), () async {
       if (!mounted) return;
       setState(() => _isVisible = false);
       await Future<void>.delayed(const Duration(milliseconds: 250));
@@ -112,6 +113,12 @@ class __TopSnackbarState extends State<_TopSnackbar> {
         widget.onDismissed();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _dismissTimer?.cancel();
+    super.dispose();
   }
 
   @override

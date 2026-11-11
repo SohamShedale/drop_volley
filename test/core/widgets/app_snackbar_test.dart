@@ -14,26 +14,20 @@ void main() {
       const testMessage = 'Operation successful';
 
       await tester.pumpWidget(
-        MediaQuery(
-          data: const MediaQueryData(
-            size: Size(393, 852),
-            padding: EdgeInsets.only(top: topPadding),
-          ),
-          child: Builder(
-            builder: (context) {
-              return Scaffold(
-                body: Center(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      unawaited(const AppSnackbar().showSuccess(context, testMessage));
-                    },
-                    child: const Text('Show'),
-                  ),
+        Builder(
+          builder: (context) {
+            return Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    unawaited(const AppSnackbar().showSuccess(context, testMessage));
+                  },
+                  child: const Text('Show'),
                 ),
-              );
-            },
-          ),
-        ).pumpApp(),
+              ),
+            );
+          },
+        ).pumpApp(padding: const EdgeInsets.only(top: topPadding)),
       );
 
       await tester.tap(find.text('Show'));
@@ -55,6 +49,8 @@ void main() {
 
       expect(safeAreaWidget.top, isFalse);
       expect(safeAreaWidget.bottom, isFalse);
+
+      await tester.pump(const Duration(seconds: 4));
     });
 
     testWidgets('shows error snackbar with correct message', (tester) async {
@@ -81,6 +77,8 @@ void main() {
       await tester.pump();
 
       expect(find.text(testErrorMessage), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 4));
     });
   });
 }

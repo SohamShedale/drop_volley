@@ -5,9 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 extension PumpApp on Widget {
-  Widget pumpApp({Locale locale = const Locale('en'), ThemeMode themeMode = ThemeMode.light}) {
+  Widget pumpApp({
+    Locale locale = const Locale('en'),
+    ThemeMode themeMode = ThemeMode.light,
+    EdgeInsets padding = EdgeInsets.zero,
+  }) {
     return MediaQuery(
-      data: const MediaQueryData(size: Size(393, 852)),
+      data: MediaQueryData(size: const Size(393, 852), padding: padding),
       child: ScreenUtilInit(
         designSize: const Size(393, 852),
         minTextAdapt: true,
