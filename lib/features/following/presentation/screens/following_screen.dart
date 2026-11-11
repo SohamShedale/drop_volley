@@ -35,7 +35,15 @@ class _FollowingScreenState extends State<FollowingScreen> {
   void initState() {
     super.initState();
     followingBloc = context.read<FollowingBloc>();
-    followingBloc.add(const GetAllTours());
+    if (followingBloc.state.selectedFollowingType == FollowingType.players) {
+      if (followingBloc.state is! FetchedPlayers) {
+        followingBloc.add(const GetAllPlayers());
+      }
+    } else {
+      if (followingBloc.state is! FetchedTours) {
+        followingBloc.add(const GetAllTours());
+      }
+    }
 
     _scrollController = ScrollController();
     _searchTourController = TextEditingController();

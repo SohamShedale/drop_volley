@@ -67,27 +67,17 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   bool _preferencesLoaded = false;
   int _sessionGeneration = 0;
 
-  void _filterPlayersAndEmit(Emitter<FollowingState> emit) {
-    final filtered = _searchPlayerQuery.isEmpty
+  List<RankingsEntity> _filterPlayers() {
+    return _searchPlayerQuery.isEmpty
         ? _allPlayers
         : _allPlayers.where((player) {
             final playerName = player.playerName.toLowerCase();
             return playerName.contains(_searchPlayerQuery);
           }).toList();
-
-    emit(
-      FetchedPlayers(
-        players: filtered,
-        followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-        followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-        preferencesLoaded: _preferencesLoaded,
-        selectedFollowingType: state.selectedFollowingType,
-      ),
-    );
   }
 
-  void _filterToursAndEmit(Emitter<FollowingState> emit) {
-    final filtered = _searchTourQuery.isEmpty
+  List<TournamentEntity> _filterTours() {
+    return _searchTourQuery.isEmpty
         ? _allTours
         : _allTours.where((tour) {
             final tourName = tour.tournamentName.toLowerCase();
@@ -98,16 +88,34 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
                 eventType.contains(_searchTourQuery) ||
                 surface.contains(_searchTourQuery);
           }).toList();
+  }
+
+  void _filterPlayersAndEmit(Emitter<FollowingState> emit) {
+    if (state.selectedFollowingType != FollowingType.players) return;
+
+    emit(
+      FetchedPlayers(
+        players: _filterPlayers(),
+        followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+        followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+        preferencesLoaded: _preferencesLoaded,
+        selectedFollowingType: FollowingType.players,
+      ),
+    );
+  }
+
+  void _filterToursAndEmit(Emitter<FollowingState> emit) {
+    if (state.selectedFollowingType != FollowingType.tours) return;
 
     emit(
       FetchedTours(
-        tours: filtered,
+        tours: _filterTours(),
         tourImagePaths: Map<String, String>.unmodifiable(_tourImagePaths),
         tourImageUrls: Map<String, String>.unmodifiable(_tourImageUrls),
         followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
         followedTourIds: Set<int>.unmodifiable(_followedTourIds),
         preferencesLoaded: _preferencesLoaded,
-        selectedFollowingType: state.selectedFollowingType,
+        selectedFollowingType: FollowingType.tours,
       ),
     );
   }
@@ -144,6 +152,16 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
       return;
     }
 
+    if (selectedType == FollowingType.players && (state is FetchedPlayers || _allPlayers.isNotEmpty)) {
+      _filterPlayersAndEmit(emit);
+      return;
+    }
+
+    if (selectedType == FollowingType.tours && (state is FetchedTours || _allTours.isNotEmpty)) {
+      _filterToursAndEmit(emit);
+      return;
+    }
+
     emit(
       FollowingInitial(
         selectedFollowingType: selectedType,
@@ -155,32 +173,71 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onChangeFollowingType(ChangeFollowingType event, Emitter<FollowingState> emit) async {
-    emit(
-      Loading(
-        selectedFollowingType: event.type,
-        followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-        followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-        preferencesLoaded: _preferencesLoaded,
-      ),
-    );
+    if (event.type == state.selectedFollowingType) return;
 
     if (event.type == FollowingType.players) {
+      if (_allPlayers.isNotEmpty) {
+        emit(
+          FetchedPlayers(
+            players: _filterPlayers(),
+            followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+            followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+            preferencesLoaded: _preferencesLoaded,
+            selectedFollowingType: FollowingType.players,
+          ),
+        );
+        return;
+      }
+
+      emit(
+        Loading(
+          selectedFollowingType: FollowingType.players,
+          followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+          followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+          preferencesLoaded: _preferencesLoaded,
+        ),
+      );
       add(const GetAllPlayers());
     } else {
+      if (_allTours.isNotEmpty) {
+        emit(
+          FetchedTours(
+            tours: _filterTours(),
+            tourImagePaths: Map<String, String>.unmodifiable(_tourImagePaths),
+            tourImageUrls: Map<String, String>.unmodifiable(_tourImageUrls),
+            followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+            followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+            preferencesLoaded: _preferencesLoaded,
+            selectedFollowingType: FollowingType.tours,
+          ),
+        );
+        return;
+      }
+
+      emit(
+        Loading(
+          selectedFollowingType: FollowingType.tours,
+          followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+          followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+          preferencesLoaded: _preferencesLoaded,
+        ),
+      );
       add(const GetAllTours());
     }
   }
 
   Future<void> _onGetAllPlayers(GetAllPlayers event, Emitter<FollowingState> emit) async {
     final generation = _sessionGeneration;
-    emit(
-      Loading(
-        selectedFollowingType: FollowingType.players,
-        followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-        followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-        preferencesLoaded: _preferencesLoaded,
-      ),
-    );
+    if (state is! FetchedPlayers) {
+      emit(
+        Loading(
+          selectedFollowingType: FollowingType.players,
+          followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+          followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+          preferencesLoaded: _preferencesLoaded,
+        ),
+      );
+    }
 
     final result = await _getFollowingPlayersUseCase();
     if (generation != _sessionGeneration) return;
@@ -188,31 +245,37 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
     switch (result) {
       case Success(:final data):
         _allPlayers = data;
-        _filterPlayersAndEmit(emit);
+        if (state.selectedFollowingType == FollowingType.players) {
+          _filterPlayersAndEmit(emit);
+        }
 
       case FailureResult(:final failure):
-        emit(
-          FetchingError(
-            failure: failure,
-            followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-            followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-            preferencesLoaded: _preferencesLoaded,
-            selectedFollowingType: FollowingType.players,
-          ),
-        );
+        if (state.selectedFollowingType == FollowingType.players) {
+          emit(
+            FetchingError(
+              failure: failure,
+              followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+              followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+              preferencesLoaded: _preferencesLoaded,
+              selectedFollowingType: FollowingType.players,
+            ),
+          );
+        }
     }
   }
 
   Future<void> _onGetAllTours(GetAllTours event, Emitter<FollowingState> emit) async {
     final generation = _sessionGeneration;
-    emit(
-      Loading(
-        selectedFollowingType: FollowingType.tours,
-        followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-        followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-        preferencesLoaded: _preferencesLoaded,
-      ),
-    );
+    if (state is! FetchedTours) {
+      emit(
+        Loading(
+          selectedFollowingType: FollowingType.tours,
+          followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+          followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+          preferencesLoaded: _preferencesLoaded,
+        ),
+      );
+    }
 
     final result = await _fetchAllToursUsecase();
     if (generation != _sessionGeneration) return;
@@ -232,27 +295,31 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
             }
 
           case FailureResult(:final failure):
-            emit(
-              FetchingError(
-                failure: failure,
-                followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-                followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-                preferencesLoaded: _preferencesLoaded,
-                selectedFollowingType: FollowingType.tours,
-              ),
-            );
+            if (state.selectedFollowingType == FollowingType.tours) {
+              emit(
+                FetchingError(
+                  failure: failure,
+                  followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+                  followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+                  preferencesLoaded: _preferencesLoaded,
+                  selectedFollowingType: FollowingType.tours,
+                ),
+              );
+            }
         }
 
       case FailureResult(:final failure):
-        emit(
-          FetchingError(
-            failure: failure,
-            followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
-            followedTourIds: Set<int>.unmodifiable(_followedTourIds),
-            preferencesLoaded: _preferencesLoaded,
-            selectedFollowingType: FollowingType.tours,
-          ),
-        );
+        if (state.selectedFollowingType == FollowingType.tours) {
+          emit(
+            FetchingError(
+              failure: failure,
+              followedPlayerIds: Set<int>.unmodifiable(_followedPlayerIds),
+              followedTourIds: Set<int>.unmodifiable(_followedTourIds),
+              preferencesLoaded: _preferencesLoaded,
+              selectedFollowingType: FollowingType.tours,
+            ),
+          );
+        }
     }
   }
 
@@ -286,7 +353,9 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
         case Success(:final data):
           _tourImageUrls = {..._tourImageUrls, tourId: data};
 
-          _filterToursAndEmit(emit);
+          if (state.selectedFollowingType == FollowingType.tours && state is FetchedTours) {
+            _filterToursAndEmit(emit);
+          }
 
         case FailureResult():
           return;
@@ -297,15 +366,18 @@ class FollowingBloc extends Bloc<FollowingEvent, FollowingState> {
   }
 
   Future<void> _onLoadFollowingPreferences(LoadFollowingPreferences event, Emitter<FollowingState> emit) async {
+    final isUserSwitch = _userId != null && _userId != event.userId;
     if (_userId != event.userId) {
-      _sessionGeneration++;
+      if (isUserSwitch) {
+        _sessionGeneration++;
+      }
+      _userId = event.userId;
       _followedTourIds = {};
       _followedPlayerIds = {};
       _preferencesLoaded = false;
       _emitPreferencesSnapshot(emit);
     }
 
-    _userId = event.userId;
     final generation = _sessionGeneration;
 
     final result = await _loadFollowingPreferencesUseCase(userId: event.userId);
