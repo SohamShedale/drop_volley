@@ -78,7 +78,8 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
       lastDate: DateTime(2035),
     );
 
-    if (picked != null) {
+    if (picked != null && mounted) {
+      _deactivateLiveIfActive();
       bloc.add(CustomDatePicked(picked));
     }
   }
@@ -210,7 +211,10 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
             return AppButton(
               backgroundColor: colors.primary,
               textStyle: AppFontStyle.labelMedium.copyWith(color: colors.onPrimary),
-              onTap: () => context.read<DateSelectionBloc>().add(TodayPressed()),
+              onTap: () {
+                _deactivateLiveIfActive();
+                context.read<DateSelectionBloc>().add(TodayPressed());
+              },
               text: locale.today,
             );
           },
