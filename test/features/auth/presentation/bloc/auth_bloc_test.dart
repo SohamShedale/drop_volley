@@ -151,7 +151,7 @@ void main() {
 
   group('SignOutRequested', () {
     blocTest<AuthBloc, AuthState>(
-      'emits [AuthUnauthenticated] when sign out succeeds.',
+      'emits [AuthSigningOut, AuthUnauthenticated] when sign out succeeds.',
 
       build: () {
         when(() => signOutUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
@@ -161,7 +161,7 @@ void main() {
 
       act: (bloc) => bloc.add(const SignOutRequested()),
 
-      expect: () => const <AuthState>[AuthUnauthenticated()],
+      expect: () => const <AuthState>[AuthSigningOut(), AuthUnauthenticated()],
 
       verify: (_) {
         verify(() => signOutUsecase()).called(1);
@@ -170,7 +170,7 @@ void main() {
     );
 
     blocTest<AuthBloc, AuthState>(
-      'emits [AuthFailure] when sign out fails.',
+      'emits [AuthSigningOut, AuthFailure] when sign out fails.',
 
       build: () {
         when(() => signOutUsecase()).thenAnswer((_) async => const Result<void, Failure>.failure(ServerFailure()));
@@ -180,7 +180,7 @@ void main() {
 
       act: (bloc) => bloc.add(const SignOutRequested()),
 
-      expect: () => const <AuthState>[AuthFailure(ServerFailure())],
+      expect: () => const <AuthState>[AuthSigningOut(), AuthFailure(ServerFailure())],
 
       verify: (_) {
         verify(() => signOutUsecase()).called(1);
@@ -198,7 +198,12 @@ void main() {
       build: () {
         completer = Completer();
 
-        when(() => deleteAccountUsecase()).thenAnswer((_) => completer.future);
+        when(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).thenAnswer((_) => completer.future);
 
         return createBloc();
       },
@@ -213,24 +218,34 @@ void main() {
         completer.complete(const Success<void, Failure>(null));
       },
 
-      expect: () => const <AuthState>[AuthAccountDeleted()],
+      expect: () => const <AuthState>[AuthDeletingAccount(), AuthAccountDeleted()],
     );
 
     blocTest<AuthBloc, AuthState>(
       'emits [AuthAccountDeleted] when delete account succeeds.',
 
       build: () {
-        when(() => deleteAccountUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+        when(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).thenAnswer((_) async => const Result<void, Failure>.success(null));
 
         return createBloc();
       },
 
       act: (bloc) => bloc.add(const DeleteAccountRequested()),
 
-      expect: () => const <AuthState>[AuthAccountDeleted()],
+      expect: () => const <AuthState>[AuthDeletingAccount(), AuthAccountDeleted()],
 
       verify: (_) {
-        verify(() => deleteAccountUsecase()).called(1);
+        verify(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).called(1);
         verifyNoMoreInteractions(deleteAccountUsecase);
       },
     );
@@ -238,7 +253,12 @@ void main() {
     blocTest<AuthBloc, AuthState>(
       'ignores a late unauthenticated auth event after successful account deletion',
       build: () {
-        when(() => deleteAccountUsecase()).thenAnswer((_) async => const Result<void, Failure>.success(null));
+        when(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).thenAnswer((_) async => const Result<void, Failure>.success(null));
         return createBloc();
       },
       act: (bloc) async {
@@ -246,7 +266,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         bloc.add(const AuthUserChanged(null));
       },
-      expect: () => const <AuthState>[AuthAccountDeleted()],
+      expect: () => const <AuthState>[AuthDeletingAccount(), AuthAccountDeleted()],
     );
 
     blocTest<AuthBloc, AuthState>(
@@ -254,7 +274,10 @@ void main() {
 
       build: () {
         when(
-          () => deleteAccountUsecase(),
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
         ).thenAnswer((_) async => const Result<void, Failure>.failure(AuthenticationFailure()));
 
         return createBloc();
@@ -262,10 +285,40 @@ void main() {
 
       act: (bloc) => bloc.add(const DeleteAccountRequested()),
 
-      expect: () => const <AuthState>[AuthFailure(AuthenticationFailure())],
+      expect: () => const <AuthState>[AuthDeletingAccount(), AuthFailure(AuthenticationFailure())],
 
       verify: (_) {
-        verify(() => deleteAccountUsecase()).called(1);
+        verify(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).called(1);
+        verifyNoMoreInteractions(deleteAccountUsecase);
+      },
+    );
+
+    blocTest<AuthBloc, AuthState>(
+      'suppresses error and does not emit AuthFailure when user cancels reauthentication',
+      build: () {
+        when(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).thenAnswer((_) async => const Result<void, Failure>.failure(UserCancelledFailure()));
+
+        return createBloc();
+      },
+      act: (bloc) => bloc.add(const DeleteAccountRequested()),
+      expect: () => const <AuthState>[AuthDeletingAccount(), AuthInitial()],
+      verify: (_) {
+        verify(
+          () => deleteAccountUsecase(
+            provider: any(named: 'provider'),
+            password: any(named: 'password'),
+          ),
+        ).called(1);
         verifyNoMoreInteractions(deleteAccountUsecase);
       },
     );

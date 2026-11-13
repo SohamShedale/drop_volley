@@ -40,9 +40,14 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Result<void, Failure>> deleteAccount() {
+  List<AuthProviderType> getLinkedProviders() {
+    return _remoteDatasource.getLinkedProviders();
+  }
+
+  @override
+  Future<Result<void, Failure>> deleteAccount({AuthProviderType? provider, String? password}) {
     return safeCall(() async {
-      await _remoteDatasource.deleteAccount();
+      await _remoteDatasource.deleteAccount(provider: provider, password: password);
     });
   }
 }

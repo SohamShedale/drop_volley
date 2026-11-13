@@ -10,5 +10,7 @@ abstract interface class AuthRemoteDatasource {
 
   Future<void> signOut();
 
-  Future<void> deleteAccount();
+  List<AuthProviderType> getLinkedProviders();
+
+  Future<void> deleteAccount({AuthProviderType? provider, String? password});
 }

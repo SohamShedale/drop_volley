@@ -15,6 +15,7 @@ class SettingsTile extends StatelessWidget {
     this.value,
     required this.onTap,
     this.listTileContentColor,
+    this.isLoading = false,
   });
 
   final IconData icon;
@@ -22,6 +23,7 @@ class SettingsTile extends StatelessWidget {
   final String? value;
   final VoidCallback onTap;
   final Color? listTileContentColor;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +31,12 @@ class SettingsTile extends StatelessWidget {
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () {
-        unawaited(HapticFeedback.lightImpact());
-        onTap.call();
-      },
+      onTap: isLoading
+          ? null
+          : () {
+              unawaited(HapticFeedback.lightImpact());
+              onTap.call();
+            },
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: AppSpacing.s14),
         child: Row(
@@ -45,11 +49,22 @@ class SettingsTile extends StatelessWidget {
                 style: AppFontStyle.bodyRegular.copyWith(color: listTileContentColor ?? colors.contentPrimary),
               ),
             ),
-            if (value != null) ...[
-              Text(value!, style: AppFontStyle.bodySmall.copyWith(color: colors.contentMuted)),
-              SizedBox(width: AppSpacing.sm),
+            if (isLoading)
+              SizedBox(
+                width: AppSpacing.md,
+                height: AppSpacing.md,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(listTileContentColor ?? colors.primary),
+                ),
+              )
+            else ...[
+              if (value != null) ...[
+                Text(value!, style: AppFontStyle.bodySmall.copyWith(color: colors.contentMuted)),
+                SizedBox(width: AppSpacing.sm),
+              ],
+              Icon(AppIcons.chevronRightRounded, color: listTileContentColor ?? colors.contentMuted),
             ],
-            Icon(AppIcons.chevronRightRounded, color: listTileContentColor ?? colors.contentMuted),
           ],
         ),
       ),

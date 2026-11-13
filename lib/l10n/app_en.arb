@@ -55,6 +55,7 @@
     "faq": "FAQ",
     "contactUs": "Contact Us",
     "logout": "Logout",
+    "loggingOut": "Logging out...",
     "delete": "Delete",
     "cancel": "Cancel",
     "deleteAccount": "Delete Account",
@@ -148,5 +149,19 @@
     "signIn": "Sign In",
     "emailRequired": "Email is required.",
     "passwordRequired": "Password is required.",
-    "invalidEmail": "Please enter a valid email address."
+    "invalidEmail": "Please enter a valid email address.",
+    "verifyIdentityTitle": "Verify Your Identity",
+    "verifyIdentityMessage": "For security, please sign in with {provider} to confirm account deletion.",
+    "@verifyIdentityMessage": {
+        "placeholders": {
+            "provider": {
+                "type": "String"
+            }
+        }
+    },
+    "verifyPasswordSubtitle": "Please enter your password to confirm account deletion.",
+    "selectProviderTitle": "Select Account",
+    "selectProviderSubtitle": "Choose which linked account to verify your identity with before deleting your account.",
+    "deletingAccount": "Deleting account...",
+    "continueText": "Continue"
 }

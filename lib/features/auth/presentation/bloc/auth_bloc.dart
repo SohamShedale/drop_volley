@@ -92,6 +92,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onSignOutRequested(SignOutRequested event, Emitter<AuthState> emit) async {
+    emit(const AuthSigningOut());
+
     final result = await _signOutUsecase();
 
     switch (result) {
@@ -103,9 +105,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onDeleteAccountRequested(DeleteAccountRequested event, Emitter<AuthState> emit) async {
+    if (_isDeletingAccount) return;
     _isDeletingAccount = true;
 
-    final result = await _deleteAccountUsecase();
+    final currentUser = state is AuthAuthenticated ? (state as AuthAuthenticated).user : null;
+
+    emit(const AuthDeletingAccount());
+
+    final result = await _deleteAccountUsecase(provider: event.provider, password: event.password);
 
     switch (result) {
       case Success():
@@ -114,9 +121,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(const AuthAccountDeleted());
       case FailureResult(:final failure):
         _isDeletingAccount = false;
-        emit(AuthFailure(failure));
+        if (failure is UserCancelledFailure) {
+          if (currentUser != null) {
+            emit(AuthAuthenticated(currentUser));
+          } else {
+            emit(const AuthInitial());
+          }
+        } else {
+          emit(AuthFailure(failure));
+          if (currentUser != null) {
+            emit(AuthAuthenticated(currentUser));
+          }
+        }
     }
   }
+
+  List<AuthProviderType> getLinkedProviders() => _deleteAccountUsecase.getLinkedProviders();
 
   @override
   Future<void> close() async {

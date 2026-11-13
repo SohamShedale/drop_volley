@@ -141,6 +141,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Logout';
 
   @override
+  String get loggingOut => 'Logging out...';
+
+  @override
   String get delete => 'Delete';
 
   @override
@@ -436,4 +439,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidEmail => 'Please enter a valid email address.';
+
+  @override
+  String get verifyIdentityTitle => 'Verify Your Identity';
+
+  @override
+  String verifyIdentityMessage(String provider) {
+    return 'For security, please sign in with $provider to confirm account deletion.';
+  }
+
+  @override
+  String get verifyPasswordSubtitle =>
+      'Please enter your password to confirm account deletion.';
+
+  @override
+  String get selectProviderTitle => 'Select Account';
+
+  @override
+  String get selectProviderSubtitle =>
+      'Choose which linked account to verify your identity with before deleting your account.';
+
+  @override
+  String get deletingAccount => 'Deleting account...';
+
+  @override
+  String get continueText => 'Continue';
 }

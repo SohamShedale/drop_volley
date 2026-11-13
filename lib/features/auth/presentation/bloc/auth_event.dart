@@ -45,5 +45,11 @@ final class SignOutRequested extends AuthEvent {
 }
 
 final class DeleteAccountRequested extends AuthEvent {
-  const DeleteAccountRequested();
+  const DeleteAccountRequested({this.provider, this.password});
+
+  final AuthProviderType? provider;
+  final String? password;
+
+  @override
+  List<Object> get props => [?provider, ?password];
 }

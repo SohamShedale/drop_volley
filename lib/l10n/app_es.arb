@@ -55,6 +55,7 @@
     "faq": "Preguntas frecuentes",
     "contactUs": "Contacto",
     "logout": "Cerrar sesión",
+    "loggingOut": "Cerrando sesión...",
     "delete": "Eliminar",
     "cancel": "Cancelar",
     "deleteAccount": "Eliminar cuenta",
@@ -148,5 +149,12 @@
     "signIn": "Iniciar sesión",
     "emailRequired": "El correo electrónico es obligatorio.",
     "passwordRequired": "La contraseña es obligatoria.",
-    "invalidEmail": "Introduce una dirección de correo electrónico válida."
+    "invalidEmail": "Introduce una dirección de correo electrónico válida.",
+    "verifyIdentityTitle": "Verifica tu identidad",
+    "verifyIdentityMessage": "Por seguridad, inicia sesión con {provider} para confirmar la eliminación de la cuenta.",
+    "verifyPasswordSubtitle": "Introduce tu contraseña para confirmar la eliminación de la cuenta.",
+    "selectProviderTitle": "Seleccionar cuenta",
+    "selectProviderSubtitle": "Elige con qué cuenta vinculada deseas verificar tu identidad antes de eliminar tu cuenta.",
+    "deletingAccount": "Eliminando cuenta...",
+    "continueText": "Continuar"
 }

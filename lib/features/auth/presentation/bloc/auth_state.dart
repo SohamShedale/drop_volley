@@ -37,6 +37,14 @@ final class AuthAccountDeleted extends AuthState {
   const AuthAccountDeleted();
 }
 
+final class AuthDeletingAccount extends AuthState {
+  const AuthDeletingAccount();
+}
+
+final class AuthSigningOut extends AuthState {
+  const AuthSigningOut();
+}
+
 final class AuthFailure extends AuthState {
   const AuthFailure(this.failure);
 

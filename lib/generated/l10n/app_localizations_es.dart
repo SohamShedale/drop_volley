@@ -142,6 +142,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get logout => 'Cerrar sesión';
 
   @override
+  String get loggingOut => 'Cerrando sesión...';
+
+  @override
   String get delete => 'Eliminar';
 
   @override
@@ -439,4 +442,29 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invalidEmail =>
       'Introduce una dirección de correo electrónico válida.';
+
+  @override
+  String get verifyIdentityTitle => 'Verifica tu identidad';
+
+  @override
+  String verifyIdentityMessage(String provider) {
+    return 'Por seguridad, inicia sesión con $provider para confirmar la eliminación de la cuenta.';
+  }
+
+  @override
+  String get verifyPasswordSubtitle =>
+      'Introduce tu contraseña para confirmar la eliminación de la cuenta.';
+
+  @override
+  String get selectProviderTitle => 'Seleccionar cuenta';
+
+  @override
+  String get selectProviderSubtitle =>
+      'Elige con qué cuenta vinculada deseas verificar tu identidad antes de eliminar tu cuenta.';
+
+  @override
+  String get deletingAccount => 'Eliminando cuenta...';
+
+  @override
+  String get continueText => 'Continuar';
 }

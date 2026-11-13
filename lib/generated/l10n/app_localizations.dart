@@ -348,6 +348,12 @@ abstract class AppLocalizations {
   /// **'Logout'**
   String get logout;
 
+  /// No description provided for @loggingOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging out...'**
+  String get loggingOut;
+
   /// No description provided for @delete.
   ///
   /// In en, this message translates to:
@@ -911,6 +917,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a valid email address.'**
   String get invalidEmail;
+
+  /// No description provided for @verifyIdentityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Identity'**
+  String get verifyIdentityTitle;
+
+  /// No description provided for @verifyIdentityMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'For security, please sign in with {provider} to confirm account deletion.'**
+  String verifyIdentityMessage(String provider);
+
+  /// No description provided for @verifyPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password to confirm account deletion.'**
+  String get verifyPasswordSubtitle;
+
+  /// No description provided for @selectProviderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Account'**
+  String get selectProviderTitle;
+
+  /// No description provided for @selectProviderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which linked account to verify your identity with before deleting your account.'**
+  String get selectProviderSubtitle;
+
+  /// No description provided for @deletingAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting account...'**
+  String get deletingAccount;
+
+  /// No description provided for @continueText.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueText;
 }
 
 class _AppLocalizationsDelegate

@@ -55,6 +55,7 @@
     "faq": "FAQ",
     "contactUs": "Contattaci",
     "logout": "Disconnetti",
+    "loggingOut": "Disconnessione in corso...",
     "delete": "Elimina",
     "cancel": "Annulla",
     "deleteAccount": "Elimina account",
@@ -148,5 +149,12 @@
     "signIn": "Accedi",
     "emailRequired": "L'email è obbligatoria.",
     "passwordRequired": "La password è obbligatoria.",
-    "invalidEmail": "Inserisci un indirizzo email valido."
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "verifyIdentityTitle": "Verifica la tua identità",
+    "verifyIdentityMessage": "Per motivi di sicurezza, accedi con {provider} per confermare l'eliminazione dell'account.",
+    "verifyPasswordSubtitle": "Inserisci la password per confermare l'eliminazione dell'account.",
+    "selectProviderTitle": "Seleziona account",
+    "selectProviderSubtitle": "Scegli l'account collegato per verificare la tua identità prima di eliminare l'account.",
+    "deletingAccount": "Eliminazione account...",
+    "continueText": "Continua"
 }

@@ -12,5 +12,7 @@ abstract interface class AuthRepository {
 
   Future<Result<void, Failure>> signOut();
 
-  Future<Result<void, Failure>> deleteAccount();
+  List<AuthProviderType> getLinkedProviders();
+
+  Future<Result<void, Failure>> deleteAccount({AuthProviderType? provider, String? password});
 }

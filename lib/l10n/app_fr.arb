@@ -55,6 +55,7 @@
     "faq": "FAQ",
     "contactUs": "Contactez-nous",
     "logout": "Déconnexion",
+    "loggingOut": "Déconnexion en cours...",
     "delete": "Supprimer",
     "cancel": "Annuler",
     "deleteAccount": "Supprimer le compte",
@@ -148,5 +149,12 @@
     "signIn": "Se connecter",
     "emailRequired": "L'e-mail est requis.",
     "passwordRequired": "Le mot de passe est requis.",
-    "invalidEmail": "Veuillez saisir une adresse e-mail valide."
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "verifyIdentityTitle": "Vérifiez votre identité",
+    "verifyIdentityMessage": "Par sécurité, veuillez vous connecter avec {provider} pour confirmer la suppression du compte.",
+    "verifyPasswordSubtitle": "Veuillez saisir votre mot de passe pour confirmer la suppression du compte.",
+    "selectProviderTitle": "Sélectionner un compte",
+    "selectProviderSubtitle": "Choisissez le compte associé avec lequel vérifier votre identité avant de supprimer votre compte.",
+    "deletingAccount": "Suppression du compte...",
+    "continueText": "Continuer"
 }

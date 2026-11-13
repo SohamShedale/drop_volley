@@ -122,7 +122,38 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }
 
   @override
-  Future<void> deleteAccount() async {
+  List<AuthProviderType> getLinkedProviders() {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return const [];
+
+    final providers = <AuthProviderType>[];
+    List<UserInfo> providerData = const [];
+    try {
+      providerData = user.providerData;
+    } catch (_) {}
+
+    for (final info in providerData) {
+      final type = switch (info.providerId) {
+        'google.com' => AuthProviderType.google,
+        'apple.com' => AuthProviderType.apple,
+        'facebook.com' => AuthProviderType.facebook,
+        'password' => AuthProviderType.email,
+        _ => null,
+      };
+      if (type != null && !providers.contains(type)) {
+        providers.add(type);
+      }
+    }
+
+    if (providers.isEmpty) {
+      providers.add(AuthProviderType.google);
+    }
+
+    return providers;
+  }
+
+  @override
+  Future<void> deleteAccount({AuthProviderType? provider, String? password}) async {
     final user = _firebaseAuth.currentUser;
 
     if (user == null) {
@@ -132,6 +163,38 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
     final uid = user.uid;
 
+    // 1. If explicit credentials are provided (e.g. after a session-expired challenge),
+    // reauthenticate with the target provider before performing any destructive operation.
+    if (provider != null || password != null) {
+      final linkedProviders = getLinkedProviders();
+      final targetProvider = provider ?? (linkedProviders.isNotEmpty ? linkedProviders.first : AuthProviderType.google);
+
+      try {
+        await _reauthenticate(user, targetProvider, password: password);
+      } on FirebaseAuthException catch (e, stackTrace) {
+        _logger.error('Reauthentication failed with FirebaseAuthException: ${e.code}', stackTrace: stackTrace);
+        throw mapFirebaseAuthException(e);
+      } on AppException {
+        rethrow;
+      } catch (e, stackTrace) {
+        _logger.error('Unexpected error during reauthentication: $e', stackTrace: stackTrace);
+        throw const ServerException();
+      }
+    } else {
+      // Direct deletion: if user's session is older than 5 minutes, abort upfront
+      // to prevent deleting Firestore data when Firebase Auth would reject user.delete().
+      DateTime? lastSignIn;
+      try {
+        lastSignIn = user.metadata.lastSignInTime;
+      } catch (_) {}
+
+      if (lastSignIn != null && DateTime.now().difference(lastSignIn) > const Duration(minutes: 5)) {
+        _logger.warning('User last sign-in was more than 5 minutes ago. Requires reauthentication.');
+        throw const SessionExpiredException();
+      }
+    }
+
+    // 2. Delete user-owned Firestore data, then delete the Firebase Auth account.
     try {
       // Delete user-owned subcollections first (Firestore does not cascade-delete
       // subcollections when the parent document is deleted).
@@ -141,8 +204,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       // Delete the parent user document.
       await _firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).delete();
 
-      // Delete the Firebase Authentication account last so the user remains
-      // authenticated long enough to authorise the Firestore operations above.
+      // Delete the Firebase Authentication account.
       await user.delete();
       await _signOutProviders();
 
@@ -153,6 +215,113 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     } catch (e, stackTrace) {
       _logger.error('Unexpected error during account deletion: $e', stackTrace: stackTrace);
       throw const ServerException();
+    }
+  }
+
+  Future<void> _reauthenticate(User user, AuthProviderType provider, {String? password}) async {
+    final credential = await _getFreshCredential(user, provider, password: password);
+    await user.reauthenticateWithCredential(credential);
+    _logger.info('User ${user.uid} reauthenticated successfully with provider: ${provider.name}');
+  }
+
+  Future<AuthCredential> _getFreshCredential(User user, AuthProviderType provider, {String? password}) async {
+    switch (provider) {
+      case AuthProviderType.google:
+        try {
+          await _googleSignIn.initialize();
+          final GoogleSignInAccount account = await _googleSignIn.authenticate();
+          final GoogleSignInAuthentication auth = account.authentication;
+          return GoogleAuthProvider.credential(idToken: auth.idToken);
+        } on GoogleSignInException catch (e, stackTrace) {
+          _logger.error(
+            'User cancelled Google reauthentication, code=${e.code} description=${e.description} details=${e.details}',
+            stackTrace: stackTrace,
+          );
+          throw const UserCancelledException();
+        } catch (e, stackTrace) {
+          if (e is AppException) rethrow;
+          _handleSignInException(e, stackTrace);
+        }
+
+      case AuthProviderType.apple:
+        try {
+          final rawNonce = generateNoncee();
+          final hashedNonce = sha256ofString(rawNonce);
+
+          final appleCredential = await _appleSignInService.getCredential(
+            scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
+            nonce: hashedNonce,
+          );
+
+          return OAuthProvider('apple.com').credential(idToken: appleCredential.identityToken, rawNonce: rawNonce);
+        } on SignInWithAppleException catch (_, stackTrace) {
+          _logger.error('User cancelled Apple reauthentication', stackTrace: stackTrace);
+          throw const UserCancelledException();
+        } catch (e, stackTrace) {
+          if (e is AppException) rethrow;
+          _handleSignInException(e, stackTrace);
+        }
+
+      case AuthProviderType.facebook:
+        try {
+          if (Platform.isIOS) {
+            final rawNonce = generateNoncee();
+            final hashedNonce = sha256ofString(rawNonce);
+
+            final LoginResult loginResult = await _facebookAuth.login(
+              permissions: ['public_profile', 'email'],
+              loginTracking: LoginTracking.limited,
+              nonce: hashedNonce,
+            );
+
+            if (loginResult.status == LoginStatus.cancelled) {
+              throw const UserCancelledException();
+            }
+
+            if (loginResult.status != LoginStatus.success) {
+              _logger.error('Facebook Limited Login failed during reauthentication: ${loginResult.message}');
+              throw const ServerException();
+            }
+
+            final AccessToken? accessToken = loginResult.accessToken;
+            if (accessToken == null || accessToken is! LimitedToken) {
+              _logger.error('Facebook did not return a valid Limited Login token');
+              throw const ServerException();
+            }
+
+            return OAuthProvider('facebook.com').credential(idToken: accessToken.tokenString, rawNonce: rawNonce);
+          } else {
+            final LoginResult loginResult = await _facebookAuth.login(permissions: ['public_profile', 'email']);
+
+            if (loginResult.status == LoginStatus.cancelled) {
+              throw const UserCancelledException();
+            }
+
+            if (loginResult.status != LoginStatus.success) {
+              _logger.error('Facebook login failed during reauthentication: ${loginResult.message}');
+              throw const ServerException();
+            }
+
+            final AccessToken? accessToken = loginResult.accessToken;
+            if (accessToken == null) {
+              _logger.error('Facebook returned null access token');
+              throw const ServerException();
+            }
+
+            return FacebookAuthProvider.credential(accessToken.tokenString);
+          }
+        } on AppException {
+          rethrow;
+        } catch (e, stackTrace) {
+          _handleSignInException(e, stackTrace);
+        }
+
+      case AuthProviderType.email:
+        final email = user.email;
+        if (email == null || email.isEmpty || password == null || password.isEmpty) {
+          throw const InvalidCredentialException(message: 'Password is required for email reauthentication.');
+        }
+        return EmailAuthProvider.credential(email: email, password: password);
     }
   }
 

@@ -755,6 +755,42 @@ void main() {
   });
 
   group('deleteAccount', () {
+    void stubReauth(MockUser user, {AuthProviderType provider = AuthProviderType.google}) {
+      final mockProviderInfo = MockUserInfo();
+      final mockCredential = MockUserCredential();
+      when(() => user.reauthenticateWithCredential(any())).thenAnswer((_) async => mockCredential);
+
+      switch (provider) {
+        case AuthProviderType.google:
+          when(() => mockProviderInfo.providerId).thenReturn('google.com');
+          when(() => user.providerData).thenReturn([mockProviderInfo]);
+          final account = MockGoogleSignInAccount();
+          final authentication = MockGoogleSignInAuthentication();
+          GoogleSignInStub.initialize(googleSignIn);
+          when(() => googleSignIn.authenticate()).thenAnswer((_) async => account);
+          when(() => account.authentication).thenReturn(authentication);
+          when(() => authentication.idToken).thenReturn('google-id-token');
+        case AuthProviderType.email:
+          when(() => mockProviderInfo.providerId).thenReturn('password');
+          when(() => user.providerData).thenReturn([mockProviderInfo]);
+          when(() => user.email).thenReturn('test@example.com');
+        case AuthProviderType.apple:
+          when(() => mockProviderInfo.providerId).thenReturn('apple.com');
+          when(() => user.providerData).thenReturn([mockProviderInfo]);
+          final appleCredential = MockAuthorizationCredentialAppleID();
+          when(() => appleCredential.identityToken).thenReturn('apple-token');
+          when(
+            () => appleSignInService.getCredential(
+              scopes: any(named: 'scopes'),
+              nonce: any(named: 'nonce'),
+            ),
+          ).thenAnswer((_) async => appleCredential);
+        case AuthProviderType.facebook:
+          when(() => mockProviderInfo.providerId).thenReturn('facebook.com');
+          when(() => user.providerData).thenReturn([mockProviderInfo]);
+      }
+    }
+
     test('throws AuthenticationException when current user is null', () {
       // Arrange
       when(() => firebaseAuth.currentUser).thenReturn(null);
@@ -799,6 +835,9 @@ void main() {
       // Act
       await datasource.deleteAccount();
 
+      // Assert — direct deletion without reauthentication when session is fresh
+      verifyNever(() => user.reauthenticateWithCredential(any()));
+
       // Assert — parent document deleted
       final userSnapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).get();
       expect(userSnapshot.exists, false);
@@ -825,6 +864,123 @@ void main() {
       verify(() => facebookAuth.logOut()).called(1);
     });
 
+    test('reauthenticates and deletes account when explicit provider credentials are provided', () async {
+      // Arrange
+      final user = MockUser();
+      final uid = TestData.userModel.id;
+
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
+      when(() => user.delete()).thenAnswer((_) async {});
+      when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
+      stubReauth(user, provider: AuthProviderType.google);
+
+      // Seed user profile document
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
+
+      // Act
+      await datasource.deleteAccount(provider: AuthProviderType.google);
+
+      // Assert — reauthentication called before deleting
+      verify(() => user.reauthenticateWithCredential(any())).called(1);
+
+      // Assert — parent document deleted
+      final userSnapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).get();
+      expect(userSnapshot.exists, false);
+
+      verify(() => user.delete()).called(1);
+    });
+
+    test('does NOT delete firestore data or firebase user when session is older than 5 minutes', () async {
+      final user = MockUser();
+      final metadata = MockUserMetadata();
+      final uid = TestData.userModel.id;
+
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
+      when(() => user.metadata).thenReturn(metadata);
+      when(() => metadata.lastSignInTime).thenReturn(DateTime.now().subtract(const Duration(minutes: 10)));
+
+      // Seed data
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
+
+      await expectLater(datasource.deleteAccount, throwsA(isA<SessionExpiredException>()));
+
+      final userSnapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).get();
+      expect(userSnapshot.exists, true);
+      verifyNever(() => user.delete());
+    });
+
+    test('does NOT delete firestore data or firebase user when reauthentication fails (e.g. wrong password)', () async {
+      final user = MockUser();
+      final uid = TestData.userModel.id;
+      final mockProviderInfo = MockUserInfo();
+      when(() => mockProviderInfo.providerId).thenReturn('password');
+      when(() => user.providerData).thenReturn([mockProviderInfo]);
+      when(() => user.email).thenReturn('test@example.com');
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
+      when(
+        () => user.reauthenticateWithCredential(any()),
+      ).thenThrow(FirebaseAuthException(code: FirebaseAuthErrorCodes.wrongPassword));
+
+      // Seed user profile and subcollections
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
+      await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .doc('101')
+          .set({'id': 101});
+
+      await expectLater(
+        () => datasource.deleteAccount(provider: AuthProviderType.email, password: 'wrong-password'),
+        throwsA(isA<InvalidCredentialException>()),
+      );
+
+      // Verify Firestore data is completely untouched
+      final userSnapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).get();
+      expect(userSnapshot.exists, true);
+
+      final toursSnapshot = await firestore
+          .collection(FirebaseCollectionNames.usersCollection)
+          .doc(uid)
+          .collection(FirebaseCollectionNames.followingToursCollection)
+          .get();
+      expect(toursSnapshot.docs.length, 1);
+
+      verifyNever(() => user.delete());
+    });
+
+    test('does NOT delete firestore data or firebase user when user cancels reauthentication', () async {
+      final user = MockUser();
+      final uid = TestData.userModel.id;
+      final mockProviderInfo = MockUserInfo();
+      when(() => mockProviderInfo.providerId).thenReturn('google.com');
+      when(() => user.providerData).thenReturn([mockProviderInfo]);
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+      when(() => user.uid).thenReturn(uid);
+
+      GoogleSignInStub.initialize(googleSignIn);
+      when(
+        () => googleSignIn.authenticate(),
+      ).thenThrow(GoogleSignInException(code: GoogleSignInExceptionCode.canceled, description: 'User cancelled'));
+
+      // Seed user profile and subcollections
+      await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
+
+      await expectLater(
+        () => datasource.deleteAccount(provider: AuthProviderType.google),
+        throwsA(isA<UserCancelledException>()),
+      );
+
+      // Verify Firestore data is completely untouched
+      final userSnapshot = await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).get();
+      expect(userSnapshot.exists, true);
+      verifyNever(() => user.delete());
+    });
+
     test('deletes subcollections even when parent document does not exist', () async {
       // Arrange
       final user = MockUser();
@@ -833,6 +989,9 @@ void main() {
       when(() => firebaseAuth.currentUser).thenReturn(user);
       when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
+      when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
+      stubReauth(user);
 
       // Seed only the subcollection, no parent document
       await firestore
@@ -852,6 +1011,7 @@ void main() {
           .collection(FirebaseCollectionNames.followingToursCollection)
           .get();
       expect(toursSnapshot.docs, isEmpty);
+      verify(() => user.delete()).called(1);
     });
 
     test('public documents are NOT deleted during account deletion', () async {
@@ -862,6 +1022,9 @@ void main() {
       when(() => firebaseAuth.currentUser).thenReturn(user);
       when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
+      when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
+      stubReauth(user);
 
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
 
@@ -901,6 +1064,9 @@ void main() {
       when(() => firebaseAuth.currentUser).thenReturn(user1);
       when(() => user1.uid).thenReturn(uid1);
       when(() => user1.delete()).thenAnswer((_) async {});
+      when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
+      stubReauth(user1);
 
       // Seed user 1 data
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid1).set({'name': 'User 1'});
@@ -954,6 +1120,7 @@ void main() {
 
       when(() => firebaseAuth.currentUser).thenReturn(user);
       when(() => user.uid).thenReturn(TestData.userModel.id);
+      stubReauth(user);
       when(() => user.delete()).thenThrow(FirebaseAuthException(code: 'requires-recent-login'));
 
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).set({
@@ -973,6 +1140,7 @@ void main() {
 
       when(() => firebaseAuth.currentUser).thenReturn(user);
       when(() => user.uid).thenReturn(TestData.userModel.id);
+      stubReauth(user);
       when(() => user.delete()).thenThrow(Exception('Unexpected'));
 
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(TestData.userModel.id).set({
@@ -984,6 +1152,35 @@ void main() {
 
       verify(() => firebaseAuth.currentUser).called(1);
       verify(() => user.delete()).called(1);
+    });
+  });
+
+  group('getLinkedProviders', () {
+    test('returns empty list when current user is null', () {
+      when(() => firebaseAuth.currentUser).thenReturn(null);
+      expect(datasource.getLinkedProviders(), isEmpty);
+    });
+
+    test('returns linked providers correctly from user.providerData', () {
+      final user = MockUser();
+      final p1 = MockUserInfo();
+      final p2 = MockUserInfo();
+      when(() => p1.providerId).thenReturn('google.com');
+      when(() => p2.providerId).thenReturn('password');
+      when(() => user.providerData).thenReturn([p1, p2]);
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+
+      final providers = datasource.getLinkedProviders();
+      expect(providers, [AuthProviderType.google, AuthProviderType.email]);
+    });
+
+    test('defaults to google when providerData has no matching supported providers', () {
+      final user = MockUser();
+      when(() => user.providerData).thenReturn([]);
+      when(() => firebaseAuth.currentUser).thenReturn(user);
+
+      final providers = datasource.getLinkedProviders();
+      expect(providers, [AuthProviderType.google]);
     });
   });
 }
