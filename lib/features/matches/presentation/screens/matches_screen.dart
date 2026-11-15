@@ -95,11 +95,83 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     final iconButtonStyle = IconButton.styleFrom(
       backgroundColor: colors.surfaceDefault,
       foregroundColor: colors.contentPrimary,
       shape: const CircleBorder(),
+    );
+
+    final appBarContent = Padding(
+      padding: EdgeInsets.only(
+        left: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+        right: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+      ),
+      child: AppBar(
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            Text(
+              'DropVolley',
+              style: AppFontStyle.barndLogo.copyWith(
+                color: colors.contentPrimary,
+                fontWeight: FontWeight.w400,
+                fontSize: isTablet ? AppSpacing.s22.unscaled : AppFontSize.xxl,
+              ),
+            ),
+            SizedBox(width: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
+            const LiveIndicator(),
+          ],
+        ),
+        actions: [
+          // TODO: Add search functionality
+          // IconButton(onPressed: () {}, icon: const Icon(AppIcons.searchOutline), style: iconButtonStyle),
+          IconButton(
+            onPressed: () => _openCalendarPicker(context),
+            icon: Icon(AppIcons.calendarMonthOutline, size: isTablet ? AppSpacing.s20.unscaled : null),
+            style: iconButtonStyle,
+          ),
+        ],
+      ),
+    );
+
+    final bodyContent = Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          child: const HorizontalDateList(),
+        ),
+        const Divider(height: 1),
+
+        Expanded(
+          child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
+            buildWhen: (previous, current) => previous.windowDates != current.windowDates,
+            builder: (context, dateState) {
+              return PageView.builder(
+                controller: _pageController,
+                physics: const PageScrollPhysics(),
+                itemCount: dateState.windowDates.length,
+                onPageChanged: (pageIndex) {
+                  if (_isPageAnimating) return;
+
+                  final targetDate = dateState.windowDates[pageIndex];
+                  _deactivateLiveIfActive();
+
+                  context.read<DateSelectionBloc>().add(DateSelected(targetDate));
+                },
+                itemBuilder: (context, index) {
+                  final pageDate = dateState.windowDates[index];
+
+                  return DateFixturesPage(date: pageDate, onRefresh: () => handleRefresh(context));
+                },
+              );
+            },
+          ),
+        ),
+      ],
     );
 
     return MultiBlocListener(
@@ -135,74 +207,8 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
         ),
       ],
       child: Scaffold(
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(kToolbarHeight),
-          child: Padding(
-            padding: EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.s12),
-            child: AppBar(
-              centerTitle: false,
-              automaticallyImplyLeading: false,
-              titleSpacing: 0,
-              title: Row(
-                children: [
-                  Text(
-                    'DropVolley',
-                    style: AppFontStyle.barndLogo.copyWith(
-                      color: colors.contentPrimary,
-                      fontWeight: FontWeight.w400,
-                      fontSize: AppFontSize.xxl,
-                    ),
-                  ),
-                  SizedBox(width: AppSpacing.s12),
-                  const LiveIndicator(),
-                ],
-              ),
-              actions: [
-                // TODO: Add search functionality
-                // IconButton(onPressed: () {}, icon: const Icon(AppIcons.searchOutline), style: iconButtonStyle),
-                IconButton(
-                  onPressed: () => _openCalendarPicker(context),
-                  icon: const Icon(AppIcons.calendarMonthOutline),
-                  style: iconButtonStyle,
-                ),
-              ],
-            ),
-          ),
-        ),
-        body: SafeArea(
-          child: Column(
-            children: [
-              const Padding(padding: EdgeInsets.symmetric(vertical: 8.0), child: HorizontalDateList()),
-              const Divider(height: 1),
-
-              Expanded(
-                child: BlocBuilder<DateSelectionBloc, DateSelectionState>(
-                  buildWhen: (previous, current) => previous.windowDates != current.windowDates,
-                  builder: (context, dateState) {
-                    return PageView.builder(
-                      controller: _pageController,
-                      physics: const PageScrollPhysics(),
-                      itemCount: dateState.windowDates.length,
-                      onPageChanged: (pageIndex) {
-                        if (_isPageAnimating) return;
-
-                        final targetDate = dateState.windowDates[pageIndex];
-                        _deactivateLiveIfActive();
-
-                        context.read<DateSelectionBloc>().add(DateSelected(targetDate));
-                      },
-                      itemBuilder: (context, index) {
-                        final pageDate = dateState.windowDates[index];
-
-                        return DateFixturesPage(date: pageDate, onRefresh: () => handleRefresh(context));
-                      },
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
+        appBar: PreferredSize(preferredSize: const Size.fromHeight(kToolbarHeight), child: appBarContent),
+        body: SafeArea(child: bodyContent),
         floatingActionButton: BlocBuilder<DateSelectionBloc, DateSelectionState>(
           builder: (context, state) {
             final isToday = state.selectedDate == DateTime.now().dateOnly;
@@ -210,7 +216,13 @@ class _MatchesScreenState extends State<MatchesScreen> with WidgetsBindingObserv
 
             return AppButton(
               backgroundColor: colors.primary,
-              textStyle: AppFontStyle.labelMedium.copyWith(color: colors.onPrimary),
+              textStyle: AppFontStyle.labelMedium.copyWith(
+                color: colors.onPrimary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
+              padding: isTablet
+                  ? EdgeInsets.symmetric(horizontal: AppSpacing.md.unscaled, vertical: AppSpacing.sm.unscaled)
+                  : null,
               onTap: () {
                 _deactivateLiveIfActive();
                 context.read<DateSelectionBloc>().add(TodayPressed());

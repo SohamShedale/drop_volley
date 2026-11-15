@@ -1,3 +1,4 @@
+import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
@@ -21,6 +22,7 @@ class CustomCalendarPicker extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
+      useRootNavigator: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black54,
       builder: (_) => CustomCalendarPicker(initialDate: initialDate, firstDate: firstDate, lastDate: lastDate),
@@ -101,6 +103,10 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
       return;
     }
 
+    setState(() {
+      _displayedMonth = nextMonth;
+    });
+
     // Animate the calendar grid, just like a finger swipe.
     _monthPageController.animateToPage(
       _monthIndex(nextMonth),
@@ -128,7 +134,7 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
     final colors = context.colors;
     final locale = context.locale;
     final media = MediaQuery.of(context);
-    final isWide = media.size.width >= 600;
+    final isTablet = media.size.shortestSide >= 600;
 
     const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
@@ -139,32 +145,37 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
     final canGoPrevious = monthStart.isAfter(firstAllowedMonth);
     final canGoNext = monthStart.isBefore(lastAllowedMonth);
 
-    final bottomInset = media.viewPadding.bottom;
+    final bottomInset = media.padding.bottom;
 
     return Align(
       alignment: Alignment.bottomCenter,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: isWide ? 480 : double.infinity, maxHeight: media.size.height * 0.85),
+        constraints: BoxConstraints(maxWidth: isTablet ? 420 : double.infinity, maxHeight: media.size.height * 0.85),
         child: Material(
           color: colors.surfaceDefault,
           clipBehavior: Clip.antiAlias,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.lg)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg)),
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.lg + bottomInset),
+            padding: EdgeInsets.fromLTRB(
+              isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg,
+              isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+              isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg,
+              (isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg) + bottomInset,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Sheet handle.
                 Container(
-                  width: AppSpacing.s36,
-                  height: AppSpacing.xxs,
+                  width: isTablet ? AppSpacing.s36.unscaled : AppSpacing.s36,
+                  height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xxs,
                   decoration: BoxDecoration(
                     color: colors.borderDefault,
-                    borderRadius: BorderRadius.circular(AppSpacing.xxs),
+                    borderRadius: BorderRadius.circular(isTablet ? AppSpacing.xs.unscaled : AppSpacing.xxs),
                   ),
                 ),
 
-                SizedBox(height: AppSpacing.lg),
+                SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
 
                 // Selected date and close button.
                 Row(
@@ -177,16 +188,16 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                             locale.selectDate.toUpperCase(),
                             style: TextStyle(
                               color: colors.contentMuted,
-                              fontSize: AppSpacing.sm,
+                              fontSize: isTablet ? AppSpacing.s12.unscaled : AppSpacing.sm,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: AppSpacing.sm),
+                          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
                           Text(
                             DateFormat('EEE, d MMM yyyy').format(_selectedDate),
                             style: TextStyle(
                               color: colors.contentPrimary,
-                              fontSize: AppSpacing.md,
+                              fontSize: isTablet ? AppSpacing.s18.unscaled : AppSpacing.md,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -196,19 +207,23 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                     IconButton(
                       tooltip: locale.close,
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.close_rounded, color: colors.contentSecondary),
+                      icon: Icon(
+                        Icons.close_rounded,
+                        color: colors.contentSecondary,
+                        size: isTablet ? AppSpacing.lg.unscaled : null,
+                      ),
                     ),
                   ],
                 ),
 
-                SizedBox(height: AppSpacing.lg),
+                SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
 
                 // Month navigation.
                 Row(
                   children: [
                     IconButton(
                       onPressed: canGoPrevious ? () => _changeMonth(-1) : null,
-                      icon: const Icon(Icons.chevron_left_rounded),
+                      icon: Icon(Icons.chevron_left_rounded, size: isTablet ? AppSpacing.lg.unscaled : null),
                       color: colors.contentPrimary,
                       disabledColor: colors.contentMuted,
                     ),
@@ -218,7 +233,7 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                           DateFormat('MMMM yyyy').format(_displayedMonth),
                           style: TextStyle(
                             color: colors.contentPrimary,
-                            fontSize: AppSpacing.md,
+                            fontSize: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -226,14 +241,14 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                     ),
                     IconButton(
                       onPressed: canGoNext ? () => _changeMonth(1) : null,
-                      icon: const Icon(Icons.chevron_right_rounded),
+                      icon: Icon(Icons.chevron_right_rounded, size: isTablet ? AppSpacing.lg.unscaled : null),
                       color: colors.contentPrimary,
                       disabledColor: colors.contentMuted,
                     ),
                   ],
                 ),
 
-                SizedBox(height: AppSpacing.sm),
+                SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
 
                 // Weekday headings.
                 Row(
@@ -246,7 +261,7 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                             style: TextStyle(
                               color: colors.contentMuted,
                               fontWeight: FontWeight.w600,
-                              fontSize: AppSpacing.sm,
+                              fontSize: isTablet ? AppSpacing.s12.unscaled : AppSpacing.sm,
                             ),
                           ),
                         ),
@@ -254,93 +269,109 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                   ],
                 ),
 
-                SizedBox(height: AppSpacing.sm),
+                SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
 
                 // Swipeable calendar. PageView follows the finger
                 // and animates between months when the swipe ends.
-                SizedBox(
-                  height: AppSpacing.s40 * 6 + AppSpacing.sm,
-                  child: PageView.builder(
-                    controller: _monthPageController,
-                    itemCount: _totalMonths,
-                    onPageChanged: (pageIndex) {
-                      setState(() {
-                        _displayedMonth = _monthFromIndex(pageIndex);
-                      });
-                    },
-                    itemBuilder: (context, pageIndex) {
-                      final month = _monthFromIndex(pageIndex);
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final cellWidth = constraints.maxWidth / 7;
+                    final leadingDays = DateTime(_displayedMonth.year, _displayedMonth.month).weekday - 1;
+                    final daysInMonth = DateUtils.getDaysInMonth(_displayedMonth.year, _displayedMonth.month);
+                    final rowCount = (leadingDays + daysInMonth + 6) ~/ 7;
+                    final calendarHeight = cellWidth * rowCount;
 
-                      final leadingDays = DateTime(month.year, month.month).weekday - 1;
-
-                      final daysInMonth = DateUtils.getDaysInMonth(month.year, month.month);
-
-                      final totalCells = ((leadingDays + daysInMonth + 6) ~/ 7) * 7;
-
-                      return GridView.builder(
-                        padding: EdgeInsets.zero,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: totalCells,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 7,
-                          childAspectRatio: 1,
-                        ),
-                        itemBuilder: (context, index) {
-                          final dayNumber = index - leadingDays + 1;
-
-                          if (dayNumber < 1 || dayNumber > daysInMonth) {
-                            return const SizedBox.shrink();
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeInOut,
+                      height: calendarHeight,
+                      child: PageView.builder(
+                        controller: _monthPageController,
+                        itemCount: _totalMonths,
+                        onPageChanged: (pageIndex) {
+                          final month = _monthFromIndex(pageIndex);
+                          if (month.year != _displayedMonth.year || month.month != _displayedMonth.month) {
+                            setState(() {
+                              _displayedMonth = month;
+                            });
                           }
+                        },
+                        itemBuilder: (context, pageIndex) {
+                          final month = _monthFromIndex(pageIndex);
 
-                          final date = DateTime(month.year, month.month, dayNumber);
+                          final leadingDays = DateTime(month.year, month.month).weekday - 1;
 
-                          final isSelected = _isSameDay(date, _selectedDate);
-                          final isToday = _isSameDay(date, DateTime.now());
-                          final isEnabled = _isInRange(date);
+                          final daysInMonth = DateUtils.getDaysInMonth(month.year, month.month);
 
-                          // Day-cell UI.
-                          return Padding(
-                            padding: EdgeInsets.all(AppSpacing.xxs),
-                            child: Material(
-                              color: isSelected ? colors.primary : Colors.transparent,
-                              shape: const CircleBorder(),
-                              child: InkWell(
-                                customBorder: const CircleBorder(),
-                                onTap: isEnabled
-                                    ? () {
-                                        setState(() {
-                                          _selectedDate = date;
-                                        });
-                                      }
-                                    : null,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: isToday && !isSelected ? Border.all(color: colors.primary) : null,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    '$dayNumber',
-                                    style: TextStyle(
-                                      color: !isEnabled
-                                          ? colors.contentMuted
-                                          : isSelected
-                                          ? colors.onPrimary
-                                          : colors.contentPrimary,
-                                      fontWeight: isSelected || isToday ? FontWeight.w700 : FontWeight.w400,
+                          final totalCells = ((leadingDays + daysInMonth + 6) ~/ 7) * 7;
+
+                          return GridView.builder(
+                            padding: EdgeInsets.zero,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: totalCells,
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 7,
+                              childAspectRatio: 1,
+                            ),
+                            itemBuilder: (context, index) {
+                              final dayNumber = index - leadingDays + 1;
+
+                              if (dayNumber < 1 || dayNumber > daysInMonth) {
+                                return const SizedBox.shrink();
+                              }
+
+                              final date = DateTime(month.year, month.month, dayNumber);
+
+                              final isSelected = _isSameDay(date, _selectedDate);
+                              final isToday = _isSameDay(date, DateTime.now());
+                              final isEnabled = _isInRange(date);
+
+                              // Day-cell UI.
+                              return Padding(
+                                padding: EdgeInsets.all(isTablet ? AppSpacing.xs.unscaled : AppSpacing.xxs),
+                                child: Material(
+                                  color: isSelected ? colors.primary : Colors.transparent,
+                                  shape: const CircleBorder(),
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: isEnabled
+                                        ? () {
+                                            setState(() {
+                                              _selectedDate = date;
+                                            });
+                                          }
+                                        : null,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: isToday && !isSelected ? Border.all(color: colors.primary) : null,
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        '$dayNumber',
+                                        style: TextStyle(
+                                          color: !isEnabled
+                                              ? colors.contentMuted
+                                              : isSelected
+                                              ? colors.onPrimary
+                                              : colors.contentPrimary,
+                                          fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                                          fontWeight: isSelected || isToday ? FontWeight.w700 : FontWeight.w400,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ),
+                              );
+                            },
                           );
                         },
-                      );
-                    },
-                  ),
+                      ),
+                    );
+                  },
                 ),
 
-                SizedBox(height: AppSpacing.lg),
+                SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
 
                 // Today and Confirm buttons.
                 Row(
@@ -351,12 +382,21 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                         style: OutlinedButton.styleFrom(
                           foregroundColor: colors.contentPrimary,
                           side: BorderSide(color: colors.borderDefault),
-                          padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                          padding: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.s12.unscaled : AppSpacing.sm),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                          ),
                         ),
-                        child: Text(locale.today),
+                        child: Text(
+                          locale.today,
+                          style: TextStyle(
+                            fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(width: AppSpacing.sm),
+                    SizedBox(width: isTablet ? AppSpacing.md.unscaled : AppSpacing.sm),
                     Expanded(
                       child: FilledButton(
                         onPressed: () {
@@ -365,9 +405,18 @@ class _CustomCalendarPickerState extends State<CustomCalendarPicker> {
                         style: FilledButton.styleFrom(
                           backgroundColor: colors.primary,
                           foregroundColor: colors.onPrimary,
-                          padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                          padding: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.s12.unscaled : AppSpacing.sm),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                          ),
                         ),
-                        child: Text(locale.confirmDate),
+                        child: Text(
+                          locale.confirmDate,
+                          style: TextStyle(
+                            fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
                   ],

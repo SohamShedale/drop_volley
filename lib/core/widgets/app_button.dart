@@ -9,6 +9,8 @@ class AppButton extends StatelessWidget {
     required this.textStyle,
     this.icon,
     this.iconAlignment = IconAlignment.start,
+    this.padding,
+    this.shape,
   });
 
   final VoidCallback onTap;
@@ -17,10 +19,12 @@ class AppButton extends StatelessWidget {
   final Color backgroundColor;
   final Widget? icon;
   final IconAlignment iconAlignment;
+  final EdgeInsetsGeometry? padding;
+  final OutlinedBorder? shape;
 
   @override
   Widget build(BuildContext context) {
-    final style = ElevatedButton.styleFrom(backgroundColor: backgroundColor);
+    final style = ElevatedButton.styleFrom(backgroundColor: backgroundColor, padding: padding, shape: shape);
 
     if (icon != null) {
       return ElevatedButton.icon(

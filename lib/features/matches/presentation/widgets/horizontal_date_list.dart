@@ -19,18 +19,21 @@ class HorizontalDateList extends StatefulWidget {
 
 class _HorizontalDateListState extends State<HorizontalDateList> {
   final ScrollController _scrollController = ScrollController();
-  static final double _pillHeight = AppSpacing.s36;
-  static final double _itemWidth = AppSpacing.s80;
-  static final double _itemSpacing = AppSpacing.sm;
-  static final double _horizontalPadding = AppSpacing.md;
+  bool get _isTablet => mounted && MediaQuery.sizeOf(context).shortestSide >= 600;
+  double get _pillHeight => _isTablet ? AppSpacing.s38.unscaled : AppSpacing.s36;
+  double get _itemWidth => _isTablet ? AppSpacing.s90.unscaled : AppSpacing.s80;
+  double get _itemSpacing => _isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm;
+  double get _horizontalPadding => _isTablet ? AppSpacing.md.unscaled : AppSpacing.md;
 
   void _scrollToIndex(int index, {bool animate = true}) {
     if (!_scrollController.hasClients) return;
 
-    final screenWidth = MediaQuery.of(context).size.width;
+    final viewportWidth = _scrollController.position.hasViewportDimension
+        ? _scrollController.position.viewportDimension
+        : MediaQuery.sizeOf(context).width;
 
     final itemOffset = _horizontalPadding + (index * (_itemWidth + _itemSpacing));
-    final targetOffset = itemOffset - (screenWidth / 2) + (_itemWidth / 2);
+    final targetOffset = itemOffset - (viewportWidth / 2) + (_itemWidth / 2);
 
     final clampedOffset = targetOffset.clamp(0.0, _scrollController.position.maxScrollExtent);
 
@@ -104,7 +107,7 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            padding: EdgeInsets.symmetric(horizontal: _horizontalPadding),
             itemCount: dates.length,
             separatorBuilder: (_, _) => SizedBox(width: _itemSpacing),
             itemBuilder: (itemContext, index) {
@@ -122,7 +125,7 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
                 child: Material(
                   color: backgroundColor,
                   clipBehavior: Clip.antiAlias,
-                  shape: StadiumBorder(),
+                  shape: const StadiumBorder(),
                   child: InkWell(
                     customBorder: const StadiumBorder(),
                     onTap: () {
@@ -132,7 +135,7 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
                       context.read<DateSelectionBloc>().add(DateSelected(date));
                     },
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                      padding: EdgeInsets.symmetric(horizontal: _isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                       child: Center(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
@@ -140,23 +143,26 @@ class _HorizontalDateListState extends State<HorizontalDateList> {
                               ? Text(
                                   topLabel,
                                   style: AppFontStyle.labelMedium.copyWith(
+                                    fontSize: _isTablet ? AppSpacing.s14.unscaled : null,
                                     color: textColor,
                                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                                   ),
                                 )
                               : Row(
-                                  spacing: AppSpacing.xs,
+                                  spacing: _isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
                                       DateFormat.E().format(date),
                                       style: AppFontStyle.labelMedium.copyWith(
+                                        fontSize: _isTablet ? AppSpacing.s14.unscaled : null,
                                         color: isSelected ? colors.onPrimary : colors.contentMuted,
                                       ),
                                     ),
                                     Text(
                                       DateFormat.d().format(date),
                                       style: AppFontStyle.labelMedium.copyWith(
+                                        fontSize: _isTablet ? AppSpacing.s14.unscaled : null,
                                         color: isSelected ? colors.onPrimary : colors.contentMuted,
                                       ),
                                     ),

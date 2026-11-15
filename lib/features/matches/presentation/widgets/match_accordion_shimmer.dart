@@ -13,15 +13,22 @@ class MatchAccordionShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Container(
-      decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.lg)),
+      decoration: BoxDecoration(
+        color: colors.surfaceDefault,
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
+      ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
+            padding: EdgeInsets.symmetric(
+              horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+              vertical: isTablet ? AppSpacing.s14.unscaled : AppSpacing.s14,
+            ),
             color: colors.surfaceElevated,
             child: Shimmer.fromColors(
               baseColor: colors.surfaceDefault,
@@ -29,12 +36,12 @@ class MatchAccordionShimmer extends StatelessWidget {
               child: Row(
                 children: [
                   _shimmerPill(width: 130, height: 16),
-                  SizedBox(width: AppSpacing.sm),
+                  SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                   _shimmerPill(width: 76, height: 16),
-                  SizedBox(width: AppSpacing.sm),
+                  SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                   _shimmerPill(width: 44, height: 16, radius: 4),
                   const Spacer(),
-                  Icon(AppIcons.chevronDownRounded, color: Colors.white, size: 20),
+                  Icon(AppIcons.chevronDownRounded, color: Colors.white, size: isTablet ? AppSpacing.s20.unscaled : 20),
                 ],
               ),
             ),
@@ -49,7 +56,7 @@ class MatchAccordionShimmer extends StatelessWidget {
               padding: EdgeInsets.zero,
               itemCount: itemCount,
               separatorBuilder: (_, _) => Divider(height: 1, thickness: 1, color: colors.surfaceElevated),
-              itemBuilder: (_, _) => const _MatchItemRowShimmer(),
+              itemBuilder: (_, _) => _MatchItemRowShimmer(isTablet: isTablet),
             ),
           ),
         ],
@@ -75,12 +82,14 @@ class MatchAccordionShimmer extends StatelessWidget {
 }
 
 class _MatchItemRowShimmer extends StatelessWidget {
-  const _MatchItemRowShimmer();
+  const _MatchItemRowShimmer({this.isTablet = false});
+
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -91,10 +100,10 @@ class _MatchItemRowShimmer extends StatelessWidget {
               MatchAccordionShimmer._shimmerPill(width: 96, height: 10),
             ],
           ),
-          SizedBox(height: AppSpacing.s12),
-          const _PlayerScoreRowShimmer(nameWidth: 130),
-          SizedBox(height: AppSpacing.sm),
-          const _PlayerScoreRowShimmer(nameWidth: 105),
+          SizedBox(height: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s12),
+          _PlayerScoreRowShimmer(nameWidth: 130, isTablet: isTablet),
+          SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
+          _PlayerScoreRowShimmer(nameWidth: 105, isTablet: isTablet),
         ],
       ),
     );
@@ -102,16 +111,17 @@ class _MatchItemRowShimmer extends StatelessWidget {
 }
 
 class _PlayerScoreRowShimmer extends StatelessWidget {
-  const _PlayerScoreRowShimmer({required this.nameWidth});
+  const _PlayerScoreRowShimmer({required this.nameWidth, this.isTablet = false});
 
   final double nameWidth;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        MatchAccordionShimmer._shimmerCircle(24),
-        SizedBox(width: AppSpacing.sm),
+        MatchAccordionShimmer._shimmerCircle(isTablet ? AppSpacing.s26.unscaled : 24),
+        SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
         MatchAccordionShimmer._shimmerPill(width: nameWidth, height: 14),
         const Spacer(),
         Row(
@@ -121,7 +131,7 @@ class _PlayerScoreRowShimmer extends StatelessWidget {
             (_) => Padding(
               padding: const EdgeInsets.only(left: 8),
               child: Container(
-                width: 22,
+                width: isTablet ? AppSpacing.lg.unscaled : 22,
                 height: 20,
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(5)),
               ),

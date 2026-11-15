@@ -87,6 +87,7 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
   Widget build(BuildContext context) {
     final colors = context.colors;
     final matches = widget.matchByTournament.matches;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Container(
       decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.md)),
@@ -99,38 +100,54 @@ class _MatchAccordionState extends State<MatchAccordion> with SingleTickerProvid
             child: InkWell(
               onTap: _toggleExpansion,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                  vertical: isTablet ? AppSpacing.s14.unscaled : AppSpacing.s14,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // TODO: Add tour image.
                     Column(
-                      spacing: AppSpacing.xs,
+                      spacing: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           widget.titleOverride ?? widget.matchByTournament.tournamentName,
-                          style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                          style: AppFontStyle.bodyMedium.copyWith(
+                            color: colors.contentPrimary,
+                            fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                          ),
                         ),
                         if (widget.showTournamentType)
                           Text(
                             widget.matchByTournament.tournamentType,
-                            style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
+                            style: AppFontStyle.captionMedium.copyWith(
+                              color: colors.contentSecondary,
+                              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                            ),
                           ),
                       ],
                     ),
                     Row(
-                      spacing: AppSpacing.sm,
+                      spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
                       children: [
                         if (!_isExpanded)
                           Text(
                             matches.length.toString(),
-                            style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary),
+                            style: AppFontStyle.labelMedium.copyWith(
+                              color: colors.contentSecondary,
+                              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                            ),
                           ),
                         AnimatedBuilder(
                           animation: _rotateAnimation,
                           builder: (context, child) => Transform.rotate(angle: _rotateAnimation.value, child: child),
-                          child: Icon(AppIcons.chevronDownRounded, color: colors.contentMuted),
+                          child: Icon(
+                            AppIcons.chevronDownRounded,
+                            color: colors.contentMuted,
+                            size: isTablet ? AppSpacing.s20.unscaled : null,
+                          ),
                         ),
                       ],
                     ),
@@ -187,6 +204,7 @@ class _MatchItemRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     final (:status, :statusColor) = matchStatus(locale: locale, colors: colors, data: data);
     final hasTournamentRound = data.tournamentRound?.isNotEmpty ?? false;
@@ -194,7 +212,7 @@ class _MatchItemRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.all(AppSpacing.md),
+        padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -207,17 +225,24 @@ class _MatchItemRow extends StatelessWidget {
                       style: AppFontStyle.captionSmall.copyWith(
                         color: statusColor,
                         fontWeight: data.isLive ? FontWeight.w700 : FontWeight.w500,
+                        fontSize: isTablet ? AppSpacing.s12.unscaled : null,
                       ),
                     ),
                   ),
                   if (hasTournamentRound)
-                    Text(data.tournamentRound!, style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+                    Text(
+                      data.tournamentRound!,
+                      style: AppFontStyle.captionSmall.copyWith(
+                        color: colors.contentMuted,
+                        fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                      ),
+                    ),
                 ],
               ),
-            SizedBox(height: AppSpacing.s10),
+            SizedBox(height: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10),
 
             _PlayerScoreRow(player: data.playerA),
-            SizedBox(height: AppSpacing.sm),
+            SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
             _PlayerScoreRow(player: data.playerB),
           ],
         ),
@@ -233,8 +258,10 @@ class _PlayerScoreRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final setScoreWidth = AppSpacing.s20;
-    final gameScoreWidth = AppSpacing.s36;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+    final setScoreWidth = isTablet ? AppSpacing.lg.unscaled : AppSpacing.s20;
+    final gameScoreWidth = isTablet ? AppSpacing.s38.unscaled : AppSpacing.s36;
+    final avatarSize = isTablet ? AppSpacing.s26.unscaled : AppSpacing.lg;
 
     final colors = context.colors;
     final isWinner = player.isWinner;
@@ -250,8 +277,8 @@ class _PlayerScoreRow extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: AppSpacing.lg,
-                height: AppSpacing.lg,
+                width: avatarSize,
+                height: avatarSize,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceElevated),
                 child: ClipOval(
                   child: CachedNetworkImage(
@@ -260,18 +287,22 @@ class _PlayerScoreRow extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: AppSpacing.sm),
+              SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
 
               if (player.isServing)
                 Text(
                   '*',
-                  style: AppFontStyle.scoreNumeric.copyWith(color: colors.primary, fontSize: AppFontSize.xl),
+                  style: AppFontStyle.scoreNumeric.copyWith(
+                    color: colors.primary,
+                    fontSize: isTablet ? AppSpacing.s18.unscaled : AppFontSize.xl,
+                  ),
                 ),
 
               Expanded(
                 child: Text(
                   '${player.name}${player.rank != null ? ' [${player.rank}]' : ''}',
                   style: AppFontStyle.bodyMedium.copyWith(
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
                     color: textColor,
                     decoration: (isWinner == null)
                         ? TextDecoration.none
@@ -296,7 +327,10 @@ class _PlayerScoreRow extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: Text(
                     score.toTieBreakScore(),
-                    style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentMuted),
+                    style: AppFontStyle.scoreNumeric.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
                   ),
                 );
               }),
@@ -308,7 +342,10 @@ class _PlayerScoreRow extends StatelessWidget {
                     alignment: Alignment.centerRight,
                     child: Text(
                       '(${player.currentGameScore})',
-                      style: AppFontStyle.timerNumeric.copyWith(color: colors.primary),
+                      style: AppFontStyle.timerNumeric.copyWith(
+                        color: colors.primary,
+                        fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                      ),
                     ),
                   ),
                 ),

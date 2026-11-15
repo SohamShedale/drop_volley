@@ -28,15 +28,23 @@ final class AppSpacing {
 
   static double get md => 16.w;
 
+  static double get s18 => 18.w;
+
   static double get s20 => 20.w;
 
+  static double get s22 => 22.w;
+
   static double get lg => 24.w;
+
+  static double get s26 => 26.w;
 
   static double get s28 => 28.w;
 
   static double get xl => 32.w;
 
   static double get s36 => 36.w;
+
+  static double get s38 => 38.w;
 
   static double get s40 => 40.w;
 
@@ -48,5 +56,18 @@ final class AppSpacing {
 
   static double get s72 => 72.w;
 
+  static double get s76 => 76.w;
+
   static double get s80 => 80.w;
+
+  static double get s90 => 90.w;
+}
+
+extension SpacingUnscaled on double {
+  /// Unscales a [ScreenUtil] `.w` value so that on tablets it evaluates
+  /// to its base design token (dp) instead of being multiplied by ScreenUtil's width factor.
+  double get unscaled {
+    final scale = ScreenUtil().scaleWidth;
+    return scale > 0 ? this / scale : this;
+  }
 }

@@ -17,6 +17,8 @@ class LiveIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+
     return GestureDetector(
       onTap: () {
         unawaited(HapticFeedback.lightImpact());
@@ -35,21 +37,30 @@ class LiveIndicator extends StatelessWidget {
               ? context.colors.statusLive
               : context.colors.contentMuted;
           return Container(
-            padding: EdgeInsets.symmetric(vertical: AppSpacing.s6, horizontal: AppSpacing.s10),
+            padding: EdgeInsets.symmetric(
+              vertical: isTablet ? AppSpacing.s6.unscaled : AppSpacing.s6,
+              horizontal: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10,
+            ),
             decoration: BoxDecoration(
               border: Border.all(color: color),
               borderRadius: BorderRadius.circular(AppRadius.lg),
             ),
             child: Row(
-              spacing: AppSpacing.xs,
+              spacing: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  width: 6,
-                  height: 6,
+                  width: isTablet ? AppSpacing.s6.unscaled : AppSpacing.s6,
+                  height: isTablet ? AppSpacing.s6.unscaled : AppSpacing.s6,
                   decoration: BoxDecoration(shape: BoxShape.circle, color: color),
                 ),
-                Text(context.locale.live.toUpperCase(), style: AppFontStyle.captionCaps.copyWith(color: color)),
+                Text(
+                  context.locale.live.toUpperCase(),
+                  style: AppFontStyle.captionCaps.copyWith(
+                    color: color,
+                    fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+                  ),
+                ),
               ],
             ),
           );

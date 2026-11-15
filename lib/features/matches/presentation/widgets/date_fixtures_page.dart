@@ -79,6 +79,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
   @override
   Widget build(BuildContext context) {
     final normalizedDate = widget.date.dateOnly;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return AppRefreshIndicator(
       onRefresh: widget.onRefresh,
@@ -102,13 +103,17 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
                         physics: const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
                         slivers: [
                           SliverPadding(
-                            padding: EdgeInsets.symmetric(horizontal: AppSpacing.s20, vertical: AppSpacing.lg),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s20,
+                              vertical: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+                            ),
                             sliver: _buildSliverContent(
                               context: context,
                               state: state,
                               targetDate: normalizedDate,
                               isLiveEnabled: liveState.isLive,
                               followingState: followingState,
+                              isTablet: isTablet,
                             ),
                           ),
                         ],
@@ -130,9 +135,11 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
     required DateTime targetDate,
     required bool isLiveEnabled,
     required FollowingState followingState,
+    required bool isTablet,
   }) {
     final colors = context.colors;
     final locale = context.locale;
+    final gap = isTablet ? AppSpacing.md.unscaled : AppSpacing.xl;
 
     List<MatchByTournamentEntity> filterMatches(List<MatchByTournamentEntity> tournaments) {
       if (!isLiveEnabled) return tournaments;
@@ -156,7 +163,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
     if (state is FixturesLoading && state.loadingDate == targetDate) {
       return SliverList.separated(
         itemCount: 4,
-        separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+        separatorBuilder: (_, _) => SizedBox(height: gap),
         itemBuilder: (_, _) => const MatchAccordionShimmer(),
       );
     }
@@ -167,7 +174,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
       if (dateMatches == null) {
         return SliverList.separated(
           itemCount: 4,
-          separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+          separatorBuilder: (_, _) => SizedBox(height: gap),
           itemBuilder: (_, _) => const MatchAccordionShimmer(),
         );
       }
@@ -184,7 +191,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
       if (!followingState.preferencesLoaded) {
         return SliverList.separated(
           itemCount: tournaments.length,
-          separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+          separatorBuilder: (_, _) => SizedBox(height: gap),
           itemBuilder: (context, index) {
             return MatchAccordion(matchByTournament: tournaments[index], initiallyExpanded: true);
           },
@@ -235,10 +242,22 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
       if (filtered.followedPlayerMatches.isEmpty && filtered.followedTournamentMatches.isEmpty) {
         accordionWidgets.add(
           Column(
-            spacing: AppSpacing.sm,
+            spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
             children: [
-              Text(locale.following, style: AppFontStyle.bodyLargeBold.copyWith(color: colors.contentPrimary)),
-              Text(locale.noMatchesTitle, style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary)),
+              Text(
+                locale.following,
+                style: AppFontStyle.bodyLargeBold.copyWith(
+                  color: colors.contentPrimary,
+                  fontSize: isTablet ? AppSpacing.md.unscaled : null,
+                ),
+              ),
+              Text(
+                locale.noMatchesTitle,
+                style: AppFontStyle.bodyMedium.copyWith(
+                  color: colors.contentPrimary,
+                  fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                ),
+              ),
             ],
           ),
         );
@@ -257,12 +276,23 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
               },
               text: _isOtherMatchesExpanded ? locale.hideAll : locale.showAll,
               backgroundColor: colors.surfaceDefault,
+              padding: isTablet
+                  ? EdgeInsets.symmetric(horizontal: AppSpacing.md.unscaled, vertical: AppSpacing.sm.unscaled)
+                  : null,
               icon: AnimatedRotation(
                 turns: _isOtherMatchesExpanded ? 0.5 : 0,
                 duration: const Duration(milliseconds: 200),
-                child: Icon(AppIcons.chevronUpRounded, color: colors.contentSecondary),
+                child: Icon(
+                  AppIcons.chevronUpRounded,
+                  color: colors.contentSecondary,
+                  size: isTablet ? AppSpacing.s18.unscaled : null,
+                ),
               ),
-              textStyle: AppFontStyle.bodyMedium.copyWith(color: colors.contentSecondary, fontWeight: FontWeight.bold),
+              textStyle: AppFontStyle.bodyMedium.copyWith(
+                color: colors.contentSecondary,
+                fontWeight: FontWeight.bold,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
             ),
           ),
         );
@@ -281,7 +311,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
 
       return SliverList.separated(
         itemCount: accordionWidgets.length,
-        separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+        separatorBuilder: (_, _) => SizedBox(height: gap),
         itemBuilder: (context, index) => accordionWidgets[index],
       );
     }
@@ -292,7 +322,7 @@ class _DateFixturesPageState extends State<DateFixturesPage> {
 
     return SliverList.separated(
       itemCount: 4,
-      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.xl),
+      separatorBuilder: (_, _) => SizedBox(height: gap),
       itemBuilder: (_, _) => const MatchAccordionShimmer(),
     );
   }
