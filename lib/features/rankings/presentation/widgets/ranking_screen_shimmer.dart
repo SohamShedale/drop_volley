@@ -10,9 +10,10 @@ class RankingScreenShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
       child: SingleChildScrollView(
         child: Shimmer.fromColors(
           baseColor: colors.surfaceDefault,
@@ -23,13 +24,16 @@ class RankingScreenShimmer extends StatelessWidget {
             itemCount: 10,
             itemBuilder: (context, index) {
               return Container(
-                margin: EdgeInsets.symmetric(vertical: AppSpacing.s10),
-                padding: EdgeInsets.all(AppSpacing.s12),
+                margin: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.xs.unscaled : AppSpacing.s10),
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+                  vertical: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s12,
+                ),
                 decoration: BoxDecoration(
                   // Use Colors.white inside the Shimmer layout mask.
                   // Shimmer overlays its gradient on top of non-transparent shapes.
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -39,13 +43,25 @@ class RankingScreenShimmer extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         // Rank number placeholder
-                        Container(width: 24, height: 20, color: Colors.white),
-                        SizedBox(width: AppSpacing.s12),
+                        Container(
+                          width: isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg,
+                          height: isTablet ? AppSpacing.s20.unscaled : AppSpacing.s20,
+                          color: Colors.white,
+                        ),
+                        SizedBox(width: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
                         // Flag icon placeholder
-                        Container(width: 24, height: 16, color: Colors.white),
-                        SizedBox(width: AppSpacing.s12),
+                        Container(
+                          width: isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg,
+                          height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                          color: Colors.white,
+                        ),
+                        SizedBox(width: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
                         // Player Name text block placeholder
-                        Container(width: 120, height: 16, color: Colors.white),
+                        Container(
+                          width: isTablet ? AppSpacing.s110.unscaled : AppSpacing.s120,
+                          height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                          color: Colors.white,
+                        ),
                       ],
                     ),
                     // Right Side: Points and Movement Icon placeholders
@@ -53,12 +69,16 @@ class RankingScreenShimmer extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         // Points text placeholder
-                        Container(width: 40, height: 16, color: Colors.white),
-                        SizedBox(width: AppSpacing.s12),
+                        Container(
+                          width: isTablet ? AppSpacing.s40.unscaled : AppSpacing.s40,
+                          height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                          color: Colors.white,
+                        ),
+                        SizedBox(width: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
                         // Movement Circle placeholder
                         Container(
-                          width: 28,
-                          height: 28,
+                          width: isTablet ? AppSpacing.s28.unscaled : AppSpacing.s28,
+                          height: isTablet ? AppSpacing.s28.unscaled : AppSpacing.s28,
                           decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
                         ),
                       ],

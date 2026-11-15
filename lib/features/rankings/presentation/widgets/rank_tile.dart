@@ -19,12 +19,15 @@ class RankTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+
+    final iconSize = isTablet ? AppSpacing.md.unscaled : AppSpacing.md;
 
     final movementIcon = (rank.movement == RankMovement.up)
-        ? Icon(AppIcons.arrowUpward, color: colors.primary, size: AppSpacing.md)
+        ? Icon(AppIcons.arrowUpward, color: colors.primary, size: iconSize)
         : (rank.movement == RankMovement.down)
-        ? Icon(AppIcons.arrowDownWard, color: colors.statusError, size: AppSpacing.md)
-        : Icon(AppIcons.remove, color: colors.contentMuted, size: AppSpacing.md);
+        ? Icon(AppIcons.arrowDownWard, color: colors.statusError, size: iconSize)
+        : Icon(AppIcons.remove, color: colors.contentMuted, size: iconSize);
 
     return RepaintBoundary(
       child: GestureDetector(
@@ -32,23 +35,29 @@ class RankTile extends StatelessWidget {
           unawaited(PlayerProfileSheet.show(context: context, playerId: rank.playerId));
         },
         child: Container(
-          margin: EdgeInsets.symmetric(vertical: AppSpacing.s10),
-          padding: EdgeInsets.all(AppSpacing.s12),
+          margin: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.xs.unscaled : AppSpacing.s10),
+          padding: EdgeInsets.symmetric(
+            horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+            vertical: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s12,
+          ),
           decoration: BoxDecoration(
             color: colors.surfaceDefault,
-            border: Border.all(color: colors.borderSubtle, width: 2),
-            borderRadius: BorderRadius.circular(AppRadius.md),
+            border: Border.all(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
+            borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Expanded(
                 child: Row(
-                  spacing: AppSpacing.s12,
+                  spacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
                   children: [
                     Text(
                       rank.playerRank.toString(),
-                      style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentMuted),
+                      style: AppFontStyle.scoreNumeric.copyWith(
+                        color: colors.contentMuted,
+                        fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                      ),
                     ),
                     DynamicCountryFlag(countryName: rank.country),
                     Expanded(
@@ -56,16 +65,25 @@ class RankTile extends StatelessWidget {
                         rank.playerName,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
-                        style: AppFontStyle.bodySmall.copyWith(color: colors.contentPrimary),
+                        style: AppFontStyle.bodySmall.copyWith(
+                          color: colors.contentPrimary,
+                          fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
               Row(
-                spacing: AppSpacing.s12,
+                spacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
                 children: [
-                  Text(rank.points, style: AppFontStyle.bodySmall.copyWith(color: colors.contentPrimary)),
+                  Text(
+                    rank.points,
+                    style: AppFontStyle.bodySmall.copyWith(
+                      color: colors.contentPrimary,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
+                  ),
                   DecoratedBox(
                     decoration: BoxDecoration(color: colors.surfaceElevated, shape: BoxShape.circle),
                     child: movementIcon,

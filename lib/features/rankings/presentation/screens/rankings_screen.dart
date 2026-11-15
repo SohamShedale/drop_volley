@@ -66,10 +66,17 @@ class _RankingsScreenState extends State<RankingsScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(locale.rankings, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+        title: Text(
+          locale.rankings,
+          style: AppFontStyle.bodyLarge.copyWith(
+            color: colors.contentPrimary,
+            fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+          ),
+        ),
       ),
       body: SafeArea(
         child: PopScope(
@@ -81,9 +88,12 @@ class _RankingsScreenState extends State<RankingsScreen> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.lg),
+                padding: EdgeInsets.symmetric(
+                  vertical: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+                  horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+                ),
                 child: Column(
-                  spacing: AppSpacing.md,
+                  spacing: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
                   children: [
                     AppSearchField(
                       controller: _textEditingController,
@@ -144,10 +154,12 @@ class _RankingsScreenState extends State<RankingsScreen> {
                             controller: _scrollController,
                             interactive: true,
                             child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+                              ),
                               child: ListView.builder(
                                 controller: _scrollController,
-                                itemExtent: AppSpacing.s72,
+                                itemExtent: isTablet ? AppSpacing.s72.unscaled : AppSpacing.s72,
                                 physics: const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
                                 itemCount: rankings.length,
                                 itemBuilder: (context, index) {

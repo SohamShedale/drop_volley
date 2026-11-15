@@ -11,14 +11,25 @@ class SettingsMenuContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: AppSpacing.s10, horizontal: AppSpacing.s12),
-      decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.md)),
+      padding: EdgeInsets.symmetric(
+        vertical: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10,
+        horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceDefault,
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+      ),
       child: Material(
         color: context.colors.surfaceDefault,
-        child: Column(spacing: AppSpacing.xs, crossAxisAlignment: CrossAxisAlignment.start, children: children),
+        child: Column(
+          spacing: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: children,
+        ),
       ),
     );
   }

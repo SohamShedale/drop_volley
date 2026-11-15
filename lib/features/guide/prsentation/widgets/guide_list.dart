@@ -26,17 +26,18 @@ class GuideList extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     final selectedCategory = guideState.selectedCategory;
     final questions = guideState.filteredQuestions;
 
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.sm),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              spacing: AppSpacing.sm,
+              spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
               children: [
                 GuideFiltersWidget(
                   label: locale.all,
@@ -60,7 +61,11 @@ class GuideList extends StatelessWidget {
         ),
         Expanded(
           child: Padding(
-            padding: EdgeInsets.only(left: AppSpacing.s12, right: AppSpacing.s12, top: AppSpacing.s12),
+            padding: EdgeInsets.only(
+              left: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+              right: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+              top: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+            ),
             child: ListView.builder(
               itemCount: questions.length,
               itemBuilder: (context, index) {
@@ -69,57 +74,80 @@ class GuideList extends StatelessWidget {
 
                 final videoId = videoUrl.isNotEmpty ? getYoutubeVideoId(videoUrl) : null;
 
-                final thumbnailUrl = videoId != null ? AppConstants.youtubeVideoThumbnail(videoId) : null;
+                final thumbnailUrl = videoId != null
+                    ? AppConstants.youtubeVideoThumbnail(videoId, isTablet: isTablet)
+                    : null;
 
                 return Container(
-                  margin: EdgeInsets.only(bottom: AppSpacing.md),
+                  margin: EdgeInsets.only(bottom: isTablet ? AppSpacing.s12.unscaled : AppSpacing.md),
                   decoration: BoxDecoration(
                     color: colors.surfaceDefault,
-                    border: Border.all(color: colors.borderSubtle),
-                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
+                    borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
                   ),
                   child: Theme(
                     data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
                     child: ExpansionTile(
-                      tilePadding: EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.xs),
-                      childrenPadding: EdgeInsets.fromLTRB(AppSpacing.s12, 0, AppSpacing.s12, AppSpacing.s12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
-                      collapsedShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+                      tilePadding: EdgeInsets.symmetric(
+                        horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+                        vertical: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
+                      ),
+                      childrenPadding: EdgeInsets.fromLTRB(
+                        isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+                        0,
+                        isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+                        isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                      ),
+                      collapsedShape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                      ),
                       iconColor: colors.primary,
                       collapsedIconColor: colors.contentMuted,
                       title: Text(
                         question.question,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                        style: AppFontStyle.bodyMedium.copyWith(
+                          color: colors.contentPrimary,
+                          fontSize: isTablet ? AppSpacing.md.unscaled : null,
+                        ),
                       ),
                       children: [
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
                             question.explanation,
-                            style: AppFontStyle.captionLarge.copyWith(color: colors.contentSecondary),
+                            style: AppFontStyle.captionLarge.copyWith(
+                              color: colors.contentSecondary,
+                              fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                            ),
                             textAlign: TextAlign.justify,
                           ),
                         ),
 
-                        SizedBox(height: AppSpacing.md),
+                        SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
 
                         Container(
                           width: double.infinity,
-                          padding: EdgeInsets.all(AppSpacing.s12),
+                          padding: EdgeInsets.all(isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
                           decoration: BoxDecoration(
                             color: colors.background,
-                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                            borderRadius: BorderRadius.circular(isTablet ? AppSpacing.xs.unscaled : AppRadius.sm),
                           ),
                           child: Text(
                             '${locale.example}: ${question.example}',
-                            style: AppFontStyle.captionLarge.copyWith(color: colors.contentMuted),
+                            style: AppFontStyle.captionLarge.copyWith(
+                              color: colors.contentMuted,
+                              fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                            ),
                           ),
                         ),
 
                         if (thumbnailUrl != null) ...[
-                          SizedBox(height: AppSpacing.md),
+                          SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
 
                           VideoWidget(
                             thumbnailUrl: thumbnailUrl,

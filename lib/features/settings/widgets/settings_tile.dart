@@ -28,6 +28,7 @@ class SettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -38,32 +39,49 @@ class SettingsTile extends StatelessWidget {
               onTap.call();
             },
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.s14),
+        padding: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s14),
         child: Row(
           children: [
-            Icon(icon, color: listTileContentColor ?? colors.contentMuted),
-            SizedBox(width: AppSpacing.s12),
+            Icon(
+              icon,
+              color: listTileContentColor ?? colors.contentMuted,
+              size: isTablet ? AppSpacing.lg.unscaled : null,
+            ),
+            SizedBox(width: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
             Expanded(
               child: Text(
                 title,
-                style: AppFontStyle.bodyRegular.copyWith(color: listTileContentColor ?? colors.contentPrimary),
+                style: AppFontStyle.bodyRegular.copyWith(
+                  color: listTileContentColor ?? colors.contentPrimary,
+                  fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                ),
               ),
             ),
             if (isLoading)
               SizedBox(
-                width: AppSpacing.md,
-                height: AppSpacing.md,
+                width: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
                 child: CircularProgressIndicator(
-                  strokeWidth: 2,
+                  strokeWidth: AppSpacing.xxs.unscaled,
                   valueColor: AlwaysStoppedAnimation<Color>(listTileContentColor ?? colors.primary),
                 ),
               )
             else ...[
               if (value != null) ...[
-                Text(value!, style: AppFontStyle.bodySmall.copyWith(color: colors.contentMuted)),
-                SizedBox(width: AppSpacing.sm),
+                Text(
+                  value!,
+                  style: AppFontStyle.bodySmall.copyWith(
+                    color: colors.contentMuted,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
+                ),
+                SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
               ],
-              Icon(AppIcons.chevronRightRounded, color: listTileContentColor ?? colors.contentMuted),
+              Icon(
+                AppIcons.chevronRightRounded,
+                color: listTileContentColor ?? colors.contentMuted,
+                size: isTablet ? AppSpacing.lg.unscaled : null,
+              ),
             ],
           ],
         ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:drop_volley/app/localization/app_locale.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/settings/settings_cubit.dart';
@@ -16,10 +17,18 @@ class LanguageScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = context.locale;
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: Text(locale.language, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+        title: Text(
+          locale.language,
+          style: AppFontStyle.bodyLarge.copyWith(
+            color: colors.contentPrimary,
+            fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+          ),
+        ),
       ),
       body: SafeArea(
         child: BlocBuilder<SettingsCubit, SettingsState>(
@@ -33,6 +42,10 @@ class LanguageScreen extends StatelessWidget {
               },
               groupValue: state.locale.languageCode,
               child: ListView.builder(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? AppSpacing.md.unscaled : 0,
+                  vertical: isTablet ? AppSpacing.sm.unscaled : 0,
+                ),
                 itemCount: AppLocale.supportedLanguages.length,
                 itemBuilder: (context, index) {
                   final language = AppLocale.supportedLanguages[index];
@@ -41,13 +54,22 @@ class LanguageScreen extends StatelessWidget {
                     value: language.code,
                     activeColor: colors.primary,
                     controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: isTablet
+                        ? EdgeInsets.symmetric(horizontal: AppSpacing.md.unscaled, vertical: AppSpacing.xs.unscaled)
+                        : null,
                     title: Text(
                       language.nativeName,
-                      style: AppFontStyle.bodyRegular.copyWith(color: colors.contentPrimary),
+                      style: AppFontStyle.bodyRegular.copyWith(
+                        color: colors.contentPrimary,
+                        fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                      ),
                     ),
                     subtitle: Text(
                       '(${language.name})',
-                      style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),
+                      style: AppFontStyle.captionMedium.copyWith(
+                        color: colors.contentMuted,
+                        fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                      ),
                     ),
                   );
                 },

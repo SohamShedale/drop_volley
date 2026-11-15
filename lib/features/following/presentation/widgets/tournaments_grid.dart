@@ -33,6 +33,7 @@ class TournamentsGrid extends StatelessWidget {
     final colors = context.colors;
     final locale = context.locale;
     final followingBloc = context.read<FollowingBloc>();
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     if (tours.isEmpty) {
       return Expanded(
@@ -49,10 +50,10 @@ class TournamentsGrid extends StatelessWidget {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          childAspectRatio: 0.82,
-          crossAxisSpacing: AppSpacing.s12,
-          mainAxisSpacing: AppSpacing.s12,
+          crossAxisCount: isTablet ? 4 : 2,
+          childAspectRatio: isTablet ? 0.82 : 0.82,
+          crossAxisSpacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
+          mainAxisSpacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
         ),
         itemCount: tours.length,
         itemBuilder: (context, index) {
@@ -65,31 +66,43 @@ class TournamentsGrid extends StatelessWidget {
 
           return RepaintBoundary(
             child: Container(
-              padding: EdgeInsets.all(AppSpacing.s12),
+              padding: EdgeInsets.all(isTablet ? AppSpacing.s10.unscaled : AppSpacing.s12),
               decoration: BoxDecoration(
                 color: colors.surfaceDefault,
-                border: Border.all(color: colors.borderSubtle, width: 2),
-                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
+                borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
               ),
               child: Column(
                 children: [
                   TourImage(tourId: tourId.toString(), imagePath: imagePath, imageUrl: imageUrl),
-                  SizedBox(height: AppSpacing.s12),
+                  SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.s12),
 
                   Text(
                     tour.tournamentName,
-                    style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                    style: AppFontStyle.bodyMedium.copyWith(
+                      color: colors.contentPrimary,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: AppSpacing.xs),
+                  SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
 
-                  Text(tour.eventType, style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted)),
-                  SizedBox(height: AppSpacing.xs),
+                  Text(
+                    tour.eventType,
+                    style: AppFontStyle.captionMedium.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                    ),
+                  ),
+                  SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
 
                   if (tour.tournamentSurface.isNotEmpty)
                     Text(
                       '${locale.surface} - ${tour.tournamentSurface}',
-                      style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),
+                      style: AppFontStyle.captionMedium.copyWith(
+                        color: colors.contentMuted,
+                        fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                      ),
                     ),
                   const Spacer(),
 
@@ -105,8 +118,10 @@ class TournamentsGrid extends StatelessWidget {
                       },
                       text: isFollowing ? locale.following : locale.follow,
                       backgroundColor: isFollowing ? colors.surfaceElevated : colors.primary,
+                      padding: isTablet ? EdgeInsets.symmetric(vertical: AppSpacing.sm.unscaled) : null,
                       textStyle: AppFontStyle.labelSmall.copyWith(
                         color: isFollowing ? colors.contentSecondary : colors.onPrimary,
+                        fontSize: isTablet ? AppSpacing.s12.unscaled : null,
                       ),
                     ),
                   ),

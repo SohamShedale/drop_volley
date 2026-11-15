@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/di/injection.dart';
 import 'package:drop_volley/core/errors/failure.dart';
 import 'package:drop_volley/core/extensions/failure_locale_extension.dart';
@@ -25,6 +26,7 @@ class AccountSettings extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
@@ -51,7 +53,13 @@ class AccountSettings extends StatelessWidget {
 
         return SettingsMenuContainer(
           children: [
-            Text(locale.account.toUpperCase(), style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+            Text(
+              locale.account.toUpperCase(),
+              style: AppFontStyle.captionSmall.copyWith(
+                color: colors.contentMuted,
+                fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+              ),
+            ),
 
             SettingsTile(
               icon: AppIcons.logout,

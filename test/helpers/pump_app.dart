@@ -9,9 +9,10 @@ extension PumpApp on Widget {
     Locale locale = const Locale('en'),
     ThemeMode themeMode = ThemeMode.light,
     EdgeInsets padding = EdgeInsets.zero,
+    Size size = const Size(393, 852),
   }) {
     return MediaQuery(
-      data: MediaQueryData(size: const Size(393, 852), padding: padding),
+      data: MediaQueryData(size: size, padding: padding),
       child: ScreenUtilInit(
         designSize: const Size(393, 852),
         minTextAdapt: true,

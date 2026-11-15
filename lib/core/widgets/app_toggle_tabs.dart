@@ -25,15 +25,17 @@ class AppToggleTabs<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final selectedIndex = items.indexOf(value);
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     // Scale width automatically based on item count if not explicitly provided
-    final containerHeight = height ?? AppSpacing.s40;
-    final containerWidth = width ?? (AppSpacing.s80 * items.length);
+    final containerHeight = height ?? (isTablet ? AppSpacing.s40.unscaled : AppSpacing.s40);
+    final defaultItemWidth = isTablet ? AppSpacing.s90.unscaled : AppSpacing.s80;
+    final containerWidth = width ?? (defaultItemWidth * items.length);
 
     return Container(
       width: containerWidth,
       height: containerHeight,
-      padding: EdgeInsets.all(AppSpacing.xs),
+      padding: EdgeInsets.all(isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
       decoration: ShapeDecoration(
         color: colors.surfaceDefault,
         shape: StadiumBorder(side: BorderSide(color: colors.borderSubtle)),
@@ -70,6 +72,7 @@ class AppToggleTabs<T> extends StatelessWidget {
                           style: AppFontStyle.labelLarge.copyWith(
                             color: isSelected ? colors.onPrimary : colors.contentMuted,
                             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                            fontSize: isTablet ? AppSpacing.s14.unscaled : null,
                           ),
                           child: Text(labelBuilder(item)),
                         ),

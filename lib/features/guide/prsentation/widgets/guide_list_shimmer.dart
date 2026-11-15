@@ -12,22 +12,26 @@ class GuideListShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Padding(
-      padding: EdgeInsets.only(left: AppSpacing.s12, right: AppSpacing.s12),
+      padding: EdgeInsets.only(
+        left: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+        right: isTablet ? AppSpacing.md.unscaled : AppSpacing.s12,
+      ),
       child: ListView.builder(
         itemCount: itemCount,
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           return Container(
-            margin: EdgeInsets.only(bottom: AppSpacing.md),
+            margin: EdgeInsets.only(bottom: isTablet ? AppSpacing.s12.unscaled : AppSpacing.md),
             decoration: BoxDecoration(
               color: colors.surfaceDefault,
-              border: Border.all(color: colors.borderSubtle),
-              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
+              borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
             ),
             child: Padding(
-              padding: EdgeInsets.all(AppSpacing.s12),
+              padding: EdgeInsets.all(isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
               child: Shimmer.fromColors(
                 baseColor: colors.borderSubtle,
                 highlightColor: colors.surfaceDefault,
@@ -38,14 +42,22 @@ class GuideListShimmer extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _ShimmerLine(width: double.infinity),
-                          SizedBox(height: AppSpacing.sm),
-                          if (index % 3 == 0) _ShimmerLine(width: 180),
+                          _ShimmerLine(width: double.infinity, isTablet: isTablet),
+                          SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
+                          if (index % 3 == 0)
+                            _ShimmerLine(
+                              width: isTablet ? AppSpacing.s150.unscaled : AppSpacing.s150,
+                              isTablet: isTablet,
+                            ),
                         ],
                       ),
                     ),
-                    SizedBox(width: AppSpacing.md),
-                    Icon(Icons.keyboard_arrow_down_rounded, size: 24, color: colors.contentMuted),
+                    SizedBox(width: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
+                    Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg,
+                      color: colors.contentMuted,
+                    ),
                   ],
                 ),
               ),
@@ -58,16 +70,20 @@ class GuideListShimmer extends StatelessWidget {
 }
 
 class _ShimmerLine extends StatelessWidget {
-  const _ShimmerLine({required this.width});
+  const _ShimmerLine({required this.width, required this.isTablet});
 
   final double width;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: width,
-      height: 14,
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(AppRadius.sm)),
+      height: isTablet ? AppSpacing.s14.unscaled : AppSpacing.s14,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.xs.unscaled : AppRadius.sm),
+      ),
     );
   }
 }

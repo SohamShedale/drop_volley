@@ -84,47 +84,72 @@ final class DeleteAccountFlowHelper {
   static Future<AuthProviderType?> showProviderSelectionSheet(BuildContext context, List<AuthProviderType> providers) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return showModalBottomSheet<AuthProviderType>(
       context: context,
       backgroundColor: colors.background,
       showDragHandle: true,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg))),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg)),
+      ),
       builder: (sheetContext) {
         return SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+            padding: EdgeInsets.symmetric(
+              horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+              vertical: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(locale.selectProviderTitle, style: AppFontStyle.heading2.copyWith(color: colors.contentPrimary)),
-                SizedBox(height: AppSpacing.xs),
+                Text(
+                  locale.selectProviderTitle,
+                  style: AppFontStyle.heading2.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+                  ),
+                ),
+                SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
                 Text(
                   locale.selectProviderSubtitle,
-                  style: AppFontStyle.bodyRegular.copyWith(color: colors.contentSecondary),
+                  style: AppFontStyle.bodyRegular.copyWith(
+                    color: colors.contentSecondary,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
                 ),
-                SizedBox(height: AppSpacing.lg),
+                SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
                 ...providers.map((provider) {
                   return Padding(
-                    padding: EdgeInsets.only(bottom: AppSpacing.sm),
+                    padding: EdgeInsets.only(bottom: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                     child: ListTile(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                        side: BorderSide(color: colors.borderSubtle),
+                        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                        side: BorderSide(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
                       ),
                       tileColor: colors.surfaceDefault,
-                      leading: _buildProviderIcon(provider, colors),
+                      contentPadding: isTablet
+                          ? EdgeInsets.symmetric(horizontal: AppSpacing.md.unscaled, vertical: AppSpacing.xs.unscaled)
+                          : null,
+                      leading: _buildProviderIcon(provider, colors, isTablet),
                       title: Text(
                         provider.displayName,
-                        style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                        style: AppFontStyle.bodyMedium.copyWith(
+                          color: colors.contentPrimary,
+                          fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                        ),
                       ),
-                      trailing: Icon(AppIcons.chevronRightRounded, color: colors.contentMuted),
+                      trailing: Icon(
+                        AppIcons.chevronRightRounded,
+                        color: colors.contentMuted,
+                        size: isTablet ? AppSpacing.lg.unscaled : null,
+                      ),
                       onTap: () => Navigator.of(sheetContext).pop(provider),
                     ),
                   );
                 }),
-                SizedBox(height: AppSpacing.md),
+                SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
               ],
             ),
           ),
@@ -133,21 +158,23 @@ final class DeleteAccountFlowHelper {
     );
   }
 
-  static Widget _buildProviderIcon(AuthProviderType provider, AppColors colors) {
+  static Widget _buildProviderIcon(AuthProviderType provider, AppColors colors, [bool isTablet = false]) {
+    final iconSize = isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg;
+
     switch (provider) {
       case AuthProviderType.google:
-        return SvgPicture.asset(AppAssets.googleIcon, width: AppSpacing.lg, height: AppSpacing.lg);
+        return SvgPicture.asset(AppAssets.googleIcon, width: iconSize, height: iconSize);
       case AuthProviderType.apple:
         return SvgPicture.asset(
           AppAssets.appleIcon,
-          width: AppSpacing.lg,
-          height: AppSpacing.lg,
+          width: iconSize,
+          height: iconSize,
           colorFilter: ColorFilter.mode(colors.contentPrimary, BlendMode.srcIn),
         );
       case AuthProviderType.facebook:
-        return SvgPicture.asset(AppAssets.facebookIcon, width: AppSpacing.lg, height: AppSpacing.lg);
+        return SvgPicture.asset(AppAssets.facebookIcon, width: iconSize, height: iconSize);
       case AuthProviderType.email:
-        return Icon(AppIcons.emailOutline, color: colors.contentPrimary, size: AppSpacing.lg);
+        return Icon(AppIcons.emailOutline, color: colors.contentPrimary, size: iconSize);
     }
   }
 
@@ -202,13 +229,14 @@ class _PasswordVerificationSheetState extends State<_PasswordVerificationSheet> 
     final colors = context.colors;
     final locale = context.locale;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return SingleChildScrollView(
       padding: EdgeInsets.only(
-        left: AppSpacing.lg,
-        right: AppSpacing.lg,
-        top: AppSpacing.sm,
-        bottom: bottomInset + AppSpacing.xl,
+        left: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+        right: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+        top: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+        bottom: bottomInset + (isTablet ? AppSpacing.lg.unscaled : AppSpacing.xl),
       ),
       child: Form(
         key: _formKey,
@@ -216,31 +244,54 @@ class _PasswordVerificationSheetState extends State<_PasswordVerificationSheet> 
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(locale.verifyIdentityTitle, style: AppFontStyle.heading2.copyWith(color: colors.contentPrimary)),
-            SizedBox(height: AppSpacing.xs),
+            Text(
+              locale.verifyIdentityTitle,
+              style: AppFontStyle.heading2.copyWith(
+                color: colors.contentPrimary,
+                fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+              ),
+            ),
+            SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
             Text(
               locale.verifyPasswordSubtitle,
-              style: AppFontStyle.bodyRegular.copyWith(color: colors.contentSecondary),
+              style: AppFontStyle.bodyRegular.copyWith(
+                color: colors.contentSecondary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
             ),
-            SizedBox(height: AppSpacing.lg),
+            SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
             TextFormField(
               controller: _passwordController,
               obscureText: _obscurePassword,
               autofocus: true,
               textInputAction: TextInputAction.done,
-              style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+              style: AppFontStyle.bodyMedium.copyWith(
+                color: colors.contentPrimary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
               cursorColor: colors.primary,
               onFieldSubmitted: (_) => _submit(),
               decoration: InputDecoration(
                 labelText: locale.password,
-                labelStyle: AppFontStyle.bodyMedium.copyWith(color: colors.contentMuted),
+                labelStyle: AppFontStyle.bodyMedium.copyWith(
+                  color: colors.contentMuted,
+                  fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                ),
+                contentPadding: isTablet
+                    ? EdgeInsets.symmetric(horizontal: AppSpacing.md.unscaled, vertical: AppSpacing.s12.unscaled)
+                    : null,
                 filled: true,
                 fillColor: colors.surfaceDefault,
-                prefixIcon: Icon(Icons.lock_outline, color: colors.contentMuted),
+                prefixIcon: Icon(
+                  Icons.lock_outline,
+                  color: colors.contentMuted,
+                  size: isTablet ? AppSpacing.s20.unscaled : null,
+                ),
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                     color: colors.contentMuted,
+                    size: isTablet ? AppSpacing.s20.unscaled : null,
                   ),
                   onPressed: () {
                     setState(() {
@@ -249,24 +300,24 @@ class _PasswordVerificationSheetState extends State<_PasswordVerificationSheet> 
                   },
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  borderSide: BorderSide(color: colors.borderSubtle),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                  borderSide: BorderSide(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  borderSide: BorderSide(color: colors.borderSubtle),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                  borderSide: BorderSide(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  borderSide: BorderSide(color: colors.primary, width: 2),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                  borderSide: BorderSide(color: colors.primary, width: AppSpacing.xxs.unscaled),
                 ),
                 errorBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  borderSide: BorderSide(color: colors.statusError),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                  borderSide: BorderSide(color: colors.statusError, width: AppSpacing.xxs.unscaled),
                 ),
                 focusedErrorBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  borderSide: BorderSide(color: colors.statusError, width: 2),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+                  borderSide: BorderSide(color: colors.statusError, width: AppSpacing.xxs.unscaled),
                 ),
               ),
               validator: (value) {
@@ -276,23 +327,31 @@ class _PasswordVerificationSheetState extends State<_PasswordVerificationSheet> 
                 return null;
               },
             ),
-            SizedBox(height: AppSpacing.lg),
+            SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
             Row(
               children: [
                 Expanded(
                   child: AppButton(
                     onTap: () => Navigator.of(context).pop(),
                     text: locale.cancel,
-                    textStyle: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                    padding: isTablet ? EdgeInsets.symmetric(vertical: AppSpacing.sm.unscaled) : null,
+                    textStyle: AppFontStyle.bodyMedium.copyWith(
+                      color: colors.contentPrimary,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
                     backgroundColor: colors.surfaceElevated,
                   ),
                 ),
-                SizedBox(width: AppSpacing.md),
+                SizedBox(width: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
                 Expanded(
                   child: AppButton(
                     onTap: _submit,
                     text: locale.delete,
-                    textStyle: AppFontStyle.labelLarge.copyWith(color: colors.onPrimary),
+                    padding: isTablet ? EdgeInsets.symmetric(vertical: AppSpacing.sm.unscaled) : null,
+                    textStyle: AppFontStyle.labelLarge.copyWith(
+                      color: colors.onPrimary,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
                     backgroundColor: colors.statusError,
                   ),
                 ),

@@ -14,6 +14,7 @@ class NotFound extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -22,22 +23,35 @@ class NotFound extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
               child: Center(
                 child: Column(
-                  spacing: AppSpacing.sm,
+                  spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Container(
-                      padding: EdgeInsets.all(AppSpacing.s12),
+                      padding: EdgeInsets.all(isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12),
                       decoration: BoxDecoration(color: colors.surfaceElevated, shape: BoxShape.circle),
-                      child: Icon(iconData, color: iconColor ?? colors.primary),
+                      child: Icon(
+                        iconData,
+                        color: iconColor ?? colors.primary,
+                        size: isTablet ? AppSpacing.xxl.unscaled : null,
+                      ),
                     ),
-                    Text(title, style: AppFontStyle.heading3.copyWith(color: colors.contentPrimary)),
+                    Text(
+                      title,
+                      style: AppFontStyle.heading3.copyWith(
+                        color: colors.contentPrimary,
+                        fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+                      ),
+                    ),
                     if (message != null)
                       Text(
                         message!,
-                        style: AppFontStyle.bodySmall.copyWith(color: colors.contentSecondary),
+                        style: AppFontStyle.bodySmall.copyWith(
+                          color: colors.contentSecondary,
+                          fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                   ],

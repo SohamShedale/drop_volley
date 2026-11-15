@@ -9,27 +9,35 @@ import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:flutter/material.dart';
 
 class AppSnackbar implements SnackbarService {
-  const AppSnackbar();
+  const AppSnackbar({this.duration = const Duration(seconds: 5)});
+
+  final Duration duration;
 
   static OverlayEntry? _currentEntry;
 
   @override
   Future<void> showSuccess(BuildContext context, String message) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     return _show(
       context: context,
       message: message,
       backgroundColor: context.colors.surfaceDefault,
-      icon: Icon(AppIcons.task, color: context.colors.primary),
+      icon: Icon(AppIcons.task, color: context.colors.primary, size: isTablet ? AppSpacing.lg.unscaled : null),
     );
   }
 
   @override
   Future<void> showError(BuildContext context, String message) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     return _show(
       context: context,
       message: message,
       backgroundColor: context.colors.surfaceDefault,
-      icon: Icon(AppIcons.errorOutline, color: context.colors.statusError),
+      icon: Icon(
+        AppIcons.errorOutline,
+        color: context.colors.statusError,
+        size: isTablet ? AppSpacing.lg.unscaled : null,
+      ),
     );
   }
 
@@ -52,6 +60,7 @@ class AppSnackbar implements SnackbarService {
         message: message,
         icon: icon,
         backgroundColor: backgroundColor,
+        duration: duration,
         onVisible: () {
           if (!visibleCompleter.isCompleted) {
             visibleCompleter.complete();
@@ -79,6 +88,7 @@ class _TopSnackbar extends StatefulWidget {
   final VoidCallback onVisible;
   final VoidCallback onDismissed;
   final Icon icon;
+  final Duration duration;
 
   const _TopSnackbar({
     required this.message,
@@ -86,6 +96,7 @@ class _TopSnackbar extends StatefulWidget {
     required this.onVisible,
     required this.onDismissed,
     required this.icon,
+    this.duration = const Duration(seconds: 5),
   });
 
   @override
@@ -105,7 +116,7 @@ class __TopSnackbarState extends State<_TopSnackbar> {
         widget.onVisible();
       }
     });
-    _dismissTimer = Timer(const Duration(seconds: 3), () async {
+    _dismissTimer = Timer(widget.duration, () async {
       if (!mounted) return;
       setState(() => _isVisible = false);
       await Future<void>.delayed(const Duration(milliseconds: 250));
@@ -124,43 +135,65 @@ class __TopSnackbarState extends State<_TopSnackbar> {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
+    final isTablet = mediaQuery.size.shortestSide >= 600;
 
-    return Positioned(
-      top: mediaQuery.padding.top + AppSpacing.sm,
-      left: AppSpacing.md,
-      right: AppSpacing.md,
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        child: AnimatedSlide(
-          offset: _isVisible ? Offset.zero : const Offset(0, -0.35),
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOutCubic,
-          child: AnimatedOpacity(
-            opacity: _isVisible ? 1 : 0,
-            duration: const Duration(milliseconds: 220),
-            child: Material(
-              color: widget.backgroundColor,
-              elevation: 8,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.s14),
-                child: Row(
-                  spacing: AppSpacing.s12,
-                  children: [
-                    widget.icon,
-                    Expanded(
-                      child: Text(
-                        widget.message,
-                        style: AppFontStyle.bodySmall.copyWith(color: context.colors.contentPrimary),
-                      ),
-                    ),
-                  ],
+    final snackbarContent = Material(
+      color: widget.backgroundColor,
+      elevation: 8,
+      borderRadius: isTablet ? null : BorderRadius.circular(AppRadius.md),
+      shape: isTablet
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppSpacing.sm.unscaled),
+              side: BorderSide(color: context.colors.borderSubtle, width: AppSpacing.xxs.unscaled),
+            )
+          : null,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+          vertical: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s14,
+        ),
+        child: Row(
+          spacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
+          children: [
+            widget.icon,
+            Expanded(
+              child: Text(
+                widget.message,
+                style: AppFontStyle.bodySmall.copyWith(
+                  color: context.colors.contentPrimary,
+                  fontSize: isTablet ? AppSpacing.s14.unscaled : null,
                 ),
               ),
             ),
-          ),
+          ],
         ),
+      ),
+    );
+
+    final animatedSnackbar = AnimatedSlide(
+      offset: _isVisible ? Offset.zero : const Offset(0, -0.35),
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutCubic,
+      child: AnimatedOpacity(
+        opacity: _isVisible ? 1 : 0,
+        duration: const Duration(milliseconds: 220),
+        child: isTablet
+            ? ConstrainedBox(
+                constraints: BoxConstraints(minWidth: AppSpacing.s280.unscaled, maxWidth: AppSpacing.s420.unscaled),
+                child: snackbarContent,
+              )
+            : snackbarContent,
+      ),
+    );
+
+    return Positioned(
+      top: mediaQuery.padding.top + (isTablet ? AppSpacing.md.unscaled : AppSpacing.sm),
+      left: isTablet ? 0 : AppSpacing.md,
+      right: isTablet ? 0 : AppSpacing.md,
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: isTablet ? Align(alignment: Alignment.topCenter, child: animatedSnackbar) : animatedSnackbar,
       ),
     );
   }

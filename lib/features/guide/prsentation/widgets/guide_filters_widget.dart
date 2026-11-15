@@ -17,6 +17,7 @@ class GuideFiltersWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     final textColor = isApplied ? colors.primary : colors.contentMuted;
     final borderColor = isApplied ? colors.primary : colors.background;
 
@@ -28,13 +29,22 @@ class GuideFiltersWidget extends StatelessWidget {
           onTap();
         },
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.sm),
+          padding: EdgeInsets.symmetric(
+            horizontal: isTablet ? AppSpacing.s14.unscaled : AppSpacing.s12,
+            vertical: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+          ),
           decoration: BoxDecoration(
             color: colors.surfaceDefault,
-            border: Border.all(color: borderColor),
-            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: borderColor, width: AppSpacing.xxs.unscaled),
+            borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
           ),
-          child: Text(label, style: AppFontStyle.captionMedium.copyWith(color: textColor)),
+          child: Text(
+            label,
+            style: AppFontStyle.captionMedium.copyWith(
+              color: textColor,
+              fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+            ),
+          ),
         ),
       ),
     );

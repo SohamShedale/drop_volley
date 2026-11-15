@@ -64,6 +64,7 @@ class _TourImageState extends State<TourImage> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     Widget child;
 
@@ -74,35 +75,39 @@ class _TourImageState extends State<TourImage> {
         height: double.infinity,
         fit: BoxFit.cover,
         placeholder: (_, _) => _loading(colors),
-        errorWidget: (_, _, _) => _placeholder(colors),
+        errorWidget: (_, _, _) => _placeholder(colors, isTablet),
       );
     } else if (widget.imagePath != null && widget.imagePath!.isNotEmpty) {
       child = _loading(colors);
     } else {
-      child = _placeholder(colors);
+      child = _placeholder(colors, isTablet);
     }
 
     return Container(
-      padding: const EdgeInsets.all(4),
-      width: AppSpacing.xxl,
-      height: AppSpacing.xxl,
+      padding: EdgeInsets.all(isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
+      width: isTablet ? AppSpacing.xxl.unscaled : AppSpacing.xxl,
+      height: isTablet ? AppSpacing.xxl.unscaled : AppSpacing.xxl,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: colors.borderSubtle, width: 1.5),
+        border: Border.all(color: colors.borderSubtle, width: AppSpacing.xxs.unscaled),
       ),
       clipBehavior: Clip.antiAlias,
       child: child,
     );
   }
 
-  Widget _placeholder(AppColors colors) {
-    return Icon(AppIcons.image, color: colors.contentMuted);
+  Widget _placeholder(AppColors colors, bool isTablet) {
+    return Icon(AppIcons.image, color: colors.contentMuted, size: isTablet ? AppSpacing.lg.unscaled : null);
   }
 
   Widget _loading(AppColors colors) {
     return Center(
-      child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: colors.primary)),
+      child: SizedBox(
+        width: AppSpacing.md,
+        height: AppSpacing.md,
+        child: CircularProgressIndicator(strokeWidth: AppSpacing.xxs.unscaled, color: colors.primary),
+      ),
     );
   }
 }

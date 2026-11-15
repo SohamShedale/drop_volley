@@ -62,10 +62,17 @@ class _FollowingScreenState extends State<FollowingScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(locale.following, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+        title: Text(
+          locale.following,
+          style: AppFontStyle.bodyLarge.copyWith(
+            color: colors.contentPrimary,
+            fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+          ),
+        ),
       ),
       body: SafeArea(
         child: PopScope(
@@ -75,7 +82,7 @@ class _FollowingScreenState extends State<FollowingScreen> {
             NavigationShellScope.of(context).goBranch(0);
           },
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
             child: BlocConsumer<FollowingBloc, FollowingState>(
               listener: (context, state) {
                 if (state is FetchingError) {
@@ -90,7 +97,7 @@ class _FollowingScreenState extends State<FollowingScreen> {
                 final isPlayersTab = state.selectedFollowingType == FollowingType.players;
 
                 return Column(
-                  spacing: AppSpacing.lg,
+                  spacing: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
                   children: [
                     AppToggleTabs(
                       items: FollowingType.values,

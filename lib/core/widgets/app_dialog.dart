@@ -25,37 +25,62 @@ final class AppDialog {
       builder: (dialogContext) {
         final colors = dialogContext.colors;
         final locale = dialogContext.locale;
+        final isTablet = MediaQuery.sizeOf(dialogContext).shortestSide >= 600;
 
         return Dialog(
           child: Container(
-            padding: EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(color: colors.surfaceDefault, borderRadius: BorderRadius.circular(AppRadius.lg)),
+            padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
+            decoration: BoxDecoration(
+              color: colors.surfaceDefault,
+              borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
+            ),
             child: Column(
-              spacing: AppSpacing.md,
+              spacing: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(title, style: AppFontStyle.bodyLargeBold.copyWith(color: colors.contentPrimary)),
+                Text(
+                  title,
+                  style: AppFontStyle.bodyLargeBold.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+                  ),
+                ),
 
                 Text(
                   message,
-                  style: AppFontStyle.captionLarge.copyWith(color: colors.contentSecondary),
+                  style: AppFontStyle.captionLarge.copyWith(
+                    color: colors.contentSecondary,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
                   textAlign: TextAlign.center,
                 ),
 
                 Row(
-                  spacing: AppSpacing.md,
+                  spacing: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AppButton(
                       onTap: () => dialogContext.pop(false),
                       text: cancelButtonLabel ?? locale.cancel,
-                      textStyle: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+                      padding: isTablet
+                          ? EdgeInsets.symmetric(vertical: AppSpacing.sm.unscaled, horizontal: AppSpacing.md.unscaled)
+                          : null,
+                      textStyle: AppFontStyle.bodyMedium.copyWith(
+                        color: colors.contentPrimary,
+                        fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                      ),
                       backgroundColor: colors.surfaceElevated,
                     ),
                     AppButton(
                       onTap: () => dialogContext.pop(true),
                       text: confirmButtonLabel,
-                      textStyle: AppFontStyle.labelLarge.copyWith(color: colors.onPrimary),
+                      padding: isTablet
+                          ? EdgeInsets.symmetric(vertical: AppSpacing.sm.unscaled, horizontal: AppSpacing.md.unscaled)
+                          : null,
+                      textStyle: AppFontStyle.labelLarge.copyWith(
+                        color: colors.onPrimary,
+                        fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                      ),
                       backgroundColor: confirmButtonBackgroundColor ?? colors.primary,
                     ),
                   ],

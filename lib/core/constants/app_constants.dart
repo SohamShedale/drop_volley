@@ -6,7 +6,9 @@ final class AppConstants {
   static final String placeholderImage =
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRX6qTlGh05v5CAcxJGH8DmRcQPpmqjkbcs2rjlRPxJNwPnzUKUbqvP0kI&s=10';
 
-  static String youtubeVideoThumbnail(String videoId) => 'https://img.youtube.com/vi/$videoId/hqdefault.jpg';
+  static String youtubeVideoThumbnail(String videoId, {bool isTablet = false}) => isTablet
+      ? 'https://img.youtube.com/vi/$videoId/maxresdefault.jpg'
+      : 'https://img.youtube.com/vi/$videoId/hqdefault.jpg';
 
   static String privacyPolicyWebPageUrl = 'https://sites.google.com/view/dropvolley/privacy-policy';
 

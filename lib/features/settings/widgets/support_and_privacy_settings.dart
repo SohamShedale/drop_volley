@@ -4,6 +4,7 @@ import 'package:drop_volley/app/router/route_names.dart';
 import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
+import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/utils/launch_web_page.dart';
@@ -19,11 +20,15 @@ class SupportAndPrivacySettings extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     return SettingsMenuContainer(
       children: [
         Text(
           locale.supportAndPrivacy.toUpperCase(),
-          style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted),
+          style: AppFontStyle.captionSmall.copyWith(
+            color: colors.contentMuted,
+            fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+          ),
         ),
 
         SettingsTile(

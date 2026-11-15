@@ -16,10 +16,17 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(locale.settings, style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary)),
+        title: Text(
+          locale.settings,
+          style: AppFontStyle.bodyLarge.copyWith(
+            color: colors.contentPrimary,
+            fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+          ),
+        ),
       ),
       body: SafeArea(
         child: PopScope(
@@ -29,10 +36,10 @@ class SettingsScreen extends StatelessWidget {
             NavigationShellScope.of(context).goBranch(0);
           },
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
             child: SingleChildScrollView(
               child: Column(
-                spacing: AppSpacing.lg,
+                spacing: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
                 children: [
                   const PreferencesSettings(),
 
@@ -42,7 +49,7 @@ class SettingsScreen extends StatelessWidget {
 
                   const AccountSettings(),
 
-                  SizedBox(height: AppSpacing.lg),
+                  SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
                 ],
               ),
             ),

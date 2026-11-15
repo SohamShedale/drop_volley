@@ -72,7 +72,11 @@ final class AppSpacing {
 
   static double get s110 => 110.w;
 
+  static double get s120 => 120.w;
+
   static double get s150 => 150.w;
+
+  static double get s200 => 200.w;
 
   static double get s280 => 280.w;
 
