@@ -17,8 +17,10 @@ class HeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+
     return Column(
-      spacing: AppSpacing.s10,
+      spacing: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10,
       children: [
         Text(title, style: titleStyle, textAlign: TextAlign.center),
         Text(subtitle, style: subtitleStyle, textAlign: TextAlign.center),

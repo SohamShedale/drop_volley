@@ -1,4 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:drop_volley/app/localization/app_locale.dart';
+import 'package:drop_volley/app/theme/app_theme.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/constants/remote_config_keys.dart';
 import 'package:drop_volley/core/constants/widget_keys.dart';
@@ -8,8 +10,11 @@ import 'package:drop_volley/core/services/remote_config_service.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/auth/presentation/screens/login_screen.dart';
+import 'package:drop_volley/features/auth/presentation/widgets/reviewer_sign_in_bottom_sheet.dart';
+import 'package:drop_volley/generated/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -223,6 +228,51 @@ void main() {
           const SignInWithEmailRequested(email: 'reviewer@dropvolley.app', password: 'ValidPassword123!'),
         ),
       ).called(1);
+    });
+
+    testWidgets('constrains LoginScreen and ReviewerSignInBottomSheet to max 420dp on tablet', (tester) async {
+      when(() => remoteConfigService.getBool(RemoteConfigKeys.reviewerAccessEnabled)).thenReturn(true);
+
+      tester.view.physicalSize = const Size(820, 1180);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(size: Size(820, 1180)),
+          child: ScreenUtilInit(
+            designSize: const Size(393, 852),
+            minTextAdapt: true,
+            splitScreenMode: true,
+            child: MaterialApp(
+              locale: const Locale('en'),
+              theme: AppTheme.light(),
+              supportedLocales: AppLocale.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              home: BlocProvider<AuthBloc>.value(
+                value: authBloc,
+                child: LoginScreen(remoteConfigService: remoteConfigService),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      // Verify LoginScreen content is wrapped in 420.0 ConstrainedBox on tablet
+      final loginConstrainedBox = find.byWidgetPredicate((w) => w is ConstrainedBox && w.constraints.maxWidth == 420.0);
+      expect(loginConstrainedBox, findsOneWidget);
+
+      // Open reviewer bottom sheet
+      await tester.tap(find.byKey(WidgetKeys.reviewerAccessButton));
+      await tester.pumpAndSettle();
+
+      // Verify ReviewerSignInBottomSheet is wrapped in 420.0 ConstrainedBox on tablet
+      final sheetConstrainedBox = find.descendant(
+        of: find.byType(ReviewerSignInBottomSheet),
+        matching: find.byWidgetPredicate((w) => w is ConstrainedBox && w.constraints.maxWidth == 420.0),
+      );
+      expect(sheetConstrainedBox, findsOneWidget);
     });
   });
 }

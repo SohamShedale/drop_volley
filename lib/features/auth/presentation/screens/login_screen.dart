@@ -39,156 +39,175 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
     final reviewAccessEnabled = _isReviewAccessEnabled();
 
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(AppSpacing.lg),
+          padding: EdgeInsets.symmetric(
+            horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+            vertical: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg,
+          ),
           child: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Spacer(flex: 3),
+                child: Align(
+                  alignment: Alignment.center,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: isTablet ? 420.0 : double.infinity,
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Spacer(flex: 3),
 
-                        SvgPicture.asset(
-                          key: WidgetKeys.loginLogo,
-                          AppAssets.logo,
-                          width: AppSpacing.xxl,
-                          height: AppSpacing.xxl,
-                          colorFilter: ColorFilter.mode(colors.primary, BlendMode.srcIn),
-                        ),
+                          SvgPicture.asset(
+                            key: WidgetKeys.loginLogo,
+                            AppAssets.logo,
+                            width: isTablet ? AppSpacing.xxl.unscaled : AppSpacing.xxl,
+                            height: isTablet ? AppSpacing.xxl.unscaled : AppSpacing.xxl,
+                            colorFilter: ColorFilter.mode(colors.primary, BlendMode.srcIn),
+                          ),
 
-                        SizedBox(height: AppSpacing.s10),
+                          SizedBox(height: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10),
 
-                        HeaderWidget(
-                          key: WidgetKeys.loginHeader,
-                          title: locale.welcome,
-                          subtitle: locale.signInMessage,
-                          titleStyle: AppFontStyle.heading1.copyWith(color: colors.contentPrimary),
-                          subtitleStyle: AppFontStyle.bodyRegular.copyWith(color: colors.contentSecondary),
-                        ),
+                          HeaderWidget(
+                            key: WidgetKeys.loginHeader,
+                            title: locale.welcome,
+                            subtitle: locale.signInMessage,
+                            titleStyle: AppFontStyle.heading1.copyWith(
+                              color: colors.contentPrimary,
+                              fontSize: isTablet ? AppSpacing.lg.unscaled : null,
+                            ),
+                            subtitleStyle: AppFontStyle.bodyRegular.copyWith(
+                              color: colors.contentSecondary,
+                              fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                            ),
+                          ),
 
-                        const Spacer(flex: 2),
+                          const Spacer(flex: 2),
 
-                        BlocConsumer<AuthBloc, AuthState>(
-                          listener: (context, state) {
-                            final appSnackbar = getIt<SnackbarService>();
+                          BlocConsumer<AuthBloc, AuthState>(
+                            listener: (context, state) {
+                              final appSnackbar = getIt<SnackbarService>();
 
-                            if (state is AuthAuthenticated) {
-                              unawaited(appSnackbar.showSuccess(context, locale.loggedInSuccessfully));
-                            } else if (state is AuthFailure) {
-                              unawaited(appSnackbar.showError(context, state.failure.localized(locale)));
-                            } else if (state is AuthLinkRequired) {
-                              unawaited(appSnackbar.showError(context, locale.accountLinkRequiredError));
-                            }
-                          },
-                          builder: (context, state) {
-                            final loadingProvider = state is AuthLoading ? state.provider : null;
-                            return AuthProviders(
-                              key: WidgetKeys.authProviders,
-                              dividerLabel: locale.fastSecureSignIn,
-                              dividerStyle: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted),
-                              dividerColor: colors.borderSubtle,
-                              showApple: Platform.isIOS,
-                              appleButton: AuthProviderButton(
-                                key: WidgetKeys.appleSignInButton,
-                                defaultLabel: locale.continueSignInMessage(AuthProviderType.apple.displayName),
-                                selectedLabel: locale.connectingSignInMessage(AuthProviderType.apple.displayName),
-                                iconPath: AppAssets.appleIcon,
-                                isSelected: loadingProvider == AuthProviderType.apple,
-                                isLoading: loadingProvider == AuthProviderType.apple,
-                                onPressed: () {
-                                  context.read<AuthBloc>().add(SignInRequested(AuthProviderType.apple));
-                                },
-                                backgroundColor: colors.surfaceDefault,
-                                textColor: colors.contentPrimary,
-                                iconColor: colors.contentPrimary,
-                              ),
-                              googleButton: AuthProviderButton(
-                                key: WidgetKeys.googleSignInButton,
-                                defaultLabel: locale.continueSignInMessage(AuthProviderType.google.displayName),
-                                selectedLabel: locale.connectingSignInMessage(AuthProviderType.google.displayName),
-                                iconPath: AppAssets.googleIcon,
-                                isSelected: loadingProvider == AuthProviderType.google,
-                                isLoading: loadingProvider == AuthProviderType.google,
-                                onPressed: () {
-                                  context.read<AuthBloc>().add(SignInRequested(AuthProviderType.google));
-                                },
-                                backgroundColor: colors.surfaceDefault,
-                                textColor: colors.contentPrimary,
-                              ),
-                              facebookButton: AuthProviderButton(
-                                key: WidgetKeys.facebookSignInButton,
-                                defaultLabel: locale.continueSignInMessage(AuthProviderType.facebook.displayName),
-                                selectedLabel: locale.connectingSignInMessage(AuthProviderType.facebook.displayName),
-                                iconPath: AppAssets.facebookIcon,
-                                isSelected: loadingProvider == AuthProviderType.facebook,
-                                isLoading: loadingProvider == AuthProviderType.facebook,
-                                onPressed: () {
-                                  context.read<AuthBloc>().add(SignInRequested(AuthProviderType.facebook));
-                                },
-                                backgroundColor: colors.surfaceDefault,
-                                textColor: colors.contentPrimary,
-                              ),
-                              reviewerButton: reviewAccessEnabled
-                                  ? Center(
-                                      child: TextButton(
-                                        key: WidgetKeys.reviewerAccessButton,
-                                        onPressed: loadingProvider != null
-                                            ? null
-                                            : () {
-                                                unawaited(ReviewerSignInBottomSheet.show(context: context));
-                                              },
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: colors.primary,
-                                          minimumSize: Size.zero,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: AppSpacing.md,
-                                            vertical: AppSpacing.sm,
+                              if (state is AuthAuthenticated) {
+                                unawaited(appSnackbar.showSuccess(context, locale.loggedInSuccessfully));
+                              } else if (state is AuthFailure) {
+                                unawaited(appSnackbar.showError(context, state.failure.localized(locale)));
+                              } else if (state is AuthLinkRequired) {
+                                unawaited(appSnackbar.showError(context, locale.accountLinkRequiredError));
+                              }
+                            },
+                            builder: (context, state) {
+                              final loadingProvider = state is AuthLoading ? state.provider : null;
+                              return AuthProviders(
+                                key: WidgetKeys.authProviders,
+                                dividerLabel: locale.fastSecureSignIn,
+                                dividerStyle: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted),
+                                dividerColor: colors.borderSubtle,
+                                showApple: Platform.isIOS,
+                                appleButton: AuthProviderButton(
+                                  key: WidgetKeys.appleSignInButton,
+                                  defaultLabel: locale.continueSignInMessage(AuthProviderType.apple.displayName),
+                                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.apple.displayName),
+                                  iconPath: AppAssets.appleIcon,
+                                  isSelected: loadingProvider == AuthProviderType.apple,
+                                  isLoading: loadingProvider == AuthProviderType.apple,
+                                  onPressed: () {
+                                    context.read<AuthBloc>().add(SignInRequested(AuthProviderType.apple));
+                                  },
+                                  backgroundColor: colors.surfaceDefault,
+                                  textColor: colors.contentPrimary,
+                                  iconColor: colors.contentPrimary,
+                                ),
+                                googleButton: AuthProviderButton(
+                                  key: WidgetKeys.googleSignInButton,
+                                  defaultLabel: locale.continueSignInMessage(AuthProviderType.google.displayName),
+                                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.google.displayName),
+                                  iconPath: AppAssets.googleIcon,
+                                  isSelected: loadingProvider == AuthProviderType.google,
+                                  isLoading: loadingProvider == AuthProviderType.google,
+                                  onPressed: () {
+                                    context.read<AuthBloc>().add(SignInRequested(AuthProviderType.google));
+                                  },
+                                  backgroundColor: colors.surfaceDefault,
+                                  textColor: colors.contentPrimary,
+                                ),
+                                facebookButton: AuthProviderButton(
+                                  key: WidgetKeys.facebookSignInButton,
+                                  defaultLabel: locale.continueSignInMessage(AuthProviderType.facebook.displayName),
+                                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.facebook.displayName),
+                                  iconPath: AppAssets.facebookIcon,
+                                  isSelected: loadingProvider == AuthProviderType.facebook,
+                                  isLoading: loadingProvider == AuthProviderType.facebook,
+                                  onPressed: () {
+                                    context.read<AuthBloc>().add(SignInRequested(AuthProviderType.facebook));
+                                  },
+                                  backgroundColor: colors.surfaceDefault,
+                                  textColor: colors.contentPrimary,
+                                ),
+                                reviewerButton: reviewAccessEnabled
+                                    ? Center(
+                                        child: TextButton(
+                                          key: WidgetKeys.reviewerAccessButton,
+                                          onPressed: loadingProvider != null
+                                              ? null
+                                              : () {
+                                                  unawaited(ReviewerSignInBottomSheet.show(context: context));
+                                                },
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: colors.primary,
+                                            minimumSize: Size.zero,
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                                              vertical: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+                                            ),
+                                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                           ),
-                                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                        ),
-                                        child: loadingProvider == AuthProviderType.email
-                                            ? SizedBox(
-                                                height: AppSpacing.s20,
-                                                width: AppSpacing.s20,
-                                                child: CircularProgressIndicator(
-                                                  key: WidgetKeys.authLoadingIndicator,
-                                                  strokeWidth: 2.5,
-                                                  valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
+                                          child: loadingProvider == AuthProviderType.email
+                                              ? SizedBox(
+                                                  height: isTablet ? AppSpacing.s20.unscaled : AppSpacing.s20,
+                                                  width: isTablet ? AppSpacing.s20.unscaled : AppSpacing.s20,
+                                                  child: CircularProgressIndicator(
+                                                    key: WidgetKeys.authLoadingIndicator,
+                                                    strokeWidth: 2.5,
+                                                    valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
+                                                  ),
+                                                )
+                                              : Text(
+                                                  key: WidgetKeys.authProviderLabel,
+                                                  locale.reviewerAccess,
+                                                  style: AppFontStyle.labelLarge.copyWith(
+                                                    color: colors.primary,
+                                                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                                                  ),
                                                 ),
-                                              )
-                                            : Text(
-                                                key: WidgetKeys.authProviderLabel,
-                                                locale.reviewerAccess,
-                                                style: AppFontStyle.labelLarge.copyWith(color: colors.primary),
-                                              ),
-                                      ),
-                                    )
-                                  : null,
-                            );
-                          },
-                        ),
+                                        ),
+                                      )
+                                    : null,
+                              );
+                            },
+                          ),
 
-                        SizedBox(height: AppSpacing.lg),
+                          SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
 
-                        LegalFooter(
-                          key: WidgetKeys.legalFooter,
-                          acknowledge: locale.acknowledgeMessage,
-                          terms: locale.termsOfService,
-                          privacy: locale.privacyPolicy,
-                          mutedStyle: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),
-                          linkStyle: AppFontStyle.captionMedium.copyWith(color: colors.primary),
-                          accentColor: colors.primary,
-                        ),
-                      ],
+                          LegalFooter(
+                            key: WidgetKeys.legalFooter,
+                            acknowledge: locale.acknowledgeMessage,
+                            terms: locale.termsOfService,
+                            privacy: locale.privacyPolicy,
+                            mutedStyle: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),
+                            linkStyle: AppFontStyle.captionMedium.copyWith(color: colors.primary),
+                            accentColor: colors.primary,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

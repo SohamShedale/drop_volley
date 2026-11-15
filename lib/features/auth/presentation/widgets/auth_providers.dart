@@ -25,16 +25,21 @@ class AuthProviders extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.s12,
+      spacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
       children: [
         Row(
           children: [
             Expanded(child: Divider(color: dividerColor, thickness: 1.5)),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-              child: Text(dividerLabel, style: dividerStyle),
+              padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
+              child: Text(
+                dividerLabel,
+                style: isTablet ? dividerStyle.copyWith(fontSize: AppSpacing.s12.unscaled) : dividerStyle,
+              ),
             ),
             Expanded(child: Divider(color: dividerColor, thickness: 1.5)),
           ],

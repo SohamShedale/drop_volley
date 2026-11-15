@@ -26,16 +26,24 @@ class LegalFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
+
     final linkButtonStyle = TextButton.styleFrom(
       minimumSize: Size.zero,
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+      padding: EdgeInsets.symmetric(
+        horizontal: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+        vertical: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
+      ),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
 
+    final resolvedMutedStyle = isTablet ? mutedStyle.copyWith(fontSize: AppSpacing.s12.unscaled) : mutedStyle;
+    final resolvedLinkStyle = isTablet ? linkStyle.copyWith(fontSize: AppSpacing.s12.unscaled) : linkStyle;
+
     return Column(
       children: [
-        Text(acknowledge, style: mutedStyle, textAlign: TextAlign.center),
-        SizedBox(height: AppSpacing.xs),
+        Text(acknowledge, style: resolvedMutedStyle, textAlign: TextAlign.center),
+        SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
         Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -45,11 +53,11 @@ class LegalFooter extends StatelessWidget {
                 unawaited(launchWebPage(context, AppConstants.termsOfServiceWebPageUrl));
               },
               style: linkButtonStyle,
-              child: Text(terms, style: linkStyle),
+              child: Text(terms, style: resolvedLinkStyle),
             ),
             Container(
-              width: AppRadius.xs,
-              height: AppRadius.xs,
+              width: isTablet ? AppSpacing.xs.unscaled : AppRadius.xs,
+              height: isTablet ? AppSpacing.xs.unscaled : AppRadius.xs,
               decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle),
             ),
             TextButton(
@@ -57,7 +65,7 @@ class LegalFooter extends StatelessWidget {
                 unawaited(launchWebPage(context, AppConstants.privacyPolicyWebPageUrl));
               },
               style: linkButtonStyle,
-              child: Text(privacy, style: linkStyle),
+              child: Text(privacy, style: resolvedLinkStyle),
             ),
           ],
         ),

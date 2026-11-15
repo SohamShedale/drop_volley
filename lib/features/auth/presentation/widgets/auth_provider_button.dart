@@ -36,39 +36,48 @@ class AuthProviderButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final activeBorderColor = selectedBorderColor ?? colors.primary;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return SizedBox(
-      height: AppSpacing.s56,
+      height: isTablet ? AppSpacing.s52.unscaled : AppSpacing.s56,
       child: OutlinedButton(
         key: WidgetKeys.authProviderButton,
         onPressed: isLoading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: backgroundColor,
           side: BorderSide(color: isSelected ? activeBorderColor : colors.borderSubtle, width: isSelected ? 2.0 : 1.0),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(AppRadius.md)),
-          padding: EdgeInsets.all(AppSpacing.md),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+            vertical: isTablet ? AppSpacing.sm.unscaled : AppSpacing.md,
+          ),
         ),
         child: Row(
-          spacing: AppSpacing.s12,
+          spacing: isTablet ? AppSpacing.s12.unscaled : AppSpacing.s12,
           children: [
             SvgPicture.asset(
               key: WidgetKeys.authProviderIcon,
               iconPath,
-              height: AppSpacing.xxxl,
-              width: AppSpacing.xxxl,
+              height: isTablet ? AppSpacing.xl.unscaled : AppSpacing.xxxl,
+              width: isTablet ? AppSpacing.xl.unscaled : AppSpacing.xxxl,
               colorFilter: iconColor != null ? ColorFilter.mode(iconColor!, BlendMode.srcIn) : null,
             ),
             Expanded(
               child: Text(
                 key: WidgetKeys.authProviderLabel,
                 isSelected ? selectedLabel : defaultLabel,
-                style: AppFontStyle.labelLarge.copyWith(color: colors.contentPrimary),
+                style: AppFontStyle.labelLarge.copyWith(
+                  color: colors.contentPrimary,
+                  fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                ),
               ),
             ),
             if (isLoading && isSelected)
               SizedBox(
-                height: AppSpacing.s20,
-                width: AppSpacing.s20,
+                height: isTablet ? AppSpacing.s20.unscaled : AppSpacing.s20,
+                width: isTablet ? AppSpacing.s20.unscaled : AppSpacing.s20,
                 child: CircularProgressIndicator(
                   key: WidgetKeys.authLoadingIndicator,
                   strokeWidth: 2.5,

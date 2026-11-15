@@ -50,6 +50,8 @@ final class AppSpacing {
 
   static double get xxl => 48.w;
 
+  static double get s52 => 52.w;
+
   static double get s56 => 56.w;
 
   static double get xxxl => 64.w;
