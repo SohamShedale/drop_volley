@@ -32,6 +32,7 @@ class _PlayerProfileDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = context.locale;
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return BlocBuilder<PlayerProfileDetailsBloc, PlayerProfileDetailsState>(
       builder: (context, state) {
@@ -41,16 +42,27 @@ class _PlayerProfileDetails extends StatelessWidget {
           FetchedPlayerDetails() => ProfileDetails(player: state.playerDetails),
 
           FetchedDetailsFailure() => Center(
-            child: Column(
-              spacing: AppSpacing.s20,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(AppIcons.errorOutline, color: colors.statusError, size: AppSpacing.xxl),
-                Text(
-                  state.failure.localized(locale),
-                  style: AppFontStyle.labelLarge.copyWith(color: colors.contentMuted),
-                ),
-              ],
+            child: Padding(
+              padding: EdgeInsets.all(isTablet ? AppSpacing.lg.unscaled : AppSpacing.lg),
+              child: Column(
+                spacing: isTablet ? AppSpacing.s20.unscaled : AppSpacing.s20,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    AppIcons.errorOutline,
+                    color: colors.statusError,
+                    size: isTablet ? AppSpacing.xxl.unscaled : AppSpacing.xxl,
+                  ),
+                  Text(
+                    state.failure.localized(locale),
+                    style: AppFontStyle.labelLarge.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           ),
         };

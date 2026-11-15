@@ -26,12 +26,19 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     if (widget.matchEntity.pointByPoint.isEmpty) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+        padding: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
         child: Center(
-          child: Text(locale.dataNotAvailable, style: AppFontStyle.captionLarge.copyWith(color: colors.contentMuted)),
+          child: Text(
+            locale.dataNotAvailable,
+            style: AppFontStyle.captionLarge.copyWith(
+              color: colors.contentMuted,
+              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+            ),
+          ),
         ),
       );
     }
@@ -44,7 +51,7 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
       builder: (context, constraints) {
         return SingleChildScrollView(
           key: WidgetKeys.matchPointsTab,
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: ListView.builder(
@@ -59,16 +66,16 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
                 final isLatestItem = widget.isReversed ? index == 0 : index == pointsList.length - 1;
 
                 return Container(
-                  margin: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                  margin: EdgeInsets.symmetric(vertical: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                   decoration: BoxDecoration(
                     color: colors.surfaceDefault,
-                    border: Border.all(color: colors.borderSubtle, width: 2),
-                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    border: Border.all(color: colors.borderSubtle, width: isTablet ? AppSpacing.xxs.unscaled : 2),
+                    borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
                   ),
                   child: Column(
                     children: [
                       InkWell(
-                        borderRadius: BorderRadius.circular(AppRadius.lg),
+                        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
                         onTap: () {
                           setState(() {
                             if (isExpanded) {
@@ -79,18 +86,25 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
                           });
                         },
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s10),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s14,
+                            vertical: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10,
+                          ),
                           child: Row(
                             children: [
                               AnimatedRotation(
                                 turns: isExpanded ? 0.5 : 0,
                                 duration: const Duration(milliseconds: 200),
-                                child: Icon(AppIcons.chevronDownRounded, color: colors.contentMuted),
+                                child: Icon(
+                                  AppIcons.chevronDownRounded,
+                                  color: colors.contentMuted,
+                                  size: isTablet ? AppSpacing.s20.unscaled : null,
+                                ),
                               ),
-                              SizedBox(width: AppSpacing.sm),
+                              SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                               Expanded(
                                 child: Wrap(
-                                  spacing: AppSpacing.sm,
+                                  spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
                                   crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
                                     Text(
@@ -99,7 +113,7 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
                                       '${tennisSet.gameNumber ?? ''}',
                                       style: AppFontStyle.captionLarge.copyWith(
                                         color: colors.contentPrimary,
-                                        fontSize: AppFontSize.md,
+                                        fontSize: isTablet ? AppSpacing.s14.unscaled : AppFontSize.md,
                                       ),
                                     ),
                                     if (tennisSet.score != null && tennisSet.score!.isNotEmpty)
@@ -107,7 +121,7 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
                                         '(${tennisSet.score})',
                                         style: AppFontStyle.captionLarge.copyWith(
                                           color: colors.contentPrimary,
-                                          fontSize: AppFontSize.md,
+                                          fontSize: isTablet ? AppSpacing.s14.unscaled : AppFontSize.md,
                                         ),
                                       ),
                                   ],
@@ -116,7 +130,10 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
                               if (widget.matchEntity.isLive && isLatestItem)
                                 Text(
                                   locale.live.toUpperCase(),
-                                  style: AppFontStyle.captionCaps.copyWith(color: colors.statusLive),
+                                  style: AppFontStyle.captionCaps.copyWith(
+                                    color: colors.statusLive,
+                                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                                  ),
                                 ),
                             ],
                           ),
@@ -131,22 +148,30 @@ class _MatchPointsTabState extends State<MatchPointsTab> with TickerProviderStat
                             ? Column(
                                 children: tennisSet.points.map((point) {
                                   return Container(
-                                    margin: EdgeInsets.all(AppSpacing.sm),
-                                    padding: EdgeInsets.all(AppSpacing.sm),
+                                    margin: EdgeInsets.all(isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
+                                    padding: EdgeInsets.all(isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
                                     decoration: BoxDecoration(
                                       color: colors.surfaceElevated,
-                                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                                      borderRadius: BorderRadius.circular(
+                                        isTablet ? AppSpacing.sm.unscaled : AppRadius.sm,
+                                      ),
                                     ),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           '${locale.point} ${point.pointNumber}',
-                                          style: AppFontStyle.captionLarge.copyWith(color: colors.contentMuted),
+                                          style: AppFontStyle.captionLarge.copyWith(
+                                            color: colors.contentMuted,
+                                            fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                                          ),
                                         ),
                                         Text(
                                           point.score,
-                                          style: AppFontStyle.captionMedium.copyWith(color: colors.primary),
+                                          style: AppFontStyle.captionMedium.copyWith(
+                                            color: colors.primary,
+                                            fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                                          ),
                                         ),
                                       ],
                                     ),

@@ -16,15 +16,26 @@ class PlayerTournaments extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     if (tournaments.isEmpty) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(AppIcons.emojiEvents, size: AppSpacing.xxl, color: colors.contentMuted),
-            SizedBox(height: AppSpacing.md),
-            Text(locale.noTournaments, style: AppFontStyle.bodyMedium.copyWith(color: colors.contentSecondary)),
+            Icon(
+              AppIcons.emojiEvents,
+              size: isTablet ? AppSpacing.xxl.unscaled : AppSpacing.xxl,
+              color: colors.contentMuted,
+            ),
+            SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
+            Text(
+              locale.noTournaments,
+              style: AppFontStyle.bodyMedium.copyWith(
+                color: colors.contentSecondary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
+            ),
           ],
         ),
       );
@@ -33,7 +44,7 @@ class PlayerTournaments extends StatelessWidget {
     return ListView.separated(
       padding: EdgeInsets.zero,
       itemCount: tournaments.length,
-      separatorBuilder: (_, _) => SizedBox(height: AppSpacing.sm),
+      separatorBuilder: (_, _) => SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
       itemBuilder: (context, index) {
         return _TournamentCard(tournament: tournaments[index]);
       },
@@ -77,14 +88,15 @@ class _TournamentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     final hasPrize = tournament.prize != null && tournament.prize!.trim().isNotEmpty;
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
       decoration: BoxDecoration(
         color: colors.surfaceDefault,
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
         border: Border.all(color: colors.borderSubtle),
       ),
       child: Column(
@@ -95,35 +107,45 @@ class _TournamentCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: AppSpacing.xl,
-                height: AppSpacing.xl,
+                width: isTablet ? AppSpacing.xl.unscaled : AppSpacing.xl,
+                height: isTablet ? AppSpacing.xl.unscaled : AppSpacing.xl,
                 decoration: BoxDecoration(
                   color: colors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.xs.unscaled : AppRadius.sm),
                 ),
-                child: Icon(AppIcons.emojiEvents, size: AppSpacing.md, color: colors.primary),
+                child: Icon(
+                  AppIcons.emojiEvents,
+                  size: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                  color: colors.primary,
+                ),
               ),
-              SizedBox(width: AppSpacing.sm),
+              SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       _value(tournament.name),
-                      style: AppFontStyle.bodyLargeBold.copyWith(color: colors.contentPrimary),
+                      style: AppFontStyle.bodyLargeBold.copyWith(
+                        color: colors.contentPrimary,
+                        fontSize: isTablet ? AppSpacing.md.unscaled : null,
+                      ),
                     ),
-                    SizedBox(height: AppSpacing.xs),
+                    SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
                     Row(
                       children: [
                         Icon(
                           AppIcons.calendarMonthOutline,
-                          size: AppSpacing.sm + AppSpacing.xxs,
+                          size: isTablet ? AppSpacing.s10.unscaled : (AppSpacing.sm + AppSpacing.xxs),
                           color: colors.contentMuted,
                         ),
-                        SizedBox(width: AppSpacing.xs),
+                        SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
                         Text(
                           _value(tournament.season),
-                          style: AppFontStyle.captionMedium.copyWith(color: colors.contentSecondary),
+                          style: AppFontStyle.captionMedium.copyWith(
+                            color: colors.contentSecondary,
+                            fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                          ),
                         ),
                       ],
                     ),
@@ -133,31 +155,55 @@ class _TournamentCard extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: AppSpacing.md),
+          SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
 
           Divider(height: 1, color: colors.borderSubtle),
 
-          SizedBox(height: AppSpacing.md),
+          SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
 
           // Tournament type and surface.
           Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
+            spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+            runSpacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
             children: [
-              _TournamentTag(icon: Icons.sports_tennis_outlined, label: _formatLabel(tournament.type)),
-              _TournamentTag(icon: _surfaceIcon(tournament.surface), label: _formatLabel(tournament.surface)),
+              _TournamentTag(
+                icon: Icons.sports_tennis_outlined,
+                label: _formatLabel(tournament.type),
+                isTablet: isTablet,
+              ),
+              _TournamentTag(
+                icon: _surfaceIcon(tournament.surface),
+                label: _formatLabel(tournament.surface),
+                isTablet: isTablet,
+              ),
             ],
           ),
 
           if (hasPrize) ...[
-            SizedBox(height: AppSpacing.md),
+            SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
             Row(
               children: [
-                Icon(AppIcons.wallet, size: AppSpacing.md, color: colors.contentMuted),
-                SizedBox(width: AppSpacing.xs),
-                Text(locale.prizeMoney, style: AppFontStyle.bodySmall.copyWith(color: colors.contentSecondary)),
+                Icon(
+                  AppIcons.wallet,
+                  size: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                  color: colors.contentMuted,
+                ),
+                SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
+                Text(
+                  locale.prizeMoney,
+                  style: AppFontStyle.bodySmall.copyWith(
+                    color: colors.contentSecondary,
+                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                  ),
+                ),
                 const Spacer(),
-                Text(tournament.prize!, style: AppFontStyle.labelLarge.copyWith(color: colors.contentPrimary)),
+                Text(
+                  tournament.prize!,
+                  style: AppFontStyle.labelLarge.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
+                ),
               ],
             ),
           ],
@@ -168,24 +214,41 @@ class _TournamentCard extends StatelessWidget {
 }
 
 class _TournamentTag extends StatelessWidget {
-  const _TournamentTag({required this.icon, required this.label});
+  const _TournamentTag({required this.icon, required this.label, this.isTablet = false});
 
   final IconData icon;
   final String label;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
-      decoration: BoxDecoration(color: colors.surfaceVariant, borderRadius: BorderRadius.circular(AppRadius.sm)),
+      padding: EdgeInsets.symmetric(
+        horizontal: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
+        vertical: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceVariant,
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.xs.unscaled : AppRadius.sm),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: AppSpacing.sm + AppSpacing.xxs, color: colors.contentSecondary),
-          SizedBox(width: AppSpacing.xs),
-          Text(label, style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary)),
+          Icon(
+            icon,
+            size: isTablet ? AppSpacing.s10.unscaled : (AppSpacing.sm + AppSpacing.xxs),
+            color: colors.contentSecondary,
+          ),
+          SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
+          Text(
+            label,
+            style: AppFontStyle.labelMedium.copyWith(
+              color: colors.contentSecondary,
+              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+            ),
+          ),
         ],
       ),
     );

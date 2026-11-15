@@ -18,19 +18,21 @@ class PlayerDetailsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Row(
-      spacing: AppSpacing.xxl,
+      spacing: isTablet ? AppSpacing.lg.unscaled : AppSpacing.xxl,
       children: [
         Container(
-          width: AppSpacing.s80,
-          height: AppSpacing.s80,
+          width: isTablet ? AppSpacing.s80.unscaled : AppSpacing.s80,
+          height: isTablet ? AppSpacing.s80.unscaled : AppSpacing.s80,
           decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
           child: ClipOval(
             child: CachedNetworkImage(
               imageUrl: player.profileImage ?? AppConstants.placeholderImage,
               fit: BoxFit.cover,
-              errorWidget: (_, _, _) => Icon(Icons.person, color: colors.contentMuted),
+              errorWidget: (_, _, _) =>
+                  Icon(Icons.person, color: colors.contentMuted, size: isTablet ? AppSpacing.xl.unscaled : null),
             ),
           ),
         ),
@@ -39,24 +41,55 @@ class PlayerDetailsHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(player.fullName, style: AppFontStyle.heading3.copyWith(color: colors.contentPrimary)),
+              Text(
+                player.fullName,
+                style: AppFontStyle.heading3.copyWith(
+                  color: colors.contentPrimary,
+                  fontSize: isTablet ? AppSpacing.s20.unscaled : null,
+                ),
+              ),
+
+              SizedBox(height: isTablet ? AppSpacing.xs.unscaled : null),
 
               Row(
-                spacing: AppSpacing.sm,
+                spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
                 children: [
                   DynamicCountryFlag(countryName: player.country),
-                  Text(player.country, style: AppFontStyle.labelMedium.copyWith(color: colors.contentMuted)),
+                  Text(
+                    player.country,
+                    style: AppFontStyle.labelMedium.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                    ),
+                  ),
                 ],
               ),
 
+              SizedBox(height: isTablet ? AppSpacing.xxs.unscaled : null),
+
               Row(
-                spacing: AppSpacing.sm,
+                spacing: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm,
                 children: [
-                  Text(player.birthDate, style: AppFontStyle.labelMedium.copyWith(color: colors.contentMuted)),
-                  Text('·', style: AppFontStyle.labelMedium.copyWith(color: colors.contentMuted)),
+                  Text(
+                    player.birthDate,
+                    style: AppFontStyle.labelMedium.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                    ),
+                  ),
+                  Text(
+                    '·',
+                    style: AppFontStyle.labelMedium.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                    ),
+                  ),
                   Text(
                     '${locale.age} ${player.birthDate.toAgeString()}',
-                    style: AppFontStyle.labelMedium.copyWith(color: colors.contentMuted),
+                    style: AppFontStyle.labelMedium.copyWith(
+                      color: colors.contentMuted,
+                      fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                    ),
                   ),
                 ],
               ),

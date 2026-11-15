@@ -39,12 +39,51 @@ class PlayerStats extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     final sortedStats = _sortStats();
 
     if (sortedStats.isEmpty) {
       return Center(
-        child: Text(locale.noStats, style: AppFontStyle.bodyRegular.copyWith(color: colors.contentMuted)),
+        child: Text(
+          locale.noStats,
+          style: AppFontStyle.bodyRegular.copyWith(
+            color: colors.contentMuted,
+            fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+          ),
+        ),
+      );
+    }
+
+    if (isTablet) {
+      final leftColumn = <Widget>[];
+      final rightColumn = <Widget>[];
+
+      for (var i = 0; i < sortedStats.length; i++) {
+        final card = Padding(
+          padding: EdgeInsets.only(bottom: AppSpacing.s12.unscaled),
+          child: _SeasonStatsCard(stats: sortedStats[i]),
+        );
+        if (i.isEven) {
+          leftColumn.add(card);
+        } else {
+          rightColumn.add(card);
+        }
+      }
+
+      return SingleChildScrollView(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(mainAxisSize: MainAxisSize.min, children: leftColumn),
+            ),
+            SizedBox(width: AppSpacing.sm.unscaled),
+            Expanded(
+              child: Column(mainAxisSize: MainAxisSize.min, children: rightColumn),
+            ),
+          ],
+        ),
       );
     }
 
@@ -99,66 +138,97 @@ class _SeasonStatsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return Container(
-      padding: EdgeInsets.all(AppSpacing.sm),
+      padding: EdgeInsets.all(isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
       decoration: BoxDecoration(
         color: colors.surfaceDefault,
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.sm.unscaled : AppRadius.md),
         border: Border.all(color: colors.borderSubtle),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Season and type.
           Row(
             children: [
-              Icon(AppIcons.calendarMonthOutline, size: AppSpacing.md, color: colors.contentSecondary),
-              SizedBox(width: AppSpacing.xs),
+              Icon(
+                AppIcons.calendarMonthOutline,
+                size: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+                color: colors.contentSecondary,
+              ),
+              SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
               Expanded(
-                child: Text(_value(stats.season), style: AppFontStyle.heading5.copyWith(color: colors.contentPrimary)),
+                child: Text(
+                  _value(stats.season),
+                  style: AppFontStyle.heading5.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.md.unscaled : null,
+                  ),
+                ),
               ),
             ],
           ),
 
-          SizedBox(height: AppSpacing.xs),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
 
           Text(
             _typeLabel(stats.type),
-            style: AppFontStyle.captionMedium.copyWith(color: colors.contentMuted),
+            style: AppFontStyle.captionMedium.copyWith(
+              color: colors.contentMuted,
+              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           Divider(height: 1, color: colors.borderSubtle),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           // Ranking and titles.
           Row(
             children: [
               Expanded(
-                child: _StatItem(icon: AppIcons.leaderBoardOutline, label: locale.rank, value: _value(stats.rank)),
+                child: _StatItem(
+                  icon: AppIcons.leaderBoardOutline,
+                  label: locale.rank,
+                  value: _value(stats.rank),
+                  isTablet: isTablet,
+                ),
               ),
-              SizedBox(width: AppSpacing.xs),
+              SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
               Expanded(
-                child: _StatItem(icon: AppIcons.emojiEvents, label: locale.titles, value: _value(stats.titles)),
+                child: _StatItem(
+                  icon: AppIcons.emojiEvents,
+                  label: locale.titles,
+                  value: _value(stats.titles),
+                  isTablet: isTablet,
+                ),
               ),
             ],
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           Divider(height: 1, color: colors.borderSubtle),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           // Overall match record.
-          Text(locale.matchRecord.toUpperCase(), style: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted)),
+          Text(
+            locale.matchRecord.toUpperCase(),
+            style: AppFontStyle.captionCaps.copyWith(
+              color: colors.contentMuted,
+              fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+            ),
+          ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           Row(
             children: [
@@ -168,6 +238,7 @@ class _SeasonStatsCard extends StatelessWidget {
                   value: _value(stats.matchesWon),
                   color: colors.statusSuccess,
                   tooltip: locale.matchesWon,
+                  isTablet: isTablet,
                 ),
               ),
               Expanded(
@@ -178,46 +249,56 @@ class _SeasonStatsCard extends StatelessWidget {
                     value: _value(stats.matchesLost),
                     color: colors.contentMuted,
                     tooltip: locale.matchesLost,
+                    isTablet: isTablet,
                   ),
                 ),
               ),
             ],
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           Divider(height: 1, color: colors.borderSubtle),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           // Court-specific records.
-          Text(locale.courtRecord.toUpperCase(), style: AppFontStyle.captionCaps.copyWith(color: colors.contentMuted)),
+          Text(
+            locale.courtRecord.toUpperCase(),
+            style: AppFontStyle.captionCaps.copyWith(
+              color: colors.contentMuted,
+              fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+            ),
+          ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           _CourtRecord(
             court: 'Hard',
             won: stats.hardWon,
             lost: stats.hardLost,
             hasData: _hasCourtData(stats.hardWon, stats.hardLost),
+            isTablet: isTablet,
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           _CourtRecord(
             court: 'Clay',
             won: stats.clayWon,
             lost: stats.clayLost,
             hasData: _hasCourtData(stats.clayWon, stats.clayLost),
+            isTablet: isTablet,
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.sm),
 
           _CourtRecord(
             court: 'Grass',
             won: stats.grassWon,
             lost: stats.grassLost,
             hasData: _hasCourtData(stats.grassWon, stats.grassLost),
+            isTablet: isTablet,
           ),
         ],
       ),
@@ -226,11 +307,12 @@ class _SeasonStatsCard extends StatelessWidget {
 }
 
 class _StatItem extends StatelessWidget {
-  const _StatItem({required this.icon, required this.label, required this.value});
+  const _StatItem({required this.icon, required this.label, required this.value, this.isTablet = false});
 
   final IconData icon;
   final String label;
   final String value;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
@@ -241,24 +323,34 @@ class _StatItem extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, size: AppSpacing.sm + AppSpacing.xxs, color: colors.contentMuted),
-            SizedBox(width: AppSpacing.xs),
+            Icon(
+              icon,
+              size: isTablet ? AppSpacing.s10.unscaled : (AppSpacing.sm + AppSpacing.xxs),
+              color: colors.contentMuted,
+            ),
+            SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
             Expanded(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted),
+                style: AppFontStyle.captionSmall.copyWith(
+                  color: colors.contentMuted,
+                  fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+                ),
               ),
             ),
           ],
         ),
-        SizedBox(height: AppSpacing.xs),
+        SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
         Text(
           value,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppFontStyle.heading4.copyWith(color: colors.contentPrimary),
+          style: AppFontStyle.heading4.copyWith(
+            color: colors.contentPrimary,
+            fontSize: isTablet ? AppSpacing.s18.unscaled : null,
+          ),
         ),
       ],
     );
@@ -266,12 +358,19 @@ class _StatItem extends StatelessWidget {
 }
 
 class _MatchCount extends StatelessWidget {
-  const _MatchCount({required this.icon, required this.value, required this.color, required this.tooltip});
+  const _MatchCount({
+    required this.icon,
+    required this.value,
+    required this.color,
+    required this.tooltip,
+    this.isTablet = false,
+  });
 
   final IconData icon;
   final String value;
   final Color color;
   final String tooltip;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
@@ -280,9 +379,12 @@ class _MatchCount extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: AppSpacing.md, color: color),
-          SizedBox(width: AppSpacing.xs),
-          Text(value, style: AppFontStyle.statNumeric.copyWith(color: color)),
+          Icon(icon, size: isTablet ? AppSpacing.md.unscaled : AppSpacing.md, color: color),
+          SizedBox(width: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
+          Text(
+            value,
+            style: AppFontStyle.statNumeric.copyWith(color: color, fontSize: isTablet ? AppSpacing.s14.unscaled : null),
+          ),
         ],
       ),
     );
@@ -290,12 +392,19 @@ class _MatchCount extends StatelessWidget {
 }
 
 class _CourtRecord extends StatelessWidget {
-  const _CourtRecord({required this.court, required this.won, required this.lost, required this.hasData});
+  const _CourtRecord({
+    required this.court,
+    required this.won,
+    required this.lost,
+    required this.hasData,
+    this.isTablet = false,
+  });
 
   final String court;
   final String? won;
   final String? lost;
   final bool hasData;
+  final bool isTablet;
 
   String _value(String? value) {
     if (value == null || value.trim().isEmpty) return '—';
@@ -309,19 +418,49 @@ class _CourtRecord extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(court, style: AppFontStyle.bodySmall.copyWith(color: colors.contentSecondary)),
+          child: Text(
+            court,
+            style: AppFontStyle.bodySmall.copyWith(
+              color: colors.contentSecondary,
+              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+            ),
+          ),
         ),
         if (hasData)
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(_value(won), style: AppFontStyle.labelMedium.copyWith(color: colors.statusSuccess)),
-              Text(' / ', style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
-              Text(_value(lost), style: AppFontStyle.labelMedium.copyWith(color: colors.contentSecondary)),
+              Text(
+                _value(won),
+                style: AppFontStyle.labelMedium.copyWith(
+                  color: colors.statusSuccess,
+                  fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                ),
+              ),
+              Text(
+                ' / ',
+                style: AppFontStyle.captionSmall.copyWith(
+                  color: colors.contentMuted,
+                  fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+                ),
+              ),
+              Text(
+                _value(lost),
+                style: AppFontStyle.labelMedium.copyWith(
+                  color: colors.contentSecondary,
+                  fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                ),
+              ),
             ],
           )
         else
-          Text('-', style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+          Text(
+            '-',
+            style: AppFontStyle.captionSmall.copyWith(
+              color: colors.contentMuted,
+              fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+            ),
+          ),
       ],
     );
   }

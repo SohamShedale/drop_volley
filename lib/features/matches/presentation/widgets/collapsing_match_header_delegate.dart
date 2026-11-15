@@ -24,17 +24,19 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
     required this.topPadding,
     required this.tournamentName,
     required this.matchData,
+    this.isTablet = false,
   });
 
   final double topPadding;
   final String tournamentName;
   final MatchEntity matchData;
+  final bool isTablet;
 
   @override
   double get minExtent => kToolbarHeight + topPadding;
 
   @override
-  double get maxExtent => 280.w + topPadding;
+  double get maxExtent => (isTablet ? AppSpacing.s280.unscaled : 280.w) + topPadding;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -53,18 +55,18 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
             // 1. Expanded Hero Scorecard
             Positioned(
               top: kToolbarHeight,
-              left: AppSpacing.md,
-              right: AppSpacing.md,
-              bottom: AppSpacing.md,
+              left: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+              right: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
+              bottom: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
               child: Opacity(
                 opacity: (1.0 - (progress * 1.5)).clamp(0.0, 1.0),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
                   child: OverflowBox(
                     alignment: Alignment.topCenter,
                     minHeight: 0,
                     maxHeight: double.infinity,
-                    child: _ExpandedScoreCard(tournamentName: tournamentName, matchData: matchData),
+                    child: _ExpandedScoreCard(tournamentName: tournamentName, matchData: matchData, isTablet: isTablet),
                   ),
                 ),
               ),
@@ -73,19 +75,19 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
             // 2. Collapsed Dynamic App Bar Match Title
             Positioned(
               top: 0,
-              left: AppSpacing.s56,
-              right: AppSpacing.md,
+              left: isTablet ? AppSpacing.s56.unscaled : AppSpacing.s56,
+              right: isTablet ? AppSpacing.md.unscaled : AppSpacing.md,
               height: kToolbarHeight,
               child: Opacity(
                 opacity: ((progress - 0.6) * 2.5).clamp(0.0, 1.0),
-                child: _CollapsedHeaderTitle(matchData: matchData),
+                child: _CollapsedHeaderTitle(matchData: matchData, isTablet: isTablet),
               ),
             ),
 
             // 3. Screen Title ("Match Details")
             Positioned(
               top: 0,
-              left: AppSpacing.s56,
+              left: isTablet ? AppSpacing.s56.unscaled : AppSpacing.s56,
               height: kToolbarHeight,
               child: Opacity(
                 opacity: (1.0 - (progress * 2.5)).clamp(0.0, 1.0),
@@ -93,7 +95,10 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     locale.matchDetails,
-                    style: AppFontStyle.bodyLarge.copyWith(color: colors.contentPrimary),
+                    style: AppFontStyle.bodyLarge.copyWith(
+                      color: colors.contentPrimary,
+                      fontSize: isTablet ? AppSpacing.md.unscaled : null,
+                    ),
                   ),
                 ),
               ),
@@ -102,11 +107,11 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
             // 4. Pinned Back Button
             Positioned(
               top: 0,
-              left: AppSpacing.xs,
+              left: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs,
               height: kToolbarHeight,
               child: Center(
                 child: IconButton(
-                  icon: const Icon(AppIcons.arrowBack),
+                  icon: Icon(AppIcons.arrowBack, size: isTablet ? AppSpacing.s20.unscaled : null),
                   color: colors.contentPrimary,
                   onPressed: context.pop,
                 ),
@@ -122,7 +127,8 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
   bool shouldRebuild(covariant CollapsingMatchHeaderDelegate oldDelegate) =>
       oldDelegate.matchData != matchData ||
       oldDelegate.tournamentName != tournamentName ||
-      oldDelegate.topPadding != topPadding;
+      oldDelegate.topPadding != topPadding ||
+      oldDelegate.isTablet != isTablet;
 }
 
 // ---------------------------------------------------------------------------
@@ -130,10 +136,11 @@ class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
 // ---------------------------------------------------------------------------
 
 class _ExpandedScoreCard extends StatelessWidget {
-  const _ExpandedScoreCard({required this.tournamentName, required this.matchData});
+  const _ExpandedScoreCard({required this.tournamentName, required this.matchData, this.isTablet = false});
 
   final String tournamentName;
   final MatchEntity matchData;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
@@ -141,11 +148,14 @@ class _ExpandedScoreCard extends StatelessWidget {
     final (:status, :statusColor) = matchStatus(locale: context.locale, colors: colors, data: matchData);
 
     return Container(
-      decoration: BoxDecoration(color: colors.surfaceElevated, borderRadius: BorderRadius.circular(AppRadius.lg)),
+      decoration: BoxDecoration(
+        color: colors.surfaceElevated,
+        borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
+      ),
       clipBehavior: Clip.antiAlias, // Prevents sub-pixel overflow fringes
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
       child: Column(
-        mainAxisSize: MainAxisSize.min, // Changed from MainAxisAlignment.spaceBetween
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Subheader: Tournament & Status Pill
@@ -155,50 +165,68 @@ class _ExpandedScoreCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   tournamentName,
-                  style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted),
+                  style: AppFontStyle.captionSmall.copyWith(
+                    color: colors.contentMuted,
+                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              SizedBox(width: AppSpacing.sm),
+              SizedBox(width: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? AppSpacing.sm.unscaled : 8,
+                  vertical: isTablet ? AppSpacing.xs.unscaled : 3,
+                ),
                 decoration: BoxDecoration(
                   color: colors.background,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: statusColor),
                 ),
-                child: Text(status, style: AppFontStyle.captionCaps.copyWith(color: statusColor)),
+                child: Text(
+                  status,
+                  style: AppFontStyle.captionCaps.copyWith(
+                    color: statusColor,
+                    fontSize: isTablet ? AppSpacing.s10.unscaled : null,
+                  ),
+                ),
               ),
             ],
           ),
 
-          SizedBox(height: AppSpacing.lg),
+          SizedBox(height: isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
 
           // Main Row: [Player A Column] - [Adaptive Score] - [Player B Column]
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              _HeaderPlayerColumn(player: matchData.playerA, isWinner: matchData.playerA.isWinner),
+              _HeaderPlayerColumn(player: matchData.playerA, isWinner: matchData.playerA.isWinner, isTablet: isTablet),
 
               // Fitted to shrink automatically on 4-5 set matches without overflow
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: _CenterScoreDisplay(matchData: matchData),
+                    child: _CenterScoreDisplay(matchData: matchData, isTablet: isTablet),
                   ),
                 ),
               ),
 
-              _HeaderPlayerColumn(player: matchData.playerB, isWinner: matchData.playerB.isWinner),
+              _HeaderPlayerColumn(player: matchData.playerB, isWinner: matchData.playerB.isWinner, isTablet: isTablet),
             ],
           ),
 
-          SizedBox(height: AppSpacing.sm),
+          SizedBox(height: isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
 
           // Footer: Round or Stage
-          Text(matchData.tournamentRound ?? '', style: AppFontStyle.captionSmall.copyWith(color: colors.contentMuted)),
+          Text(
+            matchData.tournamentRound ?? '',
+            style: AppFontStyle.captionSmall.copyWith(
+              color: colors.contentMuted,
+              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+            ),
+          ),
         ],
       ),
     );
@@ -210,10 +238,11 @@ class _ExpandedScoreCard extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _HeaderPlayerColumn extends StatelessWidget {
-  const _HeaderPlayerColumn({required this.player, required this.isWinner});
+  const _HeaderPlayerColumn({required this.player, required this.isWinner, this.isTablet = false});
 
   final PlayerEntity player;
   final bool? isWinner;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
@@ -225,6 +254,7 @@ class _HeaderPlayerColumn extends StatelessWidget {
     final textStyle = AppFontStyle.bodyMedium.copyWith(
       color: isEliminated ? colors.contentMuted : colors.contentPrimary,
       decoration: isEliminated ? TextDecoration.lineThrough : TextDecoration.none,
+      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
     );
 
     return GestureDetector(
@@ -232,14 +262,14 @@ class _HeaderPlayerColumn extends StatelessWidget {
         unawaited(PlayerProfileSheet.show(context: context, playerId: player.playerId));
       },
       child: SizedBox(
-        width: 76.w,
+        width: isTablet ? AppSpacing.s80.unscaled : 76.w,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // 1. Avatar (Both will now align at the exact same Y position)
             Container(
-              width: AppSpacing.s40,
-              height: AppSpacing.s40,
+              width: isTablet ? AppSpacing.s40.unscaled : AppSpacing.s40,
+              height: isTablet ? AppSpacing.s40.unscaled : AppSpacing.s40,
               decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surfaceDefault),
               child: ClipOval(
                 child: CachedNetworkImage(
@@ -249,13 +279,13 @@ class _HeaderPlayerColumn extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: AppSpacing.xs),
+            SizedBox(height: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
 
             // 2. Fixed-height Text container sized for exactly 2 lines
             SizedBox(
-              height: 38.w, // Reserves space for 2 lines even if only 1 line exists
+              height: isTablet ? AppSpacing.s38.unscaled : 38.w,
               child: Align(
-                alignment: Alignment.topCenter, // Aligns 1-line text to top line
+                alignment: Alignment.topCenter,
                 child: Text(
                   player.name,
                   textAlign: TextAlign.center,
@@ -277,15 +307,18 @@ class _HeaderPlayerColumn extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _CenterScoreDisplay extends StatelessWidget {
-  const _CenterScoreDisplay({required this.matchData});
+  const _CenterScoreDisplay({required this.matchData, this.isTablet = false});
 
   final MatchEntity matchData;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final playerAScores = matchData.playerA.scores;
     final playerBScores = matchData.playerB.scores;
+
+    final scoreFontSize = isTablet ? AppSpacing.s22.unscaled : AppFontSize.xl;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -300,12 +333,13 @@ class _CenterScoreDisplay extends StatelessWidget {
               isServing: matchData.playerA.isServing,
               isWinner: matchData.playerA.isWinner,
               colors: colors,
+              scoreFontSize: scoreFontSize,
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4.0),
               child: Text(
                 ':',
-                style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentPrimary, fontSize: AppFontSize.xl),
+                style: AppFontStyle.scoreNumeric.copyWith(color: colors.contentPrimary, fontSize: scoreFontSize),
               ),
             ),
             _buildSetScores(
@@ -313,6 +347,7 @@ class _CenterScoreDisplay extends StatelessWidget {
               isServing: matchData.playerB.isServing,
               isWinner: matchData.playerB.isWinner,
               colors: colors,
+              scoreFontSize: scoreFontSize,
             ),
           ],
         ),
@@ -320,7 +355,10 @@ class _CenterScoreDisplay extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Game: ${matchData.playerA.currentGameScore} - ${matchData.playerB.currentGameScore}',
-            style: AppFontStyle.captionLarge.copyWith(color: colors.statusLive),
+            style: AppFontStyle.captionLarge.copyWith(
+              color: colors.statusLive,
+              fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -333,6 +371,7 @@ class _CenterScoreDisplay extends StatelessWidget {
     required bool isServing,
     required bool? isWinner,
     required AppColors colors,
+    required double scoreFontSize,
   }) {
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -352,7 +391,7 @@ class _CenterScoreDisplay extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 2.0),
           child: Text(
             '${score.toTieBreakScore()}${isServingThisSet ? '*' : ''}',
-            style: AppFontStyle.scoreNumeric.copyWith(color: scoreColor, fontSize: AppFontSize.xl),
+            style: AppFontStyle.scoreNumeric.copyWith(color: scoreColor, fontSize: scoreFontSize),
           ),
         );
       }).toList(),
@@ -365,9 +404,10 @@ class _CenterScoreDisplay extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _CollapsedHeaderTitle extends StatelessWidget {
-  const _CollapsedHeaderTitle({required this.matchData});
+  const _CollapsedHeaderTitle({required this.matchData, this.isTablet = false});
 
   final MatchEntity matchData;
+  final bool isTablet;
 
   @override
   Widget build(BuildContext context) {
@@ -383,18 +423,30 @@ class _CollapsedHeaderTitle extends StatelessWidget {
           Flexible(
             child: Text(
               matchData.playerA.name,
-              style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+              style: AppFontStyle.bodyMedium.copyWith(
+                color: colors.contentPrimary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-            child: Text('$aScore : $bScore', style: AppFontStyle.scoreNumeric.copyWith(color: colors.primary)),
+            padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.xs.unscaled : AppSpacing.xs),
+            child: Text(
+              '$aScore : $bScore',
+              style: AppFontStyle.scoreNumeric.copyWith(
+                color: colors.primary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
+            ),
           ),
           Flexible(
             child: Text(
               matchData.playerB.name,
-              style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+              style: AppFontStyle.bodyMedium.copyWith(
+                color: colors.contentPrimary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),

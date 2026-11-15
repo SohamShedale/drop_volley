@@ -17,13 +17,14 @@ class ProfileDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = context.locale;
     final colors = context.colors;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return DefaultTabController(
       length: 2,
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.all(AppSpacing.lg),
+            padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.lg),
             child: PlayerDetailsHeader(player: player),
           ),
 
@@ -37,9 +38,11 @@ class ProfileDetails extends StatelessWidget {
             overlayColor: const WidgetStatePropertyAll(Colors.transparent),
             labelColor: colors.primary,
             unselectedLabelColor: colors.contentMuted,
-            labelStyle: AppFontStyle.labelMedium,
-            unselectedLabelStyle: AppFontStyle.labelMedium,
-            labelPadding: const EdgeInsets.symmetric(horizontal: 20),
+            labelStyle: AppFontStyle.labelMedium.copyWith(fontSize: isTablet ? AppSpacing.s14.unscaled : null),
+            unselectedLabelStyle: AppFontStyle.labelMedium.copyWith(
+              fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+            ),
+            labelPadding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.s20.unscaled : 20),
             tabs: [
               Tab(text: locale.stats),
               Tab(text: locale.tournament),
@@ -48,7 +51,7 @@ class ProfileDetails extends StatelessWidget {
 
           Expanded(
             child: Padding(
-              padding: EdgeInsets.all(AppSpacing.sm),
+              padding: EdgeInsets.all(isTablet ? AppSpacing.sm.unscaled : AppSpacing.sm),
               child: TabBarView(
                 children: [
                   PlayerStats(stats: player.stats),

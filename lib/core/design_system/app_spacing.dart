@@ -48,6 +48,8 @@ final class AppSpacing {
 
   static double get s40 => 40.w;
 
+  static double get s44 => 44.w;
+
   static double get xxl => 48.w;
 
   static double get s52 => 52.w;
@@ -56,13 +58,29 @@ final class AppSpacing {
 
   static double get xxxl => 64.w;
 
+  static double get s70 => 70.w;
+
   static double get s72 => 72.w;
 
   static double get s76 => 76.w;
 
   static double get s80 => 80.w;
 
+  static double get s84 => 84.w;
+
   static double get s90 => 90.w;
+
+  static double get s110 => 110.w;
+
+  static double get s150 => 150.w;
+
+  static double get s280 => 280.w;
+
+  static double get s400 => 400.w;
+
+  static double get s420 => 420.w;
+
+  static double get s600 => 600.w;
 }
 
 extension SpacingUnscaled on double {

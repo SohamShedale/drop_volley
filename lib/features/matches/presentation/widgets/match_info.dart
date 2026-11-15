@@ -19,52 +19,52 @@ class MatchInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final locale = context.locale;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     return SingleChildScrollView(
       key: WidgetKeys.matchInfoTab,
-      padding: EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.all(isTablet ? AppSpacing.md.unscaled : AppSpacing.md),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s10),
+        padding: EdgeInsets.symmetric(
+          horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.s14,
+          vertical: isTablet ? AppSpacing.md.unscaled : AppSpacing.s10,
+        ),
         decoration: BoxDecoration(
           color: colors.surfaceDefault,
-          border: Border.all(color: colors.borderSubtle, width: 2),
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: colors.borderSubtle, width: isTablet ? AppSpacing.xxs.unscaled : 2),
+          borderRadius: BorderRadius.circular(isTablet ? AppSpacing.md.unscaled : AppRadius.lg),
         ),
         child: Column(
-          spacing: AppSpacing.s10,
+          spacing: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10,
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               locale.tournamentAndEventDataLabel,
-              style: AppFontStyle.bodyMedium.copyWith(color: colors.contentPrimary),
+              style: AppFontStyle.bodyMedium.copyWith(
+                color: colors.contentPrimary,
+                fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+              ),
             ),
 
-            SizedBox(height: AppSpacing.s10),
+            SizedBox(height: isTablet ? AppSpacing.s10.unscaled : AppSpacing.s10),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(locale.tournament, style: AppFontStyle.labelSmall.copyWith(color: colors.contentMuted)),
-                Text(tournamentName, style: AppFontStyle.labelMedium.copyWith(color: colors.contentPrimary)),
-              ],
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(locale.tournamentType, style: AppFontStyle.labelSmall.copyWith(color: colors.contentMuted)),
-                Text(tournamentType, style: AppFontStyle.labelMedium.copyWith(color: colors.contentPrimary)),
-              ],
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(locale.round, style: AppFontStyle.labelSmall.copyWith(color: colors.contentMuted)),
                 Text(
-                  matchEntity.tournamentRound ?? '',
-                  style: AppFontStyle.labelMedium.copyWith(color: colors.contentPrimary),
+                  locale.tournament,
+                  style: AppFontStyle.labelSmall.copyWith(
+                    color: colors.contentMuted,
+                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                  ),
+                ),
+                Text(
+                  tournamentName,
+                  style: AppFontStyle.labelMedium.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
                 ),
               ],
             ),
@@ -72,11 +72,60 @@ class MatchInfo extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(locale.eventDateAndTime, style: AppFontStyle.labelSmall.copyWith(color: colors.contentMuted)),
+                Text(
+                  locale.tournamentType,
+                  style: AppFontStyle.labelSmall.copyWith(
+                    color: colors.contentMuted,
+                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                  ),
+                ),
+                Text(
+                  tournamentType,
+                  style: AppFontStyle.labelMedium.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
+                ),
+              ],
+            ),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  locale.round,
+                  style: AppFontStyle.labelSmall.copyWith(
+                    color: colors.contentMuted,
+                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                  ),
+                ),
+                Text(
+                  matchEntity.tournamentRound ?? '',
+                  style: AppFontStyle.labelMedium.copyWith(
+                    color: colors.contentPrimary,
+                    fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                  ),
+                ),
+              ],
+            ),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  locale.eventDateAndTime,
+                  style: AppFontStyle.labelSmall.copyWith(
+                    color: colors.contentMuted,
+                    fontSize: isTablet ? AppSpacing.s12.unscaled : null,
+                  ),
+                ),
                 if (matchEntity.isScheduled)
                   Text(
                     '${matchEntity.scheduledDate}, ${matchEntity.scheduledTime?.to12HourFormat() ?? ''}',
-                    style: AppFontStyle.labelMedium.copyWith(color: colors.contentPrimary),
+                    style: AppFontStyle.labelMedium.copyWith(
+                      color: colors.contentPrimary,
+                      fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                    ),
                   ),
               ],
             ),

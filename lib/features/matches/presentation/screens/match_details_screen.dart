@@ -52,6 +52,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
     final locale = context.locale;
     final tabs = _gettabs(locale);
     final topPadding = MediaQuery.of(context).padding.top;
+    final isTablet = MediaQuery.sizeOf(context).shortestSide >= 600;
 
     if (widget.matchEntity == null) {
       return const MatchUnavailableView();
@@ -74,12 +75,14 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
                         topPadding: topPadding,
                         tournamentName: widget.tournamentName,
                         matchData: match,
+                        isTablet: isTablet,
                       ),
                     ),
 
                     SliverPersistentHeader(
                       pinned: true,
                       delegate: PinnedTabsDelegate(
+                        tabHeight: isTablet ? AppSpacing.xxl.unscaled : 64,
                         tabBar: TabBar(
                           controller: _tabController,
                           isScrollable: true,
@@ -89,13 +92,25 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> with SingleTick
                             color: colors.statusLive,
                             borderRadius: BorderRadius.circular(AppRadius.full),
                           ),
-                          indicatorPadding: EdgeInsets.symmetric(vertical: AppSpacing.s6, horizontal: AppSpacing.xxs),
+                          indicatorPadding: EdgeInsets.symmetric(
+                            vertical: isTablet ? AppSpacing.s6.unscaled : AppSpacing.s6,
+                            horizontal: isTablet ? AppSpacing.xxs.unscaled : AppSpacing.xxs,
+                          ),
                           splashBorderRadius: BorderRadius.circular(AppRadius.full),
-                          padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                          labelStyle: AppFontStyle.labelMedium.copyWith(color: colors.onPrimary),
+                          padding: EdgeInsets.symmetric(horizontal: isTablet ? AppSpacing.md.unscaled : AppSpacing.sm),
+                          labelStyle: AppFontStyle.labelMedium.copyWith(
+                            color: colors.onPrimary,
+                            fontSize: isTablet ? AppSpacing.s14.unscaled : null,
+                          ),
                           unselectedLabelColor: colors.contentMuted,
+                          unselectedLabelStyle: TextStyle(fontSize: isTablet ? AppSpacing.s14.unscaled : null),
                           dividerColor: Colors.transparent,
-                          tabs: tabs.map((title) => Tab(height: AppSpacing.xxl, text: title)).toList(),
+                          tabs: tabs
+                              .map(
+                                (title) =>
+                                    Tab(height: isTablet ? AppSpacing.s40.unscaled : AppSpacing.xxl, text: title),
+                              )
+                              .toList(),
                         ),
                       ),
                     ),
