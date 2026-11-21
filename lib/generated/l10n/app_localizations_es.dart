@@ -163,8 +163,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get system => 'Sistema';
 
   @override
-  String get shareAppMessage =>
-      '¡Únete a mí en DropVolley para organizar y jugar partidos! Descárgala aquí: https://dropvolley.com';
+  String shareAppMessage(String appLink) {
+    return '¡Únete a mí en DropVolley para organizar y jugar partidos! Descárgala aquí: https://dropvolley.com';
+  }
 
   @override
   String get shareAppSubject => '¡Echa un vistazo a DropVolley!';

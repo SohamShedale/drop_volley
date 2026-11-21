@@ -13,4 +13,8 @@ final class AppConstants {
   static String privacyPolicyWebPageUrl = 'https://sites.google.com/view/dropvolley/privacy-policy';
 
   static String termsOfServiceWebPageUrl = 'https://sites.google.com/view/dropvolley/terms-of-service';
+
+  static String appStoreAppLink = 'https://apps.apple.com/in/app/dropvolley-tennis-scores/id6829404075';
+
+  static String playStoreAppLink = '';
 }

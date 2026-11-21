@@ -393,8 +393,8 @@ abstract class AppLocalizations {
   /// No description provided for @shareAppMessage.
   ///
   /// In en, this message translates to:
-  /// **'Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com'**
-  String get shareAppMessage;
+  /// **'Join me on DropVolley! Follow tennis matches, track live scores, explore player rankings, and stay updated with your favourite players and tournaments. Download now: {appLink}'**
+  String shareAppMessage(String appLink);
 
   /// No description provided for @shareAppSubject.
   ///

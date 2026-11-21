@@ -62,7 +62,14 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "shareAppMessage": "Join me on DropVolley to organize and play volleyball matches! Download here: https://dropvolley.com",
+    "shareAppMessage": "Join me on DropVolley! Follow tennis matches, track live scores, explore player rankings, and stay updated with your favourite players and tournaments. Download now: {appLink}",
+    "@shareAppMessage": {
+        "placeholders": {
+            "appLink": {
+                "type": "String"
+            }
+        }
+    },
     "shareAppSubject": "Check out DropVolley!",
     "supportSubject": "We're here to help",
     "supportMessage": "Have a question, feedback, or need help with your Drop Volley account? Send an email to our dedicated support team.",

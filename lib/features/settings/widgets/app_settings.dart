@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'package:drop_volley/core/constants/app_constants.dart';
 import 'package:drop_volley/core/design_system/app_font_style.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
@@ -31,9 +33,14 @@ class AppSettings extends StatelessWidget {
           icon: AppIcons.share,
           title: locale.shareApp,
           onTap: () {
-            // TODO: Change message and subject for sharing app.
             unawaited(
-              ShareService.shareApp(context: context, message: locale.shareAppMessage, subject: locale.shareAppSubject),
+              ShareService.shareApp(
+                context: context,
+                message: locale.shareAppMessage(
+                  Platform.isIOS ? AppConstants.appStoreAppLink : AppConstants.playStoreAppLink,
+                ),
+                subject: locale.shareAppSubject,
+              ),
             );
           },
         ),
