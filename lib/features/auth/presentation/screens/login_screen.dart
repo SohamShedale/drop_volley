@@ -139,19 +139,6 @@ class LoginScreen extends StatelessWidget {
                                   backgroundColor: colors.surfaceDefault,
                                   textColor: colors.contentPrimary,
                                 ),
-                                facebookButton: AuthProviderButton(
-                                  key: WidgetKeys.facebookSignInButton,
-                                  defaultLabel: locale.continueSignInMessage(AuthProviderType.facebook.displayName),
-                                  selectedLabel: locale.connectingSignInMessage(AuthProviderType.facebook.displayName),
-                                  iconPath: AppAssets.facebookIcon,
-                                  isSelected: loadingProvider == AuthProviderType.facebook,
-                                  isLoading: loadingProvider == AuthProviderType.facebook,
-                                  onPressed: () {
-                                    context.read<AuthBloc>().add(SignInRequested(AuthProviderType.facebook));
-                                  },
-                                  backgroundColor: colors.surfaceDefault,
-                                  textColor: colors.contentPrimary,
-                                ),
                                 reviewerButton: reviewAccessEnabled
                                     ? Center(
                                         child: TextButton(

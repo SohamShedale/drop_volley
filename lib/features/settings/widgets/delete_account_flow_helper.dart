@@ -171,8 +171,6 @@ final class DeleteAccountFlowHelper {
           height: iconSize,
           colorFilter: ColorFilter.mode(colors.contentPrimary, BlendMode.srcIn),
         );
-      case AuthProviderType.facebook:
-        return SvgPicture.asset(AppAssets.facebookIcon, width: iconSize, height: iconSize);
       case AuthProviderType.email:
         return Icon(AppIcons.emailOutline, color: colors.contentPrimary, size: iconSize);
     }

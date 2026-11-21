@@ -16,8 +16,6 @@ void main() {
       expect(find.byKey(const Key('apple')), findsOneWidget);
 
       expect(find.byKey(const Key('google')), findsOneWidget);
-
-      expect(find.byKey(const Key('facebook')), findsOneWidget);
     });
 
     testWidgets('hides apple button when apple sign in is disabled', (tester) async {
@@ -28,8 +26,6 @@ void main() {
       expect(find.byKey(const Key('apple')), findsNothing);
 
       expect(find.byKey(const Key('google')), findsOneWidget);
-
-      expect(find.byKey(const Key('facebook')), findsOneWidget);
     });
 
     testWidgets('shows reviewer button when provided', (tester) async {
@@ -58,7 +54,6 @@ Widget createProviders({bool showApple = true, Widget? reviewerButton}) {
     showApple: showApple,
     appleButton: const Text('Apple', key: Key('apple')),
     googleButton: const Text('Google', key: Key('google')),
-    facebookButton: const Text('Facebook', key: Key('facebook')),
     reviewerButton: reviewerButton,
   );
 }

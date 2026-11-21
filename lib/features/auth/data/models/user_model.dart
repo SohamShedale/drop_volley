@@ -81,7 +81,6 @@ class UserModel extends Equatable {
       provider: switch (providerId) {
         'google.com' => AuthProviderType.google,
         'apple.com' => AuthProviderType.apple,
-        'facebook.com' => AuthProviderType.facebook,
         'password' => AuthProviderType.email,
         _ => AuthProviderType.google,
       },

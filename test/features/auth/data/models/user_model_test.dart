@@ -73,15 +73,15 @@ void main() {
       expect(result.provider, AuthProviderType.apple);
     });
 
-    test('should map facebook provider correctly', () {
+    test('should fallback to google provider for unmapped provider', () {
       // Arrange
-      final model = TestData.userModel.copyWith(providerId: 'facebook.com');
+      final model = TestData.userModel.copyWith(providerId: 'unmapped.com');
 
       // Act
       final result = model.toEntity();
 
       // Assert
-      expect(result.provider, AuthProviderType.facebook);
+      expect(result.provider, AuthProviderType.google);
     });
 
     test('should use email prefix when display name is null', () {

@@ -29,10 +29,6 @@
 	    <string>mailto</string>
 	    <string>https</string>
 	    <string>http</string>
-	    <string>fbapi</string>
-	    <string>fb-messenger-share-api</string>
-	    <string>fbauth2</string>
-	    <string>fbshareextension</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -76,12 +72,6 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>FacebookDisplayName</key>
-	<string>$(FACEBOOK_DISPLAY_NAME)</string>
-	<key>FacebookAppID</key>
-	<string>$(FACEBOOK_APP_ID)</string>
-	<key>FacebookClientToken</key>
-	<string>$(FACEBOOK_CLIENT_TOKEN)</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 	    <dict>
@@ -90,12 +80,6 @@
 	            <string>$(GOOGLE_REVERSED_CLIENT_ID)</string>
 	        </array>
 	    </dict>
-		<dict>
-        	<key>CFBundleURLSchemes</key>
-        	<array>
-            	<string>fb$(FACEBOOK_APP_ID)</string>
-        	</array>
-    	</dict>
 	</array>
 </dict>
 </plist>

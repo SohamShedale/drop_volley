@@ -10,7 +10,6 @@ class AuthProviders extends StatelessWidget {
     required this.showApple,
     required this.appleButton,
     required this.googleButton,
-    required this.facebookButton,
     this.reviewerButton,
   });
 
@@ -20,7 +19,6 @@ class AuthProviders extends StatelessWidget {
   final bool showApple;
   final Widget appleButton;
   final Widget googleButton;
-  final Widget facebookButton;
   final Widget? reviewerButton;
 
   @override
@@ -46,7 +44,6 @@ class AuthProviders extends StatelessWidget {
         ),
         if (showApple) appleButton,
         googleButton,
-        facebookButton,
         ?reviewerButton,
       ],
     );

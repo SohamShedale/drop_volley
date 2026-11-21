@@ -11,7 +11,6 @@ final class AppAssets {
   static const String lightThemeLogo = '$_appLogos/light_theme_logo.png';
 
   static const String googleIcon = '$_appSvg/google_icon.svg';
-  static const String facebookIcon = '$_appSvg/facebook_icon.svg';
   static const String appleIcon = '$_appSvg/apple_icon.svg';
   static const String logo = '$_appSvg/logo.svg';
 }

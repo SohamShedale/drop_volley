@@ -1,6 +1,6 @@
 enum StartupDestination { login, home }
 
-enum AuthProviderType { google, apple, facebook, email }
+enum AuthProviderType { google, apple, email }
 
 enum AppThemes { light, dark, system }
 

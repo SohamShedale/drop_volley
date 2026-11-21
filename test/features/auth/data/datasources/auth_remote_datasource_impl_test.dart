@@ -5,7 +5,6 @@ import 'package:drop_volley/core/firebase/firebase_collection_names.dart';
 import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasource_impl.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:mocktail/mocktail.dart';
@@ -14,7 +13,6 @@ import '../../../../helpers/firebase_user_stub.dart';
 import '../../../../helpers/google_sign_in_stub.dart';
 import '../../../../helpers/test_data.dart';
 import '../../../../mocks/auth/mock_apple_sign_in_service.dart';
-import '../../../../mocks/firebase/mock_facebook_auth.dart';
 import '../../../../mocks/firebase/mock_firebase.dart';
 import '../../../../mocks/firebase/mock_firebase_auth.dart';
 import '../../../../mocks/firebase/mock_google_sign_in.dart';
@@ -23,7 +21,6 @@ import '../../../../mocks/mock_logger.dart';
 void main() {
   late MockFirebaseAuth firebaseAuth;
   late MockGoogleSignIn googleSignIn;
-  late MockFacebookAuth facebookAuth;
   late MockAppleSignInService appleSignInService;
   late FakeFirebaseFirestore firestore;
   late MockLogger logger;
@@ -32,25 +29,16 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(AuthCredential(providerId: '', signInMethod: ''));
-    registerFallbackValue(LoginTracking.enabled);
   });
 
   setUp(() {
     firebaseAuth = MockFirebaseAuth();
     googleSignIn = MockGoogleSignIn();
-    facebookAuth = MockFacebookAuth();
     appleSignInService = MockAppleSignInService();
     firestore = FakeFirebaseFirestore();
     logger = MockLogger();
 
-    datasource = AuthRemoteDatasourceImpl(
-      firebaseAuth,
-      googleSignIn,
-      facebookAuth,
-      appleSignInService,
-      firestore,
-      logger,
-    );
+    datasource = AuthRemoteDatasourceImpl(firebaseAuth, googleSignIn, appleSignInService, firestore, logger);
   });
 
   group('signIn - Google', () {
@@ -162,205 +150,6 @@ void main() {
 
       // Act & Assert
       await expectLater(() => datasource.signIn(AuthProviderType.google), throwsA(isA<ServerException>()));
-    });
-  });
-
-  group('signin - Facebook', () {
-    test('returns UserModel when facebook sign in succeeds', () async {
-      // Arrange
-      final loginResult = MockLoginResult();
-      final accessToken = MockAccessToken();
-
-      final firebaseUser = MockUser();
-      final metadata = MockUserMetadata();
-      final provider = MockUserInfo();
-
-      final userCredential = MockUserCredential();
-      final additionalUserInfo = MockAdditionalUserInfo();
-
-      FirebaseUserStub.stub(user: firebaseUser, metadata: metadata, provider: provider, model: TestData.userModel);
-
-      when(() => loginResult.status).thenReturn(LoginStatus.success);
-
-      when(() => loginResult.accessToken).thenReturn(accessToken);
-
-      when(() => accessToken.tokenString).thenReturn('facebook-token');
-
-      when(() => userCredential.user).thenReturn(firebaseUser);
-
-      when(() => userCredential.additionalUserInfo).thenReturn(additionalUserInfo);
-
-      when(() => additionalUserInfo.isNewUser).thenReturn(true);
-
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenAnswer((_) async => loginResult);
-
-      when(() => firebaseAuth.signInWithCredential(any())).thenAnswer((_) async => userCredential);
-
-      // Act
-      final result = await datasource.signIn(AuthProviderType.facebook);
-
-      // Assert
-      expect(result, TestData.userModel);
-
-      final snapshot = await firestore
-          .collection(FirebaseCollectionNames.usersCollection)
-          .doc(TestData.userModel.id)
-          .get();
-
-      expect(snapshot.exists, true);
-
-      verify(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).called(1);
-
-      verify(() => firebaseAuth.signInWithCredential(any())).called(1);
-    });
-
-    test('throws UserCancelledException when facebook login is cancelled', () async {
-      // Arrange
-      final loginResult = MockLoginResult();
-
-      when(() => loginResult.status).thenReturn(LoginStatus.cancelled);
-
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenAnswer((_) async => loginResult);
-
-      // Act & Assert
-      await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<UserCancelledException>()));
-
-      verify(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).called(1);
-
-      verifyNever(() => firebaseAuth.signInWithCredential(any()));
-    });
-
-    test('throws ServerException when facebook login fails', () async {
-      // Arrange
-      final loginResult = MockLoginResult();
-
-      when(() => loginResult.status).thenReturn(LoginStatus.failed);
-
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenAnswer((_) async => loginResult);
-
-      // Act & Assert
-      await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));
-    });
-
-    test('throws ServerException when facebook access token is null', () async {
-      // Arrange
-      final loginResult = MockLoginResult();
-
-      when(() => loginResult.status).thenReturn(LoginStatus.success);
-
-      when(() => loginResult.accessToken).thenReturn(null);
-
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenAnswer((_) async => loginResult);
-
-      // Act & Assert
-      await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));
-
-      verifyNever(() => firebaseAuth.signInWithCredential(any()));
-    });
-
-    test('throws mapped exception when firebase authentication fails', () async {
-      // Arrange
-      final loginResult = MockLoginResult();
-      final accessToken = MockAccessToken();
-
-      when(() => loginResult.status).thenReturn(LoginStatus.success);
-
-      when(() => loginResult.accessToken).thenReturn(accessToken);
-
-      when(() => accessToken.tokenString).thenReturn('facebook-token');
-
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenAnswer((_) async => loginResult);
-
-      when(
-        () => firebaseAuth.signInWithCredential(any()),
-      ).thenThrow(FirebaseAuthException(code: FirebaseAuthErrorCodes.invalidCredential));
-
-      // Act & Assert
-      await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<InvalidCredentialException>()));
-    });
-
-    test('throws ServerException when firebase returns null user', () async {
-      // Arrange
-      final loginResult = MockLoginResult();
-      final accessToken = MockAccessToken();
-      final userCredential = MockUserCredential();
-
-      when(() => loginResult.status).thenReturn(LoginStatus.success);
-
-      when(() => loginResult.accessToken).thenReturn(accessToken);
-
-      when(() => accessToken.tokenString).thenReturn('facebook-token');
-
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenAnswer((_) async => loginResult);
-
-      when(() => userCredential.user).thenReturn(null);
-
-      when(() => firebaseAuth.signInWithCredential(any())).thenAnswer((_) async => userCredential);
-
-      // Act & Assert
-      await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));
-    });
-
-    test('throws ServerException when unexpected exception occurs', () async {
-      // Arrange
-      when(
-        () => facebookAuth.login(
-          permissions: any(named: 'permissions'),
-          loginTracking: any(named: 'loginTracking'),
-          nonce: any(named: 'nonce'),
-        ),
-      ).thenThrow(Exception('Unexpected'));
-
-      // Act & Assert
-      await expectLater(() => datasource.signIn(AuthProviderType.facebook), throwsA(isA<ServerException>()));
     });
   });
 
@@ -725,7 +514,6 @@ void main() {
     test('signs out from all providers', () async {
       // Arrange
       when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
       when(() => firebaseAuth.signOut()).thenAnswer((_) async {});
 
       // Act
@@ -733,23 +521,19 @@ void main() {
 
       // Assert
       verify(() => googleSignIn.signOut()).called(1);
-      verify(() => facebookAuth.logOut()).called(1);
       verify(() => firebaseAuth.signOut()).called(1);
 
       verifyNoMoreInteractions(googleSignIn);
-      verifyNoMoreInteractions(facebookAuth);
       verifyNoMoreInteractions(firebaseAuth);
     });
 
     test('still signs out of Firebase when a provider SDK sign-out fails', () async {
       when(() => googleSignIn.signOut()).thenThrow(Exception('provider unavailable'));
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
       when(() => firebaseAuth.signOut()).thenAnswer((_) async {});
 
       await datasource.signOut();
 
       verify(() => googleSignIn.signOut()).called(1);
-      verify(() => facebookAuth.logOut()).called(1);
       verify(() => firebaseAuth.signOut()).called(1);
     });
   });
@@ -785,9 +569,6 @@ void main() {
               nonce: any(named: 'nonce'),
             ),
           ).thenAnswer((_) async => appleCredential);
-        case AuthProviderType.facebook:
-          when(() => mockProviderInfo.providerId).thenReturn('facebook.com');
-          when(() => user.providerData).thenReturn([mockProviderInfo]);
       }
     }
 
@@ -811,7 +592,6 @@ void main() {
       when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
       when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
 
       // Seed user profile document
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
@@ -861,7 +641,6 @@ void main() {
       verify(() => firebaseAuth.currentUser).called(1);
       verify(() => user.delete()).called(1);
       verify(() => googleSignIn.signOut()).called(1);
-      verify(() => facebookAuth.logOut()).called(1);
     });
 
     test('reauthenticates and deletes account when explicit provider credentials are provided', () async {
@@ -873,7 +652,6 @@ void main() {
       when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
       when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
       stubReauth(user, provider: AuthProviderType.google);
 
       // Seed user profile document
@@ -990,7 +768,6 @@ void main() {
       when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
       when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
       stubReauth(user);
 
       // Seed only the subcollection, no parent document
@@ -1023,7 +800,6 @@ void main() {
       when(() => user.uid).thenReturn(uid);
       when(() => user.delete()).thenAnswer((_) async {});
       when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
       stubReauth(user);
 
       await firestore.collection(FirebaseCollectionNames.usersCollection).doc(uid).set({'name': 'Soham'});
@@ -1065,7 +841,6 @@ void main() {
       when(() => user1.uid).thenReturn(uid1);
       when(() => user1.delete()).thenAnswer((_) async {});
       when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-      when(() => facebookAuth.logOut()).thenAnswer((_) async {});
       stubReauth(user1);
 
       // Seed user 1 data

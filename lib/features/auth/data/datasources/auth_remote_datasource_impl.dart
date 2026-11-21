@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/errors/exceptions.dart';
@@ -11,7 +9,6 @@ import 'package:drop_volley/features/auth/data/datasources/auth_remote_datasourc
 import 'package:drop_volley/features/auth/data/models/user_model.dart';
 import 'package:drop_volley/features/auth/data/services/apple_sign_in_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -19,7 +16,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   AuthRemoteDatasourceImpl(
     this._firebaseAuth,
     this._googleSignIn,
-    this._facebookAuth,
     this._appleSignInService,
     this._firestore,
     this._logger,
@@ -27,7 +23,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
 
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
-  final FacebookAuth _facebookAuth;
   final AppleSignInService _appleSignInService;
   final FirebaseFirestore _firestore;
   final AppLogger _logger;
@@ -40,7 +35,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       final user = switch (provider) {
         AuthProviderType.google => await _signInWithGoogle(),
         AuthProviderType.apple => await _signInWithApple(),
-        AuthProviderType.facebook => await _signInWithFacebook(),
         AuthProviderType.email => throw UnsupportedError(
           'Email provider requires email and password. Use signInWithEmailAndPassword instead.',
         ),
@@ -113,12 +107,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     } catch (e, stackTrace) {
       _logger.warning('Google provider sign-out failed', error: e, stackTrace: stackTrace);
     }
-
-    try {
-      await _facebookAuth.logOut();
-    } catch (e, stackTrace) {
-      _logger.warning('Facebook provider sign-out failed', error: e, stackTrace: stackTrace);
-    }
   }
 
   @override
@@ -136,7 +124,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       final type = switch (info.providerId) {
         'google.com' => AuthProviderType.google,
         'apple.com' => AuthProviderType.apple,
-        'facebook.com' => AuthProviderType.facebook,
         'password' => AuthProviderType.email,
         _ => null,
       };
@@ -259,60 +246,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
           throw const UserCancelledException();
         } catch (e, stackTrace) {
           if (e is AppException) rethrow;
-          _handleSignInException(e, stackTrace);
-        }
-
-      case AuthProviderType.facebook:
-        try {
-          if (Platform.isIOS) {
-            final rawNonce = generateNoncee();
-            final hashedNonce = sha256ofString(rawNonce);
-
-            final LoginResult loginResult = await _facebookAuth.login(
-              permissions: ['public_profile', 'email'],
-              loginTracking: LoginTracking.limited,
-              nonce: hashedNonce,
-            );
-
-            if (loginResult.status == LoginStatus.cancelled) {
-              throw const UserCancelledException();
-            }
-
-            if (loginResult.status != LoginStatus.success) {
-              _logger.error('Facebook Limited Login failed during reauthentication: ${loginResult.message}');
-              throw const ServerException();
-            }
-
-            final AccessToken? accessToken = loginResult.accessToken;
-            if (accessToken == null || accessToken is! LimitedToken) {
-              _logger.error('Facebook did not return a valid Limited Login token');
-              throw const ServerException();
-            }
-
-            return OAuthProvider('facebook.com').credential(idToken: accessToken.tokenString, rawNonce: rawNonce);
-          } else {
-            final LoginResult loginResult = await _facebookAuth.login(permissions: ['public_profile', 'email']);
-
-            if (loginResult.status == LoginStatus.cancelled) {
-              throw const UserCancelledException();
-            }
-
-            if (loginResult.status != LoginStatus.success) {
-              _logger.error('Facebook login failed during reauthentication: ${loginResult.message}');
-              throw const ServerException();
-            }
-
-            final AccessToken? accessToken = loginResult.accessToken;
-            if (accessToken == null) {
-              _logger.error('Facebook returned null access token');
-              throw const ServerException();
-            }
-
-            return FacebookAuthProvider.credential(accessToken.tokenString);
-          }
-        } on AppException {
-          rethrow;
-        } catch (e, stackTrace) {
           _handleSignInException(e, stackTrace);
         }
 
@@ -490,74 +423,6 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     } on SignInWithAppleException catch (_, stackTrace) {
       _logger.error('User cancelled sign-in', stackTrace: stackTrace);
       throw const UserCancelledException();
-    } catch (e, stackTrace) {
-      _handleSignInException(e, stackTrace);
-    }
-  }
-
-  Future<UserModel> _signInWithFacebook() async {
-    try {
-      late final OAuthCredential credential;
-
-      if (Platform.isIOS) {
-        // Generate raw nonce and its SHA-256 hash.
-        final rawNonce = generateNoncee();
-        final hashedNonce = sha256ofString(rawNonce);
-
-        // Facebook Limited Login.
-        final LoginResult loginResult = await _facebookAuth.login(
-          permissions: ['public_profile', 'email'],
-          loginTracking: LoginTracking.limited,
-          nonce: hashedNonce,
-        );
-
-        if (loginResult.status == LoginStatus.cancelled) {
-          throw const UserCancelledException();
-        }
-
-        if (loginResult.status != LoginStatus.success) {
-          _logger.error('Facebook Limited Login failed: ${loginResult.message}');
-          throw const ServerException();
-        }
-
-        final AccessToken? accessToken = loginResult.accessToken;
-
-        if (accessToken == null || accessToken is! LimitedToken) {
-          _logger.error('Facebook did not return a valid Limited Login token');
-          throw const ServerException();
-        }
-
-        credential = OAuthProvider('facebook.com').credential(idToken: accessToken.tokenString, rawNonce: rawNonce);
-      } else {
-        // Android: Classic Facebook Login.
-        final LoginResult loginResult = await _facebookAuth.login(permissions: ['public_profile', 'email']);
-
-        if (loginResult.status == LoginStatus.cancelled) {
-          throw const UserCancelledException();
-        }
-
-        if (loginResult.status != LoginStatus.success) {
-          _logger.error('Facebook login failed: ${loginResult.message}');
-          throw const ServerException();
-        }
-
-        final AccessToken? accessToken = loginResult.accessToken;
-
-        if (accessToken == null) {
-          _logger.error('Facebook returned null access token');
-          throw const ServerException();
-        }
-
-        credential = FacebookAuthProvider.credential(accessToken.tokenString);
-      }
-
-      final UserCredential userCredential = await _firebaseAuth.signInWithCredential(credential);
-
-      final UserModel userModel = await _finalizeSignIn(userCredential);
-
-      _logger.info('Sign-in with Facebook successful. User: ${userModel.id}');
-
-      return userModel;
     } catch (e, stackTrace) {
       _handleSignInException(e, stackTrace);
     }

@@ -9,7 +9,6 @@ abstract final class WidgetKeys {
 
   // Auth Buttons
   static const googleSignInButton = Key('google_sign_in_button');
-  static const facebookSignInButton = Key('facebook_sign_in_button');
   static const appleSignInButton = Key('apple_sign_in_button');
 
   // Auth Provider Button
