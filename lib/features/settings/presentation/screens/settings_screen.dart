@@ -7,7 +7,7 @@ import 'package:drop_volley/features/settings/widgets/account_settings.dart';
 import 'package:drop_volley/features/settings/widgets/app_settings.dart';
 import 'package:drop_volley/features/settings/widgets/preferences_settings.dart';
 import 'package:drop_volley/features/settings/widgets/support_and_privacy_settings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

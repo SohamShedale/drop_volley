@@ -4,8 +4,8 @@ import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TourImage extends StatefulWidget {
   const TourImage({super.key, required this.tourId, required this.imagePath, required this.imageUrl});

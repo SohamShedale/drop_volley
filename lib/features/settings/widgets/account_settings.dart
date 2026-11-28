@@ -15,9 +15,9 @@ import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:drop_volley/features/settings/widgets/delete_account_flow_helper.dart';
 import 'package:drop_volley/features/settings/widgets/settings_menu_container.dart';
 import 'package:drop_volley/features/settings/widgets/settings_tile.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AccountSettings extends StatelessWidget {
   const AccountSettings({super.key});

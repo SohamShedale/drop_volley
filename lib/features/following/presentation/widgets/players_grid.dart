@@ -13,8 +13,8 @@ import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
 import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_sheet_helper.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlayersGrid extends StatelessWidget {
   const PlayersGrid({super.key, required this._scrollController, required this.players, required this.isSearching});

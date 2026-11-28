@@ -4,10 +4,10 @@ import 'package:drop_volley/app/theme/app_theme.dart';
 import 'package:drop_volley/core/design_system/app_icons.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FakeNavigationShell extends StatefulWidget implements StatefulNavigationShell {
   const FakeNavigationShell({super.key, this.currentIndex = 0});

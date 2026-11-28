@@ -1,5 +1,5 @@
 import 'package:drop_volley/core/extensions/theme_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PinnedTabsDelegate extends SliverPersistentHeaderDelegate {
   const PinnedTabsDelegate({required this.tabBar, this.tabHeight = 64});

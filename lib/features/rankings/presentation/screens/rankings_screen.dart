@@ -18,8 +18,8 @@ import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/rankings/presentation/bloc/rankings_bloc.dart';
 import 'package:drop_volley/features/rankings/presentation/widgets/rank_tile.dart';
 import 'package:drop_volley/features/rankings/presentation/widgets/ranking_screen_shimmer.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RankingsScreen extends StatefulWidget {
   const RankingsScreen({super.key});

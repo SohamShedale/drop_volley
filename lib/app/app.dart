@@ -14,10 +14,10 @@ import 'package:drop_volley/features/matches/presentation/cubit/live_cubit.dart'
 import 'package:drop_volley/features/rankings/presentation/bloc/rankings_bloc.dart';
 import 'package:drop_volley/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class App extends StatefulWidget {
   const App({

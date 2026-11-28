@@ -16,9 +16,9 @@ import 'package:drop_volley/features/matches/presentation/widgets/match_overview
 import 'package:drop_volley/features/matches/presentation/widgets/match_points_tab.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/match_unavailable_view.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockMatchDetailsBloc extends MockBloc<MatchDetailsEvent, MatchDetailsState> implements MatchDetailsBloc {}

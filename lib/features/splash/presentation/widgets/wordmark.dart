@@ -2,7 +2,7 @@ import 'package:drop_volley/core/design_system/app_font_size.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Wordmark extends StatelessWidget {
   const Wordmark({super.key});

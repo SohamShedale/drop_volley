@@ -6,7 +6,7 @@ import 'package:drop_volley/features/player-profile/domain/entities/player_profi
 import 'package:drop_volley/features/player-profile/presentation/widgets/player_details_header.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/player_stats.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/player_tournaments.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfileDetails extends StatelessWidget {
   const ProfileDetails({super.key, required this.player});

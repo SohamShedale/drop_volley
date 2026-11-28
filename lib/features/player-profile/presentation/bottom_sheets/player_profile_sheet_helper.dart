@@ -2,7 +2,7 @@ import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_bottomsheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class PlayerProfileSheet {
   static Future<void> show({required BuildContext context, required int playerId}) {

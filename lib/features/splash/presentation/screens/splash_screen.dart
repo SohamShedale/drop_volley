@@ -6,9 +6,9 @@ import 'package:drop_volley/features/splash/presentation/bloc/splash_event.dart'
 import 'package:drop_volley/features/splash/presentation/painter/aero_ball_painter.dart';
 import 'package:drop_volley/features/splash/presentation/painter/championship_court_painter.dart';
 import 'package:drop_volley/features/splash/presentation/widgets/wordmark.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

@@ -9,7 +9,7 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/dynamic_country_flag.dart';
 import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_sheet_helper.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RankTile extends StatelessWidget {
   const RankTile({super.key, required this.rank});

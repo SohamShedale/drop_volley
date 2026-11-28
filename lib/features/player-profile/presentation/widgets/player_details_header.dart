@@ -7,7 +7,7 @@ import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/dynamic_country_flag.dart';
 import 'package:drop_volley/features/player-profile/domain/entities/player_profile_entity.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlayerDetailsHeader extends StatelessWidget {
   const PlayerDetailsHeader({super.key, required this.player});

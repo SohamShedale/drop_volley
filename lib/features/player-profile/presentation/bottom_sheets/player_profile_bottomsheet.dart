@@ -8,8 +8,8 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/player-profile/presentation/bloc/player_profile_details_bloc.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/player_profile_shimmer.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/profile_details.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlayerProfileBottomsheet extends StatelessWidget {
   const PlayerProfileBottomsheet({super.key, required this.playerId});

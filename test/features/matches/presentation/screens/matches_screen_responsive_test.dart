@@ -22,10 +22,10 @@ import 'package:drop_volley/features/matches/presentation/widgets/match_accordio
 import 'package:drop_volley/features/matches/presentation/widgets/no_fixtures_widget.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/unable_to_load.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../mocks/core/mock_snackbar_service.dart';

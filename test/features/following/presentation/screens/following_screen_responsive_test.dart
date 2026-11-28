@@ -8,10 +8,10 @@ import 'package:drop_volley/features/following/presentation/screens/following_sc
 import 'package:drop_volley/features/following/presentation/widgets/grid_shimmer.dart';
 import 'package:drop_volley/features/rankings/domain/entities/rankings_entity.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockFollowingBloc extends MockBloc<FollowingEvent, FollowingState> implements FollowingBloc {}

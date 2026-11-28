@@ -1,8 +1,8 @@
 import 'package:drop_volley/core/settings/settings_state.dart';
 import 'package:drop_volley/core/storage/app_storage.dart';
 import 'package:drop_volley/core/storage/storage_keys.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Manages global application settings and user preferences.
 ///

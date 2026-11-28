@@ -20,9 +20,9 @@ import 'package:drop_volley/features/auth/presentation/widgets/auth_providers.da
 import 'package:drop_volley/features/auth/presentation/widgets/header_widget.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/legal_footer.dart';
 import 'package:drop_volley/features/auth/presentation/widgets/reviewer_sign_in_bottom_sheet.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key, this.remoteConfigService});

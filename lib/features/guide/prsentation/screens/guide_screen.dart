@@ -9,8 +9,8 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/guide/prsentation/bloc/guide_bloc.dart';
 import 'package:drop_volley/features/guide/prsentation/widgets/guide_list.dart';
 import 'package:drop_volley/features/guide/prsentation/widgets/guide_list_shimmer.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GuideScreen extends StatefulWidget {
   const GuideScreen({super.key});

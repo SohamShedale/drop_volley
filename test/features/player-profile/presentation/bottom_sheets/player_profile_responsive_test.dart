@@ -10,9 +10,9 @@ import 'package:drop_volley/features/player-profile/presentation/widgets/player_
 import 'package:drop_volley/features/player-profile/presentation/widgets/player_tournaments.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/profile_details.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   const testPlayer = PlayerProfileEntity(

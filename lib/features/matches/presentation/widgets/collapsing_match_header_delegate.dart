@@ -15,9 +15,9 @@ import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
 import 'package:drop_volley/features/matches/domain/entities/player_entity.dart';
 import 'package:drop_volley/features/matches/presentation/helpers/matches_helpers.dart';
 import 'package:drop_volley/features/player-profile/presentation/bottom_sheets/player_profile_sheet_helper.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CollapsingMatchHeaderDelegate extends SliverPersistentHeaderDelegate {
   const CollapsingMatchHeaderDelegate({

@@ -1,7 +1,7 @@
 import 'package:drop_volley/app/theme/app_colors.dart';
 import 'package:drop_volley/core/constants/app_enums.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension ThemeExtension on BuildContext {
   AppColors get colors => Theme.of(this).extension<AppColors>()!;

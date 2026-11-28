@@ -1,5 +1,5 @@
 import 'package:drop_volley/app/localization/app_language.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class AppLocale {
   AppLocale._();

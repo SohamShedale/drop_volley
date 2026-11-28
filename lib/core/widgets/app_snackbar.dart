@@ -6,7 +6,7 @@ import 'package:drop_volley/core/design_system/app_radius.dart';
 import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/services/snackbar_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppSnackbar implements SnackbarService {
   const AppSnackbar({this.duration = const Duration(seconds: 5)});

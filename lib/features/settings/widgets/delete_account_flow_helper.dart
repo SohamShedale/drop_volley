@@ -11,9 +11,9 @@ import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/core/widgets/app_button.dart';
 import 'package:drop_volley/core/widgets/app_dialog.dart';
 import 'package:drop_volley/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class DeleteAccountFlowHelper {
   const DeleteAccountFlowHelper._();

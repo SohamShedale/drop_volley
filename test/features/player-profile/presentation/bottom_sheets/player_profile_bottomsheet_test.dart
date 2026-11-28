@@ -2,8 +2,8 @@ import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/features/player-profile/domain/entities/player_profile_entity.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/player_profile_shimmer.dart';
 import 'package:drop_volley/features/player-profile/presentation/widgets/profile_details.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../helpers/pump_app.dart';
 

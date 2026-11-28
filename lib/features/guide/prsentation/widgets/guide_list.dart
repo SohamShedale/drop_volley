@@ -15,8 +15,8 @@ import 'package:drop_volley/core/utils/get_youtube_video_id.dart';
 import 'package:drop_volley/features/guide/prsentation/bloc/guide_bloc.dart';
 import 'package:drop_volley/features/guide/prsentation/widgets/guide_filters_widget.dart';
 import 'package:drop_volley/features/guide/prsentation/widgets/video_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GuideList extends StatelessWidget {
   const GuideList({super.key, required this.guideState});

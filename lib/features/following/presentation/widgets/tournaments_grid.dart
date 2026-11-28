@@ -9,8 +9,8 @@ import 'package:drop_volley/core/widgets/not_found.dart';
 import 'package:drop_volley/features/following/domain/entities/tournament_entity.dart';
 import 'package:drop_volley/features/following/presentation/bloc/following_bloc.dart';
 import 'package:drop_volley/features/following/presentation/widgets/tour_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TournamentsGrid extends StatelessWidget {
   const TournamentsGrid({

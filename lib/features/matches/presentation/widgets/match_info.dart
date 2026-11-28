@@ -6,7 +6,7 @@ import 'package:drop_volley/core/extensions/date_time_extension.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/matches/domain/entities/match_entity.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MatchInfo extends StatelessWidget {
   const MatchInfo({super.key, required this.tournamentName, required this.tournamentType, required this.matchEntity});

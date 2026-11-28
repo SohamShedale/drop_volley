@@ -15,8 +15,8 @@ import 'package:drop_volley/features/following/presentation/bloc/following_bloc.
 import 'package:drop_volley/features/following/presentation/widgets/grid_shimmer.dart';
 import 'package:drop_volley/features/following/presentation/widgets/players_grid.dart';
 import 'package:drop_volley/features/following/presentation/widgets/tournaments_grid.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FollowingScreen extends StatefulWidget {
   const FollowingScreen({super.key});

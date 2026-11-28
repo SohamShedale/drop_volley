@@ -5,7 +5,7 @@ import 'package:drop_volley/core/design_system/app_spacing.dart';
 import 'package:drop_volley/core/extensions/localization_extension.dart';
 import 'package:drop_volley/core/extensions/theme_extension.dart';
 import 'package:drop_volley/features/player-profile/domain/entities/player_tournaments_entity.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlayerTournaments extends StatelessWidget {
   const PlayerTournaments({super.key, required this.tournaments});

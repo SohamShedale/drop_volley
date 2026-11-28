@@ -13,8 +13,8 @@ import 'package:drop_volley/features/matches/presentation/widgets/match_points_t
 import 'package:drop_volley/features/matches/presentation/widgets/match_unavailable_view.dart';
 import 'package:drop_volley/features/matches/presentation/widgets/pinned_tabs_delegate.dart';
 import 'package:drop_volley/generated/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MatchDetailsScreen extends StatefulWidget {
   const MatchDetailsScreen({super.key, required this.tournamentName, required this.tournamentType, this.matchEntity});
